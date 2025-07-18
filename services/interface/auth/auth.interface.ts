@@ -15,3 +15,14 @@ export interface AuthUser extends User {
     accessToken: string;
     refreshToken?: string;
 }
+
+export interface RegisterFormValues {
+    fullName: string;
+    email: string;
+    corporateName: string;
+    designation: string;
+    username: string;
+    password: string;
+    confirmPassword: string;
+    keepUpdated: boolean;
+}

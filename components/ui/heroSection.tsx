@@ -1,0 +1,48 @@
+import Image from 'next/image';
+import React from 'react';
+import { FaPlay } from "react-icons/fa";
+import { FaRegCirclePlay } from "react-icons/fa6";
+
+const HeroSection = () => {
+  return (
+    <section className="bg-gradient-to-b from-blue-50 to-white min-h-screen flex items-center">
+      <div className="container mx-auto px-6 py-20">
+        <div className="flex flex-col lg:flex-row items-center justify-between">
+          <div className="lg:w-1/2 mb-10 lg:mb-0">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+              The No-Code Headless CMS That Lets You Build, Manage, and Launch Financial Products
+            </h1>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              A powerful platform designed for fintech and trade teams to configure and deploy banking modules in minutes using modular, API-ready components.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 font-medium">
+                Sign Up
+              </button>
+              <button className="flex items-center text-gray-700 hover:text-gray-900 font-medium">
+                <div className="flex items-center justify-center mr-3">
+                 <FaRegCirclePlay className='text-blue-500'/>
+                </div>
+                View Demo
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:w-1/2 flex justify-center lg:justify-end">
+            <Image src="/assets/sidebg.svg" width={600} height={600} alt='sidebg' className='' />
+              <div className="absolute -bottom-15 -right-0 lg:-bottom-0 lg:mb-4 lg:-right-0 lg:mr-18">
+                <button className="bg-green-500 text-white px-2 py-1 lg:px-6 lg:py-3 rounded-full font-medium flex items-center gap-2 shadow-lg hover:bg-green-600">
+                  Watch Tutorial
+                  <div className="flex items-center justify-center">
+                    <FaPlay className='text-black'/>
+                  </div>
+                </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
