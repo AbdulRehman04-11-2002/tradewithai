@@ -15,7 +15,7 @@ export default function RegisterForm(): React.ReactNode {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-    const form = useForm<RegisterFormValues, any, RegisterFormValues>({
+    const form = useForm<RegisterFormValues>({
         resolver: yupResolver(registerSchema),
         defaultValues: {
             fullName: "",
