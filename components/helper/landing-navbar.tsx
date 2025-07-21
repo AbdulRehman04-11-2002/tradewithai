@@ -11,30 +11,30 @@ const Navbar = () => {
       </div>
 
       <div className="hidden md:flex items-center justify-center ml-90 space-x-12">
-        <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+        <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
           About
-        </a>
-        <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+        </Link>
+        <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
           Features
-        </a>
-        <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+        </Link>
+        <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
           Blogs
-        </a>
-        <a href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+        </Link>
+        <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
           Contact
-        </a>
+        </Link>
       </div>
 
       <div className="flex items-center space-x-3">
         <Link href="/login">
-            <button className="text-gray-700 hover:text-gray-900 font-medium px-4 py-2">
+          <button className="text-gray-700 hover:text-gray-900 font-medium px-4 py-2">
             Sign In
-            </button>
+          </button>
         </Link>
         <Link href="/register">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium">
+          <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium">
             Sign Up
-            </button>
+          </button>
         </Link>
       </div>
     </nav>

@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { faqItems } from '@/data/mockData';
 
 export default function QuestionSection() {
-  const [expandedItem, setExpandedItem] = useState(1);
+  const [expandedItem, setExpandedItem] = useState<number>(1);
   
-  const toggleExpanded = (id) => {
-    setExpandedItem(expandedItem === id ? null : id);
+  const toggleExpanded = (id:number) => {
+    setExpandedItem(expandedItem === id ? 1 : id);
   };
 
   return (
