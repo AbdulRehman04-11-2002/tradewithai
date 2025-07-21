@@ -40,7 +40,6 @@ export default function DashBoardPage() {
               mode="single"
               selected={date}
               onSelect={setDate}
-              initialFocus
             />
           </PopoverContent>
         </Popover>
@@ -53,22 +52,24 @@ export default function DashBoardPage() {
         <StatsCard icon={CreditCard} title="Transactions" value="2.5 M" bgColor="bg-pink-100" iconColor="text-pink-600" />
         <StatsCard icon={FileText} title="Logs" value="3" bgColor="bg-teal-100" iconColor="text-teal-600" />
       </div>
-
-      <div className="flex gap-6 mb-[-31%]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 h-22 flex-1">
-          <MetricCard icon={Package} title="Accepted Deals" value="10" bgColor="bg-green-100" iconColor="text-green-600" />
-          <MetricCard icon={MessageSquare} title="Pending Requests" value="11" bgColor="bg-purple-100" iconColor="text-purple-600" />
-          <MetricCard icon={Users} title="Expired Requests" value="4" bgColor="bg-red-100" iconColor="text-red-600" />
-          <MetricCard icon={Package} title="Accepted Deals" value="10" bgColor="bg-green-100" iconColor="text-green-600" />
-        </div>
-        <div className="w-80">
-          <BidsRequests />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-1">
-        <div className="lg:col-span-2">
-          <ChartComponent />
+      <div className='flex flex-col justify-between'>
+        <div className="flex gap-6">
+          <div className='flex flex-col gap-4 flex-1'>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 h-22 flex-1">
+              <MetricCard icon={Package} title="Accepted Deals" value="10" bgColor="bg-green-100" iconColor="text-green-600" />
+              <MetricCard icon={MessageSquare} title="Pending Requests" value="11" bgColor="bg-purple-100" iconColor="text-purple-600" />
+              <MetricCard icon={Users} title="Expired Requests" value="4" bgColor="bg-red-100" iconColor="text-red-600" />
+              <MetricCard icon={Package} title="Accepted Deals" value="10" bgColor="bg-green-100" iconColor="text-green-600" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-1">
+              <div className="lg:col-span-2">
+                <ChartComponent />
+              </div>
+            </div>
+          </div>
+          <div className="w-80">
+            <BidsRequests />
+          </div>
         </div>
       </div>
     </div>
