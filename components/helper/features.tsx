@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaFileAlt, FaUniversity, FaCopy, FaRecycle } from 'react-icons/fa';
+import FeaturesCard from './feature-card';
 
 const Features = () => {
   return (
@@ -10,17 +11,7 @@ const Features = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="bg-linear-to-r from-blue-900 to-blue-500 text-white p-8 rounded-2xl">
-            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6">
-              <FaFileAlt className="text-blue-600 text-2xl" />
-            </div>
-            <h3 className="text-xl font-bold mb-4">
-              (LC) Automation
-            </h3>
-            <p className="text-blue-100 leading-relaxed">
-              Digitize and manage the full LC lifecycle — from creation to approval, tracking, and closing.
-            </p>
-          </div>
+          <FeaturesCard title='(LC) Automation' description='Digitize and manage the full LC lifecycle — from creation to approval, tracking, and closing.' icon={<FaFileAlt/>}/>
 
           {/* Feature 2 - Bank Bidding & Integration */}
           <div className="bg-white p-8 rounded-2xl shadow-lg">
@@ -64,6 +55,10 @@ const Features = () => {
       </div>
     </section>
   );
+
+
 };
+
+
 
 export default Features;
