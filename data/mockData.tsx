@@ -1,4 +1,4 @@
-import { ITemplate } from '@/interfaces/interface';
+import { ITemplate, ITransactionRequest } from '@/interfaces/interface';
 import { Plus, Sparkles, LayoutTemplate, Banknote, FileText } from 'lucide-react';
 
  export const workflowSteps = [
@@ -129,7 +129,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 1,
       category: 'Trade and finance',
       title: 'Trade And Finance',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product0.svg',
       bgColor: 'bg-gradient-to-br from-purple-900 to-blue-900',
       textColor: 'text-white'
     },
@@ -137,7 +137,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 2,
       category: 'Healthcare',
       title: 'Healthcare',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product1.svg',
       bgColor: 'bg-gradient-to-br from-pink-900 to-yellow-900',
       textColor: 'text-gray-900'
     },
@@ -145,7 +145,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 3,
       category: 'E-commerce',
       title: 'E-commerce',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product2.svg',
       bgColor: 'bg-gradient-to-br from-green-900 to-gray-900',
       textColor: 'text-gray-900'
     },
@@ -153,7 +153,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 4,
       category: 'Real Estate',
       title: 'IT solutions',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product3.svg',
       bgColor: 'bg-gradient-to-br from-voilet-900 to-blue-900',
       textColor: 'text-gray-900'
     },
@@ -161,7 +161,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 5,
       category: 'Real Estate',
       title: 'Real Estate',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product4.svg',
       bgColor: 'bg-gradient-to-br from-purple-900 to-blue-900',
       textColor: 'text-white'
     },
@@ -169,7 +169,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 6,
       category: 'Manufacturing',
       title: 'E-Learning/ Education',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product5.svg',
       bgColor: 'bg-orange-500',
       textColor: 'text-white'
     },
@@ -177,7 +177,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 7,
       category: 'Manufacturing',
       title: 'Manufacturing',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product2.svg',
       bgColor: 'bg-cyan-200',
       textColor: 'text-gray-900'
     },
@@ -185,7 +185,7 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       id: 8,
       category: 'Banking & Insurance',
       title: 'Banking & Insurance',
-      image: '/api/placeholder/300/200',
+      image: '/assets/product3.svg',
       bgColor: 'bg-cyan-900',
       textColor: 'text-gray-900'
     }
@@ -228,3 +228,47 @@ export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
       answer: "Yes! Tredario allows you to create custom forms, workflows, and dashboards to match your business process. It empowers businesses to manage content, requests, and data-driven processes with zero coding."
     }
   ];
+
+  
+export const transactionRequests: ITransactionRequest[] = [
+  {
+    refNo: '100930',
+    requestDate: '18 June 2025',
+    requestExpiry: '28 June 2025',
+    productType: 'LC Discounting',
+    lcIssuingBank: 'Habib Bank Ltd',
+    beneficiary: 'John Wick',
+    lcApplicant: 'BYCO',
+    lcAmount: 'USD 3,40',
+  },
+  {
+    refNo: '100931',
+    requestDate: '17 June 2025',
+    requestExpiry: '26 June 2025',
+    productType: 'LC Confirmation and Discounting',
+    lcIssuingBank: 'Habib Bank Ltd',
+    beneficiary: 'John Wick',
+    lcApplicant: 'BYCO',
+    lcAmount: 'USD 3,4031',
+  },
+  {
+    refNo: '100932',
+    requestDate: '16 June 2025',
+    requestExpiry: '22 June 2025',
+    productType: 'LC Discounting',
+    lcIssuingBank: 'Habib Bank Ltd',
+    beneficiary: 'John Wick',
+    lcApplicant: 'BYCO',
+    lcAmount: 'USD 3,4023',
+  },
+  {
+    refNo: '100933',
+    requestDate: '15 June 2025',
+    requestExpiry: '29 June 2025',
+    productType: 'LC Confirmation',
+    lcIssuingBank: 'Habib Bank Ltd',
+    beneficiary: 'John Wick',
+    lcApplicant: 'BYCO',
+    lcAmount: 'USD 3,4320',
+  },
+];

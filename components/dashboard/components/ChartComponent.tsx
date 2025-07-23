@@ -12,9 +12,9 @@ const data = [
 ];
 
 const ChartComponent = () => (
-  <div className="bg-white p-6 rounded-lg shadow-sm">
+  <div className="bg-white p-4 rounded-lg shadow-sm w-full md:w-3/4 lg:w-[150%]">
     <div className="flex items-center space-x-6 mb-6">
-      <button className="text-gray-900 font-medium border-b-2 border-gray-900 pb-2">
+      <button className="text-gray-900 font-medium border-b-2 border-gray-900 ">
         Total Users
       </button>
       <button className="text-gray-500 hover:text-gray-700">

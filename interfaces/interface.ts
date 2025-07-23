@@ -25,4 +25,18 @@ export interface ITemplate {
 export interface IField {
   id: string;
   name: string;
+  type: 'text' | 'radio' | 'checkbox' | 'upload' | 'multiselect';
+  options?: string[];
 }
+
+export interface ITransactionRequest {
+  refNo: string;
+  requestDate: string;
+  requestExpiry: string;
+  productType: string;
+  lcIssuingBank: string;
+  beneficiary: string;
+  lcApplicant: string;
+  lcAmount: string;
+}
+

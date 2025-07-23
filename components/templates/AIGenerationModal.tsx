@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Lightbulb } from 'lucide-react';
+import Link from 'next/link';
 
 interface AIGenerationModalProps {
   isOpen: boolean;
@@ -28,9 +29,11 @@ const AIGenerationModal: React.FC<AIGenerationModalProps> = ({ isOpen, onClose, 
           </p>
         </div>
         <div className="flex justify-end mt-6">
-          <Button onClick={onStartGenerating} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md">
-            Start generating
-          </Button>
+          <Link href="/dashboard/templates/chat">
+            <Button onClick={onStartGenerating} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md">
+              Start generating
+            </Button>
+          </Link>
         </div>
       </DialogContent>
     </Dialog>

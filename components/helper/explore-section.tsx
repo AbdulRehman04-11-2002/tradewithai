@@ -34,9 +34,9 @@ const ExploreSection = () => {
               <div className={`${product.bgColor} h-48 p-6 flex items-center justify-center relative`}>
                 <Image
                   src={product.image}
-                  width={100}
-                  height={100} 
                   alt={product.title}
+                  layout='fill'
+                  objectFit="cover"
                   className="w-full h-full object-cover rounded-lg"
                 />
               </div>
