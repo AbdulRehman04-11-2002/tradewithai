@@ -1,0 +1,25 @@
+import {
+  LuLayoutDashboard,
+  LuWorkflow,
+  LuFileText,
+  LuFileStack,
+  LuBanknote,
+  LuMail,
+  LuSettings,
+  LuBook,
+  LuUsers,
+  LuMegaphone,
+} from 'react-icons/lu'; 
+ export const navItems = [
+    { name: 'Dashboard', icon: LuLayoutDashboard, href: '/dashboard' },
+    { name: 'Workflow Builder', icon: LuWorkflow, href: '/dashboard/workflow-builder' },
+    { name: 'Templates', icon: LuFileText, href: '/dashboard/templates' },
+    { name: 'My Request', icon: LuBanknote, href: '/dashboard/my-request' },
+    { name: 'My Forms', icon: LuSettings, href: '#' },
+    { name: 'My Banks', icon: LuMegaphone, href: '#' },
+    { name: 'Email Templates', icon: LuMail, href: '#' },
+    { name: 'Settings', icon: LuSettings, href: '/dashboard/settings' },
+    // { name: 'Trade Documents', icon: LuFileStack, href: '#' },
+    // { name: 'API Documents', icon: LuBook, href: '#' },
+    // { name: 'Roles', icon: LuUsers, href: '#' },
+  ];

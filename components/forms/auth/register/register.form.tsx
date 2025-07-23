@@ -32,7 +32,7 @@ export default function RegisterForm(): React.ReactNode {
     const onSubmit = (values: RegisterFormValues) => console.log("Register form values:", values);
 
     return (
-        <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-xl mx-auto">
+        <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-2xl mx-auto">
             <div className="flex justify-center mb-6">
                 <Image src="/assets/logo.svg" alt="Logo" width={60} height={60} className="" />
             </div>
@@ -196,7 +196,7 @@ export default function RegisterForm(): React.ReactNode {
                     <FormField
                         control={form.control}
                         name="keepUpdated"
-                        render={({ field }) => (
+                        render={({ field }) => ( 
                             <FormItem className="flex items-start space-x-3">
                                 <FormControl>
                                     <input
@@ -207,11 +207,18 @@ export default function RegisterForm(): React.ReactNode {
                                         onChange={field.onChange}
                                     />
                                 </FormControl>
-                                <div className="space-y-1 leading-none">
+                                <div className="  ">
                                     <FormLabel htmlFor="keep-updated" className="text-gray-700 font-normal">
-                                        Keep me updated about the new features and upcoming improvements (by doing this you accept the{" "}
-                                        <a href="#" className="text-blue-600 hover:underline">terms</a> and the
-                                        <a href="#" className="text-blue-600 hover:underline">privacy policy</a>).
+                                        Keep me updated about the new features and upcoming improvements (by doing this you accept the{' '}
+                                        <Link href="/terms" className="text-blue-600 font-bold hover:underline mb-3" target="_blank" rel="noopener noreferrer">
+                                            terms
+                                        </Link>
+                                        <span className="mb-3">and</span>
+                                        <Link href="/privacy-policy" className="text-blue-600 font-bold hover:underline mt-0 mb-3" target="_blank" rel="noopener noreferrer">
+                                            privacy 
+                                        </Link>
+                                        <span className=" pr-5 mb-3">policy).</span>
+                                        
                                     </FormLabel>
                                 </div>
                                 <FormMessage className="text-red-500 text-sm" />

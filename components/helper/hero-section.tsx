@@ -21,22 +21,22 @@ const HeroSection = () => {
               </button>
               <button className="flex items-center text-gray-700 hover:text-gray-900 font-medium">
                 <div className="flex items-center justify-center mr-3">
-                 <FaRegCirclePlay className='text-blue-500'/>
+                  <FaRegCirclePlay className='text-blue-500'/>
                 </div>
                 View Demo
               </button>
             </div>
           </div>
 
-          <div className="lg:w-1/2 flex justify-center lg:justify-end">
-            <Image src="/assets/sidebg.svg" width={600} height={600} alt='sidebg' className='' />
-              <div className="absolute -bottom-15 -right-0 lg:-bottom-0 lg:mb-4 lg:-right-0 lg:mr-18">
-                <button className="bg-green-500 text-white px-2 py-1 lg:px-6 lg:py-3 rounded-full font-medium flex items-center gap-2 shadow-lg hover:bg-green-600">
-                  Watch Tutorial
-                  <div className="flex items-center justify-center">
-                    <FaPlay className='text-black'/>
-                  </div>
-                </button>
+          <div className="lg:w-1/2 flex justify-center lg:justify-end relative">
+            <Image src="/assets/sidebg.svg" width={600} height={600} alt='sidebg' className='relative z-0' />
+            <div className="absolute bottom-4 right-4 lg:bottom-0 lg:right-10 transform -translate-y-1/2 lg:-translate-y-1/6 z-10">
+              <button className="bg-green-500 text-white px-4 py-2 lg:px-6 lg:py-3 rounded-full font-medium flex items-center gap-2 shadow-lg hover:bg-green-600">
+                Watch Tutorial
+                <div className="flex items-center justify-center">
+                  <FaPlay className='text-black'/>
+                </div>
+              </button>
             </div>
           </div>
         </div>

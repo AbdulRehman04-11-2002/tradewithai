@@ -1,10 +1,31 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Save, Edit, Plus, X, GripVertical, ArrowLeft, Check } from 'lucide-react';
-import { FieldsData } from '@/data/mockData';
-import LCRequestFormModal from '@/components/forms/templates/request.form'; 
+import { Save, ArrowLeft, GripVertical, Plus, Radio, Upload, ListChecks, X } from 'lucide-react';
+import LCRequestFormModal from '@/components/forms/templates/request.form';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { IField } from '@/interfaces/interface';
+import {
+  addField,
+  removeField,
+  updateFieldName,
+  updateFieldOptions,
+  addOption,
+  removeOption
+} from '@/components/helper/field-helpers';
+import FieldRenderer from '@/components/helper/field-renderer';
+
+const FieldsData: IField[] = [
+  { id: 'field-1', name: 'LC Type', type: 'text' },
+  { id: 'field-2', name: 'Bank Name', type: 'text' },
+  { id: 'field-3', name: 'Bank Country', type: 'text' },
+  { id: 'field-4', name: 'Bank City', type: 'text' },
+  { id: 'field-5', name: 'Port of Shipment', type: 'text' },
+  { id: 'field-6', name: 'Port of Dispatch', type: 'text' },
+  { id: 'field-7', name: 'LC Issued Date', type: 'text' },
+  { id: 'field-8', name: 'Expected Date Add Confirmation', type: 'text' },
+  { id: 'field-9', name: 'Attach document or draft', type: 'upload' },
+];
 
 interface TemplateEditorProps {
   template: any;
@@ -19,15 +40,15 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
   const [currentEditedFieldName, setCurrentEditedFieldName] = React.useState<string>('');
   const [showLCRequestModal, setShowLCRequestModal] = React.useState(false);
 
-  const handleAddField = () => {
-    const newFieldId = `new-field-${Date.now()}`;
-    setFields([...fields, { id: newFieldId, name: 'New Field' }]);
-    setEditingFieldId(newFieldId);
-    setCurrentEditedFieldName('New Field');
+  const handleAddField = (type: IField['type']) => {
+    const newField = addField(type, fields);
+    setFields([...fields, newField]);
+    setEditingFieldId(newField.id);
+    setCurrentEditedFieldName(newField.name);
   };
 
   const handleRemoveField = (id: string) => {
-    setFields(fields.filter(field => field.id !== id));
+    setFields(removeField(id, fields));
   };
 
   const handleEditField = (id: string, currentName: string) => {
@@ -36,11 +57,21 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
   };
 
   const handleSaveFieldEdit = (id: string) => {
-    setFields(fields.map(field =>
-      field.id === id ? { ...field, name: currentEditedFieldName } : field
-    ));
+    setFields(updateFieldName(id, currentEditedFieldName, fields));
     setEditingFieldId(null);
     setCurrentEditedFieldName('');
+  };
+
+  const handleOptionChange = (fieldId: string, optionIndex: number, newValue: string) => {
+    setFields(updateFieldOptions(fieldId, optionIndex, newValue, fields));
+  };
+
+  const handleAddOption = (fieldId: string) => {
+    setFields(addOption(fieldId, fields));
+  };
+
+  const handleRemoveOption = (fieldId: string, optionIndex: number) => {
+    setFields(removeOption(fieldId, optionIndex, fields));
   };
 
   const handleSave = () => {
@@ -48,7 +79,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
   };
 
   const handleContinue = () => {
-    setShowLCRequestModal(true); 
+    setShowLCRequestModal(true);
   };
 
   const handleLCRequestSubmit = (data: any) => {
@@ -85,54 +116,61 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
         </div>
         <hr className='mb-4'/>
         <div className="mb-8">
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center mb-4">
             <h3 className="text-md font-semibold text-gray-800">Form Builder</h3>
-            <Button variant="outline" className="flex items-center text-blue-600 border-blue-600">
-              <Edit className="w-4 h-4 mr-2" /> Edit the fields
-            </Button>
           </div>
           <p className="text-xs text-gray-500 mb-4">Drag & drop the fields to build the layout</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg shadow border border-gray-300">
             {fields.map((field: IField) => (
-              <div key={field.id} className="flex items-center bg-white border border-gray-200 rounded-md p-3 shadow-sm">
-                <GripVertical className="w-5 h-5 text-gray-400 cursor-grab mr-2" />
-                {editingFieldId === field.id ? (
-                  <Input
-                    type="text"
-                    value={currentEditedFieldName}
-                    onChange={(e) => setCurrentEditedFieldName(e.target.value)}
-                    onBlur={() => handleSaveFieldEdit(field.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        handleSaveFieldEdit(field.id);
-                      }
-                    }}
-                    className="flex-1 h-8 px-2 py-1 border border-blue-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
-                    autoFocus
-                  />
-                ) : (
-                  <span className="flex-1 text-gray-800">{field.name}</span>
-                )}
-                {editingFieldId === field.id ? (
-                  <Check className="w-4 h-4 text-green-500 cursor-pointer ml-2" onClick={() => handleSaveFieldEdit(field.id)} />
-                ) : (
-                  <Edit className="w-4 h-4 text-gray-500 cursor-pointer ml-2" onClick={() => handleEditField(field.id, field.name)} />
-                )}
-                <X className="w-4 h-4 text-gray-500 cursor-pointer ml-2" onClick={() => handleRemoveField(field.id)} />
+              <div
+                key={field.id}
+                className="flex items-start bg-white border border-gray-200 rounded-md p-3 shadow-sm"
+              >
+                <GripVertical className="w-5 h-5 text-gray-400 mt-1 mr-2 flex-shrink-0" />
+                <FieldRenderer
+                  field={field}
+                  isEditing={editingFieldId === field.id}
+                  currentEditedFieldName={currentEditedFieldName}
+                  onNameChange={(e) => setCurrentEditedFieldName(e.target.value)}
+                  onSaveNameEdit={() => handleSaveFieldEdit(field.id)}
+                  onEditName={() => handleEditField(field.id, field.name)}
+                  onOptionChange={(index, value) => handleOptionChange(field.id, index, value)}
+                  onAddOption={() => handleAddOption(field.id)}
+                  onRemoveOption={(index) => handleRemoveOption(field.id, index)}
+                />
+                <X className="w-4 h-4 text-gray-500 cursor-pointer ml-2 mt-1 flex-shrink-0" onClick={() => handleRemoveField(field.id)} />
               </div>
             ))}
             <div className="sm:col-span-2 flex justify-center mt-4">
-              <Button variant="outline" onClick={handleAddField} className="flex items-center w-[80%] bg-blue-100 hover:text-blue-400 text-blue-800 border-blue-600 font-bold text-lg">
-                <Plus className="w-4 h-4 mr-2" /> Insert another field
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="flex items-center w-[80%] bg-blue-100 hover:text-blue-400 text-blue-800 border-blue-600 font-bold text-lg">
+                    <Plus className="w-4 h-4 mr-2" /> Insert another field
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56">
+                  <DropdownMenuItem onClick={() => handleAddField('text')}>
+                    <Input className="mr-2 h-4 w-4" /> Text Field
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleAddField('radio')}>
+                    <Radio className="mr-2 h-4 w-4" /> Radio Button
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleAddField('checkbox')}>
+                    <ListChecks className="mr-2 h-4 w-4" /> Checkbox
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleAddField('upload')}>
+                    <Upload className="mr-2 h-4 w-4" /> Upload Field
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </div>
 
         <div className="flex justify-end">
           <Button onClick={handleContinue} className="bg-blue-700 hover:bg-blue-700 text-lg text-white px-10 py-6">
-            <Check className="w-6 h-6 mr-0" /> Continue
+            Continue
           </Button>
         </div>
       </div>
