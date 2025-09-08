@@ -14,7 +14,7 @@ export default function WorkFlowBuilderPage() {
   const [selectedProduct, setSelectedProduct] = useState('');
 
   return (
-    <div className="p-6 bg-gray-100 min-h-screen">
+    <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-4xl font-semibold text-gray-900">Workflow Builder</h1>

@@ -34,7 +34,7 @@ const MyRequestsPage: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 bg-gray-100 min-h-screen">
+    <div className="p-4 sm:p-6">
       <div className="mb-6 sm:mb-8">
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-1">My Requests</h1>
         <p className="text-gray-600 text-sm sm:text-base">All the submitted bids are showcased here</p>

@@ -50,7 +50,7 @@ export default function TemplatesPage() {
 
   if (isEditing && selectedTemplate) {
     return (
-      <div className="p-6 bg-gray-100 min-h-screen">
+      <div className="p-6">
         <TemplateEditor
           template={selectedTemplate}
           onSave={handleSaveTemplate}
@@ -62,7 +62,7 @@ export default function TemplatesPage() {
 
   if (selectedTemplate && selectedTemplate.type === 'predefined') {
     return (
-      <div className="p-8 bg-gray-100 min-h-screen">
+      <div className="p-8">
         <TemplateDisplayer
           template={selectedTemplate}
           onEditTemplate={handleEditTemplate}
@@ -74,7 +74,7 @@ export default function TemplatesPage() {
   }
 
   return (
-    <div className="p-8 bg-gray-100 min-h-screen">
+    <div className="p-8">
       <div className="mb-6">
         <h1 className="text-4xl font-semibold mb-1 text-gray-900">Templates</h1>
         <p className="text-gray-600">Customize your template of your required product</p>
