@@ -40,3 +40,23 @@ export interface ITransactionRequest {
   lcAmount: string;
 }
 
+export interface IBank {
+  id: string;
+  bankName: string;
+  country: string;
+  city: string;
+  swiftCode: string;
+  noOfContacts: number;
+  createdAt: string;
+  updatedAt: string;
+  contacts?: IBankContact[];
+}
+
+export interface IBankContact {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  designation: string;
+}
+

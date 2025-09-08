@@ -35,7 +35,8 @@ export default function Sidebar() {
                 href={item.href}
                 className={`flex items-center p-3 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200
                   ${
-                    item.href === '/dashboard/templates' && pathname.startsWith('/dashboard/templates')
+                    (item.href === '/dashboard/templates' && pathname.startsWith('/dashboard/templates')) ||
+                    (item.href === '/dashboard/email-templates' && pathname.startsWith('/dashboard/email-templates'))
                       ? 'bg-blue-50 text-blue-600 font-semibold'
                       : pathname === item.href
                       ? 'bg-blue-50 text-blue-600 font-semibold'

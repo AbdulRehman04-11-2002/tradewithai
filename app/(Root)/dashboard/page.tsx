@@ -16,7 +16,7 @@ export default function DashBoardPage() {
   const [date, setDate] = React.useState<Date | undefined>(new Date());
 
   return (
-    <div className="p-6 bg-gray-100 min-h-screen">
+    <div className="p-6">
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-5xl font-semibold text-black">Dashboard</h1>

@@ -8,7 +8,7 @@ import {
   LuSettings,
   LuBook,
   LuUsers,
-  LuMegaphone,
+  LuBuilding2,
 } from 'react-icons/lu'; 
  export const navItems = [
     { name: 'Dashboard', icon: LuLayoutDashboard, href: '/dashboard' },
@@ -16,8 +16,8 @@ import {
     { name: 'Templates', icon: LuFileText, href: '/dashboard/templates' },
     { name: 'My Request', icon: LuBanknote, href: '/dashboard/my-request' },
     { name: 'My Forms', icon: LuSettings, href: '#' },
-    { name: 'My Banks', icon: LuMegaphone, href: '#' },
-    { name: 'Email Templates', icon: LuMail, href: '#' },
+    { name: 'My Banks', icon: LuBuilding2, href: '/dashboard/my-banks' },
+    { name: 'Email Templates', icon: LuMail, href: '/dashboard/email-templates' },
     { name: 'Settings', icon: LuSettings, href: '/dashboard/settings' },
     // { name: 'Trade Documents', icon: LuFileStack, href: '#' },
     // { name: 'API Documents', icon: LuBook, href: '#' },
