@@ -88,11 +88,11 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent 
-        className="max-w-[800px] p-0 bg-white rounded-2xl shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
+        className="max-w-[715px]! p-0 bg-white rounded-2xl shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
         showCloseButton={false}
       >
         {/* Header */}
-        <DialogHeader className="bg-white p-6 pb-5 border-b">
+        <DialogHeader className="bg-white p-6 pb-5 border-b rounded-2xl">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
               {/* Icon */}

@@ -239,7 +239,6 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
                          <SelectItem key={country.value} value={country.value}>
                            <div className="flex items-center gap-2">
                              <span>{country.label}</span>
-                             <span className="text-[#666687]">{country.code}</span>
                            </div>
                          </SelectItem>
                        ))}

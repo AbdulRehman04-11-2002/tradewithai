@@ -1,5 +1,7 @@
 import { UserRole } from "./enum";
 
+export { UserRole };
+
 export interface User {
     id: string;
     name: string;
@@ -58,5 +60,15 @@ export interface IBankContact {
   email: string;
   phone: string;
   designation: string;
+}
+
+export interface IRole {
+  id: string;
+  name: string;
+  description: string;
+  users: number;
+  permissions?: string[];
+  createdAt?: string;
+  updatedAt?: string;
 }
 
