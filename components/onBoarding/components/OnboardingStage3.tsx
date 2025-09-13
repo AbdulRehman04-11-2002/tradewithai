@@ -21,7 +21,7 @@ interface Props {
 
 const providerList = ["Godaddy", "hostinger", "Namecheap", "Bluehost", "Porkbun", "Other"];
 
-export default function OnboardingStage3({ domain, onDomainChange, dnsType, onDnsTypeChange, dnsName, onDnsNameChange, dnsPointsTo, onDnsPointsToChange, dnsProviders, onDnsProviderChange, onNext, onBack, onCancel, verifying, progress }: Props) {
+export default function OnboardingStage3({ domain, onDomainChange, dnsType, onDnsTypeChange, dnsName, onDnsNameChange, dnsPointsTo, onDnsPointsToChange, dnsProviders, onDnsProviderChange, onNext, onBack, onCancel }: Props) {
   return (
     <div className="bg-white rounded-xl shadow-lg w-full max-w-xl mx-auto flex flex-col max-h-[90vh]">
       <div className="w-full flex bg-[#F6F6F9] shadow items-center justify-between px-6 py-2 rounded-t-xl">

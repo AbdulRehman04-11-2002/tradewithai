@@ -25,7 +25,7 @@ export default function OnboardingStagesPage() {
   const [verifying, setVerifying] = useState(false);
   const [progress, setProgress] = useState(30);
   const [showComplete, setShowComplete] = useState(false);
-
+  console.log(verifying, 'verifying');
   const handleCancel = () => {
     setStage(1);
     setIndustry('');

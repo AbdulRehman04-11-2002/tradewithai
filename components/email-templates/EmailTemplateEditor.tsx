@@ -105,14 +105,6 @@ export default function EmailTemplateEditor({
     }
   }, [handleContentChange]);
 
-  // Insert variables
-  const insertVariable = useCallback((variable: string) => {
-    document.execCommand('insertHTML', false, variable);
-    setTimeout(() => {
-    handleContentChange();
-    }, 0);
-  }, [handleContentChange]);
-
   // Handle keyboard shortcuts
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey) {

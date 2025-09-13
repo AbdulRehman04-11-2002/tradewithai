@@ -2,10 +2,11 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X } from 'lucide-react';
 import Image from 'next/image';
+import { ITemplate } from '@/interfaces/interface';
 
 interface TemplateDisplayerProps {
-  template: any;
-  onEditTemplate: (template: any) => void;
+  template: ITemplate;
+  onEditTemplate: (template: ITemplate) => void;
   onBack: () => void;
   onClose: () => void;
 }

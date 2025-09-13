@@ -1,4 +1,3 @@
-import { Import } from 'lucide-react';
 import React, { useState } from 'react';
 import { FaCheck } from "react-icons/fa6";
 import { products , categories } from '@/data/mockData';
@@ -13,7 +12,7 @@ const ExploreSection = () => {
     <section className="bg-white py-20">
       <div className="container mx-auto px-6">
         <h2 className="text-2xl font-bold text-gray-900 text-center mb-16 max-w-4xl mx-auto">
-          Let's Explore Our New and upcoming products Theme and Templates
+          Let&apos;s Explore Our New and upcoming products Theme and Templates
         </h2>
 
         <div className="flex flex-wrap justify-center gap-3 mb-16">

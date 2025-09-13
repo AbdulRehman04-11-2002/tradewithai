@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Save, ArrowLeft, GripVertical, Plus, Radio, Upload, ListChecks, X } from 'lucide-react';
 import LCRequestFormModal from '@/components/forms/templates/request.form';
+import { RequestFormValues } from '@/components/forms/templates/requestForm.validation';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { IField } from '@/interfaces/interface';
+import { IField, ITemplate } from '@/interfaces/interface';
 import {
   addField,
   removeField,
@@ -28,20 +29,26 @@ const FieldsData: IField[] = [
 ];
 
 interface TemplateEditorProps {
-  template: any;
-  onSave: (updatedTemplate: any) => void;
+  template: ITemplate;
+  onSave: (updatedTemplate: ITemplate) => void;
   onBack: () => void;
 }
 
 const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBack }) => {
   const [entryTitle, setEntryTitle] = React.useState(template.name || '');
-  const [fields, setFields] = React.useState<IField[]>(template.fields || FieldsData);
+  const [fields, setFields] = React.useState<IField[]>(
+    template.fields?.map(field => ({
+      id: field.id,
+      name: field.name,
+      type: 'text' as const
+    })) || FieldsData
+  );
   const [editingFieldId, setEditingFieldId] = React.useState<string | null>(null);
   const [currentEditedFieldName, setCurrentEditedFieldName] = React.useState<string>('');
   const [showLCRequestModal, setShowLCRequestModal] = React.useState(false);
 
   const handleAddField = (type: IField['type']) => {
-    const newField = addField(type, fields);
+    const newField = addField(type);
     setFields([...fields, newField]);
     setEditingFieldId(newField.id);
     setCurrentEditedFieldName(newField.name);
@@ -82,7 +89,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
     setShowLCRequestModal(true);
   };
 
-  const handleLCRequestSubmit = (data: any) => {
+  const handleLCRequestSubmit = (data: RequestFormValues) => {
     console.log("LC Request Form Data:", data);
   };
 

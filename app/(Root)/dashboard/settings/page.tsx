@@ -45,7 +45,7 @@ interface User {
 }
 
 export default function RolesAndPermissionPage() {
-  const [rolesList, setRolesList] = useState<IRole[]>(roles);
+  const [rolesList] = useState<IRole[]>(roles);
   const [currentPage, setCurrentPage] = useState<PageState>('roles');
   const [editingUser, setEditingUser] = useState<User | null>(null);
 
@@ -85,7 +85,14 @@ export default function RolesAndPermissionPage() {
     setCurrentPage('editUser');
   };
 
-  const handleSaveUser = (data: any) => {
+  const handleSaveUser = (data: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    username: string;
+    password: string;
+    passwordConfirm: string;
+  }) => {
     console.log('Saving user:', data);
     // Add save logic here
     setCurrentPage('users');
