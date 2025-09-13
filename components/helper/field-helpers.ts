@@ -1,6 +1,6 @@
 import { IField } from '@/interfaces/interface';
 
-export const addField = (type: IField['type'], currentFields: IField[]): IField => {
+export const addField = (type: IField['type']): IField => {
   const newField: IField = {
     id: `field-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
     name: `New ${type.charAt(0).toUpperCase() + type.slice(1)} Field`,

@@ -31,7 +31,7 @@ const IntroSection = () => {
             </h2>
             
             <p className="text-md lg:w-120 text-gray-600 leading-relaxed mb-8">
-              Tredario is a powerful, headless content management system purpose-built for fintech and trade industries. Our platform removes the technical barriers from managing complex financial workflows — helping businesses digitize faster, reduce manual errors, and stay compliant. Whether you're a logistics company, a bank, or a trading firm, Tredario empowers you to manage operations and content at scale — securely, intuitively, and without writing a single line of code.
+              Tredario is a powerful, headless content management system purpose-built for fintech and trade industries. Our platform removes the technical barriers from managing complex financial workflows — helping businesses digitize faster, reduce manual errors, and stay compliant. Whether you&apos;re a logistics company, a bank, or a trading firm, Tredario empowers you to manage operations and content at scale — securely, intuitively, and without writing a single line of code.
             </p>
           </div>
 

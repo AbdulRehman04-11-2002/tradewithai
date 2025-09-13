@@ -127,7 +127,7 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
                     name="bankType"
                     value={type.value}
                     checked={formData.bankType === type.value}
-                    onChange={(e) => handleInputChange('bankType', e.target.value as any)}
+                    onChange={(e) => handleInputChange('bankType', e.target.value)}
                     className="w-4 h-4 text-[#4945ff] border-[#d5d7da] focus:ring-[#4945ff] focus:ring-2"
                   />
                   <span className="text-[13px] text-black">

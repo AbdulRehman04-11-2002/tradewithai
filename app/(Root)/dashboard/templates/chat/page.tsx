@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Star, AlertTriangle, Send } from 'lucide-react';
+import { Star, AlertTriangle } from 'lucide-react';
 import ChatComponent from '@/components/templates/Chat';
 
 export default function AIFormBuilderPage() {

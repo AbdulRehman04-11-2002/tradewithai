@@ -44,7 +44,7 @@ export default function EmailTemplateList({
            }}>
         {templates.map((template, index) => (
           <div
-            key={template.id}
+            key={`${template.id}-${index}`}
             onClick={() => onSelectTemplate(template)}
             className={cn(
               "p-4 cursor-pointer border-b border-[rgba(0,0,0,0.06)] transition-colors relative",

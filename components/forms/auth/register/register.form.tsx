@@ -226,7 +226,7 @@ export default function RegisterForm(): React.ReactNode {
                         )}
                     />
                     <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200">
-                        Let's start
+                        Let&apos;s start
                     </Button>
                 </form>
             </Form>

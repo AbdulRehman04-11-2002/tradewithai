@@ -18,7 +18,7 @@ import AddBankModal from '@/components/modals/AddBankModal';
 export default function MyBanksPage() {
   const [activeTab, setActiveTab] = useState<TabType>('confirming');
   const [entriesPerPage, setEntriesPerPage] = useState(10);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBank, setSelectedBank] = useState<BankData | null>(null);
   const [isAddContactModalOpen, setIsAddContactModalOpen] = useState(false);
@@ -92,7 +92,17 @@ export default function MyBanksPage() {
     handleCloseAddContactModal();
   };
 
-  const handleAddBank = (bankData: any) => {
+  const handleAddBank = (bankData: {
+    bankType: 'confirming' | 'current' | 'preferred' | 'advising';
+    country: string;
+    city: string;
+    bankName: string;
+    swiftCode: string;
+    contactName: string;
+    contactPhone: string;
+    contactEmail: string;
+    countryCode: string;
+  }) => {
     // Here you would typically make an API call to add the bank
     console.log('Adding bank:', bankData);
     // For now, just close the modal
