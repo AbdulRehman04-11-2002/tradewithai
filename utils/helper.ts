@@ -1,15 +1,28 @@
-import { setCookie } from "cookies-next/client";
+import { setCookie, getCookie, deleteCookie } from "cookies-next/client";
 
 export const getAccessToken = () => {
-  const accessToken = localStorage.getItem("access-token");
-  return accessToken;
+  return getCookie("access-token") as string | null;
 };
 
 export const setAccessToken = (token: string) => {
-  localStorage.setItem("access-token", token);
-  setCookie("access-token", token);
+  setCookie("access-token", token, {
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+    path: '/',
+  });
 };
 
 export const removeAccessToken = () => {
-  localStorage.removeItem("access-token");
+  deleteCookie("access-token");
+};
+
+export const getRefreshToken = () => {
+  return localStorage.getItem("refresh-token");
+};
+
+export const setRefreshToken = (token: string) => {
+  localStorage.setItem("refresh-token", token);
+};
+
+export const removeRefreshToken = () => {
+  localStorage.removeItem("refresh-token");
 };

@@ -3,17 +3,23 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { registerSchema } from "./register.validation";
+import { registerSchema } from "@/components/forms/auth/register/register.validation";
 import Image from 'next/image';
 import React, { useState } from 'react';
 import { IoIosEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
-import { RegisterFormValues } from "@/services/interface/auth/auth.interface"
+import { RegisterFormValues, RegisterPayload } from "@/services/interface/auth/auth.interface"
+import { useRegister } from "@/services/api/hooks/useAuthQueries";
+import { toast } from "sonner";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function RegisterForm(): React.ReactNode {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const router = useRouter();
+
+    const registerMutation = useRegister();
 
     const form = useForm<RegisterFormValues>({
         resolver: yupResolver(registerSchema),
@@ -29,7 +35,31 @@ export default function RegisterForm(): React.ReactNode {
         },
     });
 
-    const onSubmit = (values: RegisterFormValues) => console.log("Register form values:", values);
+    const onSubmit = (values: RegisterFormValues) => {
+        const payload: RegisterPayload = {
+            email: values.email,
+            password: values.password,
+            fullName: values.fullName,
+            corporateName: values.corporateName,
+            designation: values.designation,
+            username: values.username,
+            role: "true",
+        };
+        registerMutation.mutate(payload, {
+            onSuccess: () => {
+                toast.success("Registration successful!");
+                router.push("/login");
+            },
+            onError: (error: any) => {
+                const status = error?.response?.status;
+                if (status === 409) {
+                    toast.error(error?.response?.data?.msg || "User with this email or username already exists");
+                } else {
+                    toast.error(error?.response?.data?.msg || "Registration failed");
+                }
+            },
+        });
+    };
 
     return (
         <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-2xl mx-auto">
@@ -63,6 +93,42 @@ export default function RegisterForm(): React.ReactNode {
                     />
                     <FormField
                         control={form.control}
+                        name="corporateName"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel className="text-gray-700 font-medium">Corporate Name<span className="text-red-500">*</span></FormLabel>
+                                <FormControl>
+                                    <Input
+                                        type="text"
+                                        placeholder="Acme Corporation"
+                                        className="h-12 px-4 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200"
+                                        {...field}
+                                    />
+                                </FormControl>
+                                <FormMessage className="text-red-500 text-sm" />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="designation"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel className="text-gray-700 font-medium">Designation<span className="text-red-500">*</span></FormLabel>
+                                <FormControl>
+                                    <Input
+                                        type="text"
+                                        placeholder="CEO"
+                                        className="h-12 px-4 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200"
+                                        {...field}
+                                    />
+                                </FormControl>
+                                <FormMessage className="text-red-500 text-sm" />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
                         name="email"
                         render={({ field }) => (
                             <FormItem>
@@ -79,44 +145,6 @@ export default function RegisterForm(): React.ReactNode {
                             </FormItem>
                         )}
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <FormField
-                            control={form.control}
-                            name="corporateName"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel className="text-gray-700 font-medium">Corporate name<span className="text-red-500">*</span></FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="text"
-                                            placeholder=""
-                                            className="h-12 px-4 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200"
-                                            {...field}
-                                        />
-                                    </FormControl>
-                                    <FormMessage className="text-red-500 text-sm" />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="designation"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel className="text-gray-700 font-medium">Designation</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="text"
-                                            placeholder=""
-                                            className="h-12 px-4 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200"
-                                            {...field}
-                                        />
-                                    </FormControl>
-                                    <FormMessage className="text-red-500 text-sm" />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
                     <FormField
                         control={form.control}
                         name="username"
@@ -160,7 +188,7 @@ export default function RegisterForm(): React.ReactNode {
                                         </button>
                                     </div>
                                 </FormControl>
-                                <p className="text-gray-500 text-xs mt-1">Password must be at least 8 characters, 1 uppercase, 1 lowercase & 1 number</p>
+                                <p className="text-gray-500 text-xs mt-1">Password must be at least 6 characters</p>
                                 <FormMessage className="text-red-500 text-sm" />
                             </FormItem>
                         )}

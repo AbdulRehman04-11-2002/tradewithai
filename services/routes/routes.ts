@@ -1,11 +1,11 @@
 class Routes {
    
     static Auth = {
-      login: '/auth/login',
-      register: '/auth/register',
-      logout: '/auth/logout',
-      refreshToken: '/auth/refresh',
-      me: '/auth/me',
+      login: '/api/v1/auth/login',
+      register: '/api/v1/auth/register',
+      logout: '/api/v1/auth/logout',
+      refreshToken: '/api/v1/auth/refresh',
+      me: '/api/v1/auth/me',
     };
   
     static Users = {

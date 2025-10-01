@@ -1,10 +1,9 @@
 export interface ApiResponse<T> {
-    status: number;
-    message?: string;
-    success: boolean;
-    headers: any
-    data: T;
-  }
+  statusCode: number;
+  status: boolean;
+  msg: string;
+  data: T;
+}
   
   export interface Pagination {
     page: number;

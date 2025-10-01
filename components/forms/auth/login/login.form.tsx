@@ -10,28 +10,47 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { loginSchema } from "./login.validation";
+import { loginSchema } from "@/components/forms/auth/login/login.validation";
 import Image from 'next/image';
 import React, { useState } from 'react';
 import { IoIosEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
 import {LoginPayload} from "@/services/interface/auth/auth.interface"
+import { useLogin } from "@/services/api/hooks/useAuthQueries";
+import { toast } from "sonner";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm(): React.ReactNode {
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const router = useRouter();
+
+  const loginMutation = useLogin();
 
   const form = useForm<LoginPayload>({
     resolver: yupResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
+      rememberMe: false,
     },
   });
 
-  const { control, handleSubmit, formState: { errors } } = form;
+  const { control, handleSubmit, formState: { errors }, setValue } = form;
 
-  const onSubmit = (values: LoginPayload) => console.log("Login form values:", values);
+  const onSubmit = (values: LoginPayload) => {
+    values.rememberMe = rememberMe;
+    loginMutation.mutate(values, {
+      onSuccess: () => {
+        toast.success("Login successful!");
+        router.push("/onboarding");
+      },
+      onError: (error: any) => {
+        toast.error(error?.response?.data?.msg || "Login failed");
+      },
+    });
+  };
 
   return (
     <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-lg mx-auto">
@@ -94,17 +113,21 @@ export default function LoginForm(): React.ReactNode {
               <input
                 type="checkbox"
                 id="remember-me"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <label htmlFor="remember-me" className="ml-2 text-gray-700">Remember me</label>
             </div>
             <a href="#" className="text-blue-600 hover:underline">Forgot password?</a>
           </div>
-          <Link href='/onboarding'>
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200">
-              Login
-            </Button>
-          </Link>
+          <Button
+            type="submit"
+            disabled={loginMutation.isPending}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50"
+          >
+            {loginMutation.isPending ? "Logging in..." : "Login"}
+          </Button>
         </form>
       </Form>
       <div className="mt-2 text-center">
