@@ -1,11 +1,11 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import Home from '@/app/(Root)/page';
-import LoginPage from '@/app/(Auth)/login/page';
-import RegisterPage from '@/app/(Auth)/register/page';
-import DashboardPage from '@/app/(Root)/dashboard/page';
-import TemplatesPage from '@/app/(Root)/dashboard/templates/page';
-import DashboardLayout from '@/app/(Root)/dashboard/layout';
+import Home from '@/app/page';
+import LoginPage from '@/app/(Public)/(Auth)/login/page';
+import RegisterPage from '@/app/(Public)/(Auth)/register/page';
+import DashboardPage from '@/app/(Private)/(Root)/dashboard/page';
+import TemplatesPage from '@/app/(Private)/(Root)/dashboard/templates/page';
+import DashboardLayout from '@/app/(Private)/(Root)/dashboard/layout';
 
 // Mock all components to focus on page structure
 jest.mock('@/components/helper/landing-navbar', () => {
