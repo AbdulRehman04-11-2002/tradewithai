@@ -2,53 +2,39 @@
 
 import React, { useState } from 'react';
 import { LuChevronLeft, LuEye, LuEyeOff } from 'react-icons/lu';
-
-interface User {
-  id: string;
-  name: string;
-  username: string;
-  email: string;
-  role: string;
-  status: 'Active' | 'Inactive';
-}
-
-interface UserFormData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  username: string;
-  password: string;
-  passwordConfirm: string;
-}
-
-interface EditUserFormProps {
-  user: User;
-  onBack: () => void;
-  onSave: (data: UserFormData) => void;
-}
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { userFormSchema } from '@/components/forms/settings/user.validation';
+import { EditUserFormProps, UserFormData, SettingsUser } from '@/interfaces/interface';
 
 export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps) {
-  const [formData, setFormData] = useState<UserFormData>({
-    firstName: user.name.split(' ')[0] || '',
-    lastName: user.name.split(' ').slice(1).join(' ') || '',
-    email: user.email,
-    username: user.username,
-    password: '',
-    passwordConfirm: ''
+  const form = useForm<UserFormData>({
+    resolver: yupResolver(userFormSchema) as any,
+    defaultValues: {
+      firstName: user.name.split(' ')[0] || '',
+      lastName: user.name.split(' ').slice(1).join(' ') || '',
+      email: user.email,
+      username: user.username,
+      password: '',
+      passwordConfirm: ''
+    },
   });
+
+  const { control, handleSubmit, formState: { errors } } = form;
 
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
 
-  const handleInputChange = (field: keyof UserFormData, value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: value
-    }));
-  };
-
-  const handleSave = () => {
-    onSave(formData);
+  const onFormSubmit = (values: UserFormData) => {
+    onSave(values);
   };
 
   return (
@@ -69,7 +55,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
             </h1>
           </div>
           <button
-            onClick={handleSave}
+            onClick={handleSubmit(onFormSubmit)}
             className="bg-[#293fcc] text-white px-4 py-2.5 rounded-[4px] flex items-center gap-2 hover:bg-[#293fcc]/90 transition-colors"
           >
             <span className="text-[14px] font-bold font-roboto">Save</span>
@@ -93,107 +79,159 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
           <div className="mb-6">
             <h3 className="text-[16px] font-medium text-[#32324d] font-roboto mb-6">User details</h3>
             
-            {/* First Name and Last Name */}
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  First name <span className="text-[#d02b20]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={formData.firstName}
-                  onChange={(e) => handleInputChange('firstName', e.target.value)}
-                  className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                  placeholder="Enter first name"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  Last name
-                </label>
-                <input
-                  type="text"
-                  value={formData.lastName}
-                  onChange={(e) => handleInputChange('lastName', e.target.value)}
-                  className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                  placeholder="Enter last name"
-                />
-              </div>
-            </div>
-
-            {/* Email and Username */}
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  Email <span className="text-[#d02b20]">*</span>
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => handleInputChange('email', e.target.value)}
-                  className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                  placeholder="Enter email"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  value={formData.username}
-                  onChange={(e) => handleInputChange('username', e.target.value)}
-                  className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#666687] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                  placeholder="Enter username"
-                />
-              </div>
-            </div>
-
-            {/* Password Fields */}
-            <div className="grid grid-cols-2 gap-6">
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={formData.password}
-                    onChange={(e) => handleInputChange('password', e.target.value)}
-                    className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 pr-10 text-[14px] text-[#32324d] font-roboto w-full focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                    placeholder="Enter password"
+            <Form {...form}>
+              <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
+                {/* First Name and Last Name */}
+                <div className="grid grid-cols-2 gap-6">
+                  <FormField
+                    control={control}
+                    name="firstName"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          First name <span className="text-[#d02b20]">*</span>
+                        </FormLabel>
+                        <FormControl>
+                          <input
+                            type="text"
+                            placeholder="Enter first name"
+                            className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#666687] hover:text-[#32324d]"
-                  >
-                    {showPassword ? <LuEyeOff className="w-4 h-4" /> : <LuEye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-[12px] font-bold text-[#32324d] font-roboto">
-                  Password confirmation
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPasswordConfirm ? 'text' : 'password'}
-                    value={formData.passwordConfirm}
-                    onChange={(e) => handleInputChange('passwordConfirm', e.target.value)}
-                    className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 pr-10 text-[14px] text-[#32324d] font-roboto w-full focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
-                    placeholder="Confirm password"
+                  <FormField
+                    control={control}
+                    name="lastName"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          Last name
+                        </FormLabel>
+                        <FormControl>
+                          <input
+                            type="text"
+                            placeholder="Enter last name"
+                            className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#666687] hover:text-[#32324d]"
-                  >
-                    {showPasswordConfirm ? <LuEyeOff className="w-4 h-4" /> : <LuEye className="w-4 h-4" />}
-                  </button>
                 </div>
-              </div>
-            </div>
+
+                {/* Email and Username */}
+                <div className="grid grid-cols-2 gap-6">
+                  <FormField
+                    control={control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          Email <span className="text-[#d02b20]">*</span>
+                        </FormLabel>
+                        <FormControl>
+                          <input
+                            type="email"
+                            placeholder="Enter email"
+                            className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#32324d] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={control}
+                    name="username"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          Username
+                        </FormLabel>
+                        <FormControl>
+                          <input
+                            type="text"
+                            placeholder="Enter username"
+                            className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 text-[14px] text-[#666687] font-roboto focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Password Fields */}
+                <div className="grid grid-cols-2 gap-6">
+                  <FormField
+                    control={control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          Password
+                        </FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <input
+                              type={showPassword ? 'text' : 'password'}
+                              placeholder="Enter password"
+                              className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 pr-10 text-[14px] text-[#32324d] font-roboto w-full focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                              {...field}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowPassword(!showPassword)}
+                              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#666687] hover:text-[#32324d]"
+                            >
+                              {showPassword ? <LuEyeOff className="w-4 h-4" /> : <LuEye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={control}
+                    name="passwordConfirm"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-col gap-1">
+                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                          Password confirmation
+                        </FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <input
+                              type={showPasswordConfirm ? 'text' : 'password'}
+                              placeholder="Confirm password"
+                              className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 pr-10 text-[14px] text-[#32324d] font-roboto w-full focus:outline-none focus:ring-2 focus:ring-[#293fcc] focus:border-transparent"
+                              {...field}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+                              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#666687] hover:text-[#32324d]"
+                            >
+                              {showPasswordConfirm ? <LuEyeOff className="w-4 h-4" /> : <LuEye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </FormControl>
+                        <FormMessage className="text-red-500 text-xs" />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </form>
+            </Form>
           </div>
         </div>
       </div>

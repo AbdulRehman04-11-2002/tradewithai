@@ -1,13 +1,17 @@
 import { UserRole } from "./enum";
+import { BankData, TableColumn, TabType } from "../utils/bankTableConfig";
+import { EmailTemplate } from "./emailTemplate";
 
 export { UserRole };
 
 export interface User {
     id: string;
     name: string;
+    username: string;
     email: string;
     password: string;
     role: UserRole;
+    status: 'Active' | 'Inactive';
     accessToken: string;
     refreshToken?: string;
 }
@@ -70,5 +74,187 @@ export interface IRole {
   permissions?: string[];
   createdAt?: string;
   updatedAt?: string;
+}
+
+// Bank Form Interfaces
+export interface BankFormData {
+  bankType: 'confirming' | 'current' | 'preferred' | 'advising';
+  country: string;
+  city: string;
+  bankName: string;
+  swiftCode: string;
+  contactName: string;
+  contactPhone: string;
+  contactEmail: string;
+  countryCode: string;
+}
+
+export interface ContactFormData {
+  name: string;
+  phone: string;
+  email: string;
+}
+
+// Component Props Interfaces
+export interface AddBankModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (bankData: BankFormData) => void;
+}
+
+export interface AddContactModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (contactData: ContactFormData) => void;
+}
+
+export interface BankDetailsModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  bankData: BankData | null;
+}
+
+// Pagination Interfaces
+export interface PaginationArrowProps {
+  direction: 'left' | 'right';
+  disabled?: boolean;
+  onClick?: () => void;
+}
+
+export interface EntriesDropdownProps {
+  entriesPerPage: number;
+  onEntriesChange: (value: number) => void;
+}
+
+export interface PaginationControlsProps {
+  entriesPerPage: number;
+  currentPage: number;
+  onEntriesChange: (value: number) => void;
+  onPageChange?: (page: number) => void;
+}
+
+// Tab Navigation Interfaces
+export interface TabNavigationProps {
+  activeTab: TabType;
+  onTabChange: (tab: TabType) => void;
+}
+
+// Bank Table Interfaces
+export interface BankTableProps {
+  activeTab: TabType;
+  data: BankData[];
+  columns: TableColumn[];
+  onViewContact: (bank: BankData) => void;
+  onEditContact: (bank: BankData) => void;
+}
+
+// Add Bank Button Interfaces
+export interface AddBankButtonProps {
+  onBankAdded?: (bankData: any) => void;
+}
+
+// Bank Modals Interfaces
+export interface BankModalsProps {
+  onContactAdded?: (contactData: any, bank: BankData) => void;
+}
+
+// Modal State Interfaces
+export interface BankDetailsModalState {
+  isOpen: boolean;
+  selectedBank: BankData | null;
+}
+
+export interface AddContactModalState {
+  isOpen: boolean;
+  editingBank: BankData | null;
+}
+
+// Email Template Form Interfaces
+export interface EmailTemplateFormData {
+  name: string;
+  subject: string;
+  content?: string;
+}
+
+export interface CreateTemplateModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onCreateTemplate: (template: Omit<EmailTemplate, 'id' | 'lastEdited'>) => void;
+  editingTemplate?: EmailTemplate | null;
+}
+
+// User Form Interfaces
+export interface UserFormData {
+  firstName: string;
+  lastName?: string;
+  email: string;
+  username?: string;
+  password?: string;
+  passwordConfirm?: string;
+}
+
+export interface EditUserFormProps {
+  user: SettingsUser;
+  onBack: () => void;
+  onSave: (data: UserFormData) => void;
+}
+
+// Admin Form Interfaces
+export interface AdminFormData {
+  name: string;
+  description?: string;
+  firstName: string;
+  lastName?: string;
+  email: string;
+  username?: string;
+  password?: string;
+  passwordConfirm?: string;
+}
+
+export interface EditAdminFormProps {
+  onBack: () => void;
+  onSave: (data: AdminFormData) => void;
+  initialData?: Partial<AdminFormData>;
+}
+
+// Settings Page Interfaces
+export type PageState = 'roles' | 'editAdmin' | 'users' | 'editUser';
+
+export interface SettingsUser {
+  id: string;
+  name: string;
+  username: string;
+  email: string;
+  role: string;
+  status: 'Active' | 'Inactive';
+  password: string;
+  accessToken: string;
+}
+
+export interface SettingsFormData {
+  name: string;
+  description: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  username: string;
+  password: string;
+  passwordConfirm: string;
+}
+
+// Button Editor Form Interfaces
+export interface ButtonFormData {
+  text: string;
+  url: string;
+  color: string;
+  backgroundColor: string;
+  alignment: 'left' | 'center' | 'right';
+}
+
+export interface ButtonEditorProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onInsert: (buttonHtml: string) => void;
+  initialData?: Partial<ButtonFormData>;
 }
 

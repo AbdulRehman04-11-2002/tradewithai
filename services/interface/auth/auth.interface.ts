@@ -20,9 +20,9 @@ export interface RegisterFormValues {
     fullName: string;
     email: string;
     corporateName: string;
-    designation: string;
+    designation?: string;
     username: string;
     password: string;
     confirmPassword: string;
-    keepUpdated: boolean;
+    keepUpdated?: boolean;
 }

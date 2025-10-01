@@ -2,30 +2,24 @@
 
 import React, { useState } from 'react';
 import { LuChevronLeft, LuChevronRight, LuFilter, LuMenu, LuPencil, LuTrash2 } from 'react-icons/lu';
-
-interface User {
-  id: string;
-  name: string;
-  username: string;
-  email: string;
-  role: string;
-  status: 'Active' | 'Inactive';
-}
+import { SettingsUser } from '@/interfaces/interface';
 
 interface UsersListProps {
   onBack: () => void;
-  onEditUser: (user: User) => void;
+  onEditUser: (user: SettingsUser) => void;
 }
 
 export default function UsersList({ onBack, onEditUser }: UsersListProps) {
-  const [users] = useState<User[]>([
+  const [users] = useState<SettingsUser[]>([
     {
       id: '1',
       name: 'Kai Doe',
       username: 'KaiDoe',
       email: 'Kai@doe.com',
       role: 'User',
-      status: 'Active'
+      status: 'Active',
+      password: 'password123',
+      accessToken: 'token123'
     },
     {
       id: '2',
@@ -33,7 +27,9 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
       username: '-',
       email: 'John@doe.com',
       role: 'User',
-      status: 'Inactive'
+      status: 'Inactive',
+      password: 'password123',
+      accessToken: 'token123'
     },
     {
       id: '3',
@@ -41,7 +37,9 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
       username: 'J4ne',
       email: 'Jane@doe.com',
       role: 'User',
-      status: 'Active'
+      status: 'Active',
+      password: 'password123',
+      accessToken: 'token123'
     }
   ]);
 

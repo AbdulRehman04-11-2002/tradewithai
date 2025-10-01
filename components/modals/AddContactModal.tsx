@@ -1,88 +1,46 @@
 'use client'
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { LuX, LuBuilding2 } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { contactFormSchema } from '@/components/forms/banks/contact.validation';
+import { AddContactModalProps, ContactFormData } from '@/interfaces/interface';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
-interface FormData {
-  name: string;
-  phone: string;
-  email: string;
-}
-
-interface FormErrors {
-  name?: string;
-  phone?: string;
-  email?: string;
-}
-
-interface AddContactModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSubmit: (data: FormData) => void;
-}
-
 export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContactModalProps) {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    phone: '',
-    email: ''
+  const form = useForm<ContactFormData>({
+    resolver: yupResolver(contactFormSchema),
+    defaultValues: {
+      name: '',
+      phone: '',
+      email: ''
+    },
   });
 
-  const [errors, setErrors] = useState<FormErrors>({});
+  const { control, handleSubmit, formState: { errors }, reset } = form;
 
-  const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    // Name validation
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-
-    // Phone validation
-    if (!formData.phone) {
-      newErrors.phone = 'Phone number is required';
-    } else if (!isValidPhoneNumber(formData.phone)) {
-      newErrors.phone = 'Invalid phone number';
-    }
-
-    // Email validation
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Invalid email format';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (validateForm()) {
-      onSubmit(formData);
-      setFormData({ name: '', phone: '', email: '' });
-      setErrors({});
-      onClose();
-    }
-  };
-
-  const handleClose = () => {
-    setFormData({ name: '', phone: '', email: '' });
-    setErrors({});
+  const onFormSubmit = (values: ContactFormData) => {
+    onSubmit(values);
+    reset();
     onClose();
   };
 
-  const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    // Clear error when user starts typing
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: undefined }));
-    }
+  const handleClose = () => {
+    reset();
+    onClose();
   };
 
   return (
@@ -124,83 +82,94 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
           </h3>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-8">
-            {/* Name and Phone Row */}
-            <div className="grid grid-cols-2 gap-8">
-              {/* Name Field */}
-              <div className="space-y-1.5">
-                <label className="text-[#414651] text-sm font-medium leading-5">
-                  Name
-                </label>
-                <Input
-                  value={formData.name}
-                  onChange={(e) => handleInputChange('name', e.target.value)}
-                  placeholder="Ali"
-                  className={`h-12 px-4 py-3 border rounded-lg shadow-sm ${
-                    errors.name ? 'border-red-500' : 'border-[#d5d7da]'
-                  }`}
+          <Form {...form}>
+            <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-8">
+              {/* Name and Phone Row */}
+              <div className="grid grid-cols-2 gap-8">
+                {/* Name Field */}
+                <FormField
+                  control={control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem className="space-y-1.5">
+                      <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                        Name
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Ali"
+                          className="h-12 px-4 py-3 border border-[#d5d7da] rounded-lg shadow-sm"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-xs" />
+                    </FormItem>
+                  )}
                 />
-                {errors.name && (
-                  <p className="text-red-500 text-xs">{errors.name}</p>
-                )}
+
+                {/* Phone Field */}
+                <FormField
+                  control={control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem className="space-y-1.5">
+                      <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                        Phone*
+                      </FormLabel>
+                      <FormControl>
+                        <div className="phone-input-container">
+                          <PhoneInput
+                            value={field.value}
+                            onChange={field.onChange}
+                            defaultCountry="SA"
+                            placeholder="+966"
+                            className="phone-input"
+                            countrySelectProps={{
+                              className: "country-select"
+                            }}
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-xs" />
+                    </FormItem>
+                  )}
+                />
               </div>
 
-              {/* Phone Field */}
-              <div className="space-y-1.5">
-                <label className="text-[#414651] text-sm font-medium leading-5">
-                  Phone*
-                </label>
-                <div className={`phone-input-container ${errors.phone ? 'error' : ''}`}>
-                  <PhoneInput
-                    value={formData.phone}
-                    onChange={(value) => handleInputChange('phone', value || '')}
-                    defaultCountry="SA"
-                    placeholder="+966"
-                    className="phone-input"
-                    countrySelectProps={{
-                      className: "country-select"
-                    }}
-                  />
-                </div>
-                {errors.phone && (
-                  <p className="text-red-500 text-xs">{errors.phone}</p>
+              {/* Email Field */}
+              <FormField
+                control={control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                      Email
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        type="email"
+                        placeholder="Ali@gmail.com"
+                        className="h-12 px-4 py-3 border border-[#d5d7da] rounded-lg shadow-sm"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-xs" />
+                  </FormItem>
                 )}
-              </div>
-            </div>
-
-            {/* Email Field */}
-            <div className="space-y-1.5">
-              <label className="text-[#414651] text-sm font-medium leading-5">
-                Email
-              </label>
-              <Input
-                type="email"
-                value={formData.email}
-                onChange={(e) => handleInputChange('email', e.target.value)}
-                placeholder="Ali@gmail.com"
-                className={`h-12 px-4 py-3 border rounded-lg shadow-sm ${
-                  errors.email ? 'border-red-500' : 'border-[#d5d7da]'
-                }`}
               />
-              {errors.email && (
-                <p className="text-red-500 text-xs">{errors.email}</p>
-              )}
-            </div>
 
-            {/* Submit Button */}
-            <div className="flex justify-end pt-6">
-              <Button
-                type="submit"
-                className="bg-[#1aa053] hover:bg-[#18a04f] text-white font-semibold px-10 py-4 h-[57px] rounded-lg shadow-sm min-w-[131px]"
-              >
-                Add
-              </Button>
-            </div>
-          </form>
+              {/* Submit Button */}
+              <div className="flex justify-end pt-6">
+                <Button
+                  type="submit"
+                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white font-semibold px-10 py-4 h-[57px] rounded-lg shadow-sm min-w-[131px]"
+                >
+                  Add
+                </Button>
+              </div>
+            </form>
+          </Form>
         </div>
-
-        {/* Custom Styles for Phone Input */}
-        
       </DialogContent>
     </Dialog>
   );
