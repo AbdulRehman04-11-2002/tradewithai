@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { contactFormSchema } from '@/components/forms/banks/contact.validation';
 import { AddContactModalProps, ContactFormData } from '@/interfaces/interface';
-import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
 export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContactModalProps) {
@@ -30,7 +30,7 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, reset } = form;
+  const { control, handleSubmit, reset } = form;
 
   const onFormSubmit = (values: ContactFormData) => {
     onSubmit(values);

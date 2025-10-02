@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { LuEye, LuPencil } from 'react-icons/lu';
 import { cn } from '@/lib/utils';
-import { BankData, TableColumn, TabType } from '@/utils/bankTableConfig';
+import { BankData, TableColumn } from '@/utils/bankTableConfig';
 import { BankTableProps } from '@/interfaces/interface';
 
 export const BankTable: React.FC<BankTableProps> = ({

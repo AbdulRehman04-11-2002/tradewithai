@@ -10,14 +10,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
+import { useForm, Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { userFormSchema } from '@/components/forms/settings/user.validation';
-import { EditUserFormProps, UserFormData, SettingsUser } from '@/interfaces/interface';
+import { EditUserFormProps, UserFormData } from '@/interfaces/interface';
 
 export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps) {
   const form = useForm<UserFormData>({
-    resolver: yupResolver(userFormSchema) as any,
+    resolver: yupResolver(userFormSchema) as Resolver<UserFormData>,
     defaultValues: {
       firstName: user.name.split(' ')[0] || '',
       lastName: user.name.split(' ').slice(1).join(' ') || '',
@@ -28,7 +28,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
     },
   });
 
-  const { control, handleSubmit, formState: { errors } } = form;
+  const { control, handleSubmit } = form;
 
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);

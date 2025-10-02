@@ -1,7 +1,7 @@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useForm } from "react-hook-form";
+import { useForm, Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerSchema } from "./register.validation";
 import Image from 'next/image';
@@ -16,7 +16,7 @@ export default function RegisterForm(): React.ReactNode {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const form = useForm<RegisterFormValues>({
-        resolver: yupResolver(registerSchema) as any,
+        resolver: yupResolver(registerSchema) as Resolver<RegisterFormValues>,
         defaultValues: {
             fullName: "",
             email: "",

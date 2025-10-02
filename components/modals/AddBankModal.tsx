@@ -5,7 +5,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { LuX, LuBuilding2 } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   Form,
@@ -36,7 +35,7 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, reset } = form;
+  const { control, handleSubmit, reset } = form;
 
   const onFormSubmit = (values: BankFormData) => {
     onSubmit(values);

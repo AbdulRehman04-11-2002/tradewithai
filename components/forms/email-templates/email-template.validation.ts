@@ -14,5 +14,5 @@ export const emailTemplateFormSchema = yup.object().shape({
   content: yup
     .string()
     .max(5000, 'Content must be at most 5000 characters')
-    .notRequired(),
+    .optional(),
 });

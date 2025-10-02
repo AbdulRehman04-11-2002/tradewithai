@@ -156,6 +156,10 @@ export interface AddBankButtonProps {
 // Bank Modals Interfaces
 export interface BankModalsProps {
   onContactAdded?: (contactData: any, bank: BankData) => void;
+  bankDetailsModal: BankDetailsModalState;
+  addContactModal: AddContactModalState;
+  closeBankDetailsModal: () => void;
+  closeAddContactModal: () => void;
 }
 
 // Modal State Interfaces

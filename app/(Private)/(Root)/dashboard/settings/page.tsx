@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react';
-import { IRole, PageState, SettingsUser } from '@/interfaces/interface';
+import { IRole, PageState, SettingsUser, AdminFormData, UserFormData } from '@/interfaces/interface';
 import RolesList from '@/components/settings/RolesList';
 import EditAdminForm from '@/components/settings/EditAdminForm';
 import UsersList from '@/components/settings/UsersList';
@@ -19,9 +19,9 @@ export default function RolesAndPermissionPage() {
   const handleEditRole = (roleId: string) => settingsHelpers.handleEditRole(roleId, rolesList, setCurrentPage);
   const handleDeleteRole = (roleId: string) => settingsHelpers.handleDeleteRole(roleId);
   const handleBackToRoles = () => settingsHelpers.handleBackToRoles(setCurrentPage);
-  const handleSaveAdmin = (data: any) => settingsHelpers.handleSaveAdmin(data, setCurrentPage);
+  const handleSaveAdmin = (data: AdminFormData) => settingsHelpers.handleSaveAdmin(data, setCurrentPage);
   const handleEditUser = (user: SettingsUser) => settingsHelpers.handleEditUser(user, setEditingUser, setCurrentPage);
-  const handleSaveUser = (data: any) => settingsHelpers.handleSaveUser(data, setCurrentPage, setEditingUser);
+  const handleSaveUser = (data: UserFormData) => settingsHelpers.handleSaveUser(data, setCurrentPage, setEditingUser);
 
   // Render appropriate component based on current page
   if (currentPage === 'editAdmin') {

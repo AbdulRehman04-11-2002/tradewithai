@@ -6,6 +6,7 @@ import {
   TabType, 
   BankData,
 } from '@/utils/bankTableConfig';
+import { BankFormData, ContactFormData } from '@/interfaces/interface';
 import { TabNavigation } from '@/components/dashboard/my-banks/TabNavigation';
 import { BankTable } from '@/components/dashboard/my-banks/BankTable';
 import { PaginationControls } from '@/components/dashboard/my-banks/PaginationControls';
@@ -24,8 +25,8 @@ export default function MyBanksPage() {
     bankDetailsModal,
     addContactModal,
     openBankDetailsModal,
-    closeBankDetailsModal,
     openAddContactModal,
+    closeBankDetailsModal,
     closeAddContactModal,
   } = useBankModals();
 
@@ -35,12 +36,12 @@ export default function MyBanksPage() {
   const currentColumns = currentTabConfig.columns;
 
   // Event handlers
-  const handleBankAdded = (bankData: any) => {
+  const handleBankAdded = (bankData: BankFormData) => {
     console.log('Bank added:', bankData);
     // Here you would typically refresh the data or update the state
   };
 
-  const handleContactAdded = (contactData: any, bank: BankData) => {
+  const handleContactAdded = (contactData: ContactFormData, bank: BankData) => {
     console.log('Contact added:', contactData, 'to bank:', bank);
     // Here you would typically refresh the data or update the state
   };
@@ -84,7 +85,13 @@ export default function MyBanksPage() {
       />
 
       {/* Modals */}
-      <BankModals onContactAdded={handleContactAdded} />
+      <BankModals 
+        onContactAdded={handleContactAdded}
+        bankDetailsModal={bankDetailsModal}
+        addContactModal={addContactModal}
+        closeBankDetailsModal={closeBankDetailsModal}
+        closeAddContactModal={closeAddContactModal}
+      />
     </div>
   );
 }

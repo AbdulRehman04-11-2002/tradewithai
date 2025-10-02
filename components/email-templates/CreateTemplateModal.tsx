@@ -4,7 +4,6 @@ import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Form,
   FormControl,
@@ -13,11 +12,10 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
+import { useForm, Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { emailTemplateFormSchema } from '@/components/forms/email-templates/email-template.validation';
 import { CreateTemplateModalProps, EmailTemplateFormData } from '@/interfaces/interface';
-import { EmailTemplate } from '@/interfaces/emailTemplate';
 
 export default function CreateTemplateModal({
   isOpen,
@@ -26,7 +24,7 @@ export default function CreateTemplateModal({
   editingTemplate
 }: CreateTemplateModalProps) {
   const form = useForm<EmailTemplateFormData>({
-    resolver: yupResolver(emailTemplateFormSchema) as any,
+    resolver: yupResolver(emailTemplateFormSchema) as Resolver<EmailTemplateFormData>,
     defaultValues: {
       name: editingTemplate?.name || '',
       subject: editingTemplate?.subject || '',
@@ -34,7 +32,7 @@ export default function CreateTemplateModal({
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, reset } = form;
+  const { control, handleSubmit, formState: { }, reset } = form;
 
   const onFormSubmit = (values: EmailTemplateFormData) => {
     onCreateTemplate({

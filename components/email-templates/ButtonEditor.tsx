@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 
 export default function ButtonEditor({ isOpen, onClose, onInsert, initialData }: ButtonEditorProps) {
   const form = useForm<ButtonFormData>({
-    resolver: yupResolver(buttonFormSchema) as any,
+    resolver: yupResolver(buttonFormSchema),
     defaultValues: {
       text: initialData?.text || 'Button Text',
       url: initialData?.url || '#',
@@ -30,7 +30,7 @@ export default function ButtonEditor({ isOpen, onClose, onInsert, initialData }:
     },
   });
 
-  const { control, handleSubmit, watch, formState: { errors } } = form;
+  const { control, handleSubmit, watch, formState: { } } = form;
   const watchedValues = watch();
 
   const onFormSubmit = (data: ButtonFormData) => {

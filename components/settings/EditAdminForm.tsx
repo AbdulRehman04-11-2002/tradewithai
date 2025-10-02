@@ -13,14 +13,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
+import { useForm, Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { adminFormSchema } from '@/components/forms/settings/admin.validation';
 import { EditAdminFormProps, AdminFormData } from '@/interfaces/interface';
 
 export default function EditAdminForm({ onBack, onSave, initialData }: EditAdminFormProps) {
   const form = useForm<AdminFormData>({
-    resolver: yupResolver(adminFormSchema) as any,
+    resolver: yupResolver(adminFormSchema) as Resolver<AdminFormData>,
     defaultValues: {
       name: 'Author',
       description: 'Authors can manage and publish the content they created',
@@ -34,7 +34,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, watch } = form;
+  const { control, handleSubmit, watch } = form;
 
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);

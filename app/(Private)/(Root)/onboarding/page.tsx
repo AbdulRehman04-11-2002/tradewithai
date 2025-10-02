@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import OnboardingStage1 from '../../../components/onBoarding/components/OnboardingStage1';
-import OnboardingStage2 from '../../../components/onBoarding/components/OnboardingStage2';
-import OnboardingStage3 from '../../../components/onBoarding/components/OnboardingStage3';
-import CompleteStage from '../../../components/onBoarding/components/CompleteStage';
+import OnboardingStage1 from '../../../../components/onBoarding/components/OnboardingStage1';
+import OnboardingStage2 from '../../../../components/onBoarding/components/OnboardingStage2';
+import OnboardingStage3 from '../../../../components/onBoarding/components/OnboardingStage3';
+import CompleteStage from '../../../../components/onBoarding/components/CompleteStage';
 
 export default function OnboardingStagesPage() {
   const [stage, setStage] = useState(1);
@@ -82,7 +82,7 @@ export default function OnboardingStagesPage() {
               dbType={dbType}
               onDbTypeChange={setDbType}
               connection={connection}
-              onConnectionChange={(field, val) => setConnection(prev => ({ ...prev, [field]: val }))}
+              onConnectionChange={(field: string, val: string) => setConnection(prev => ({ ...prev, [field]: val }))}
             />
           )}
           {stage === 3 && (<OnboardingStage3 domain={domain} onDomainChange={setDomain} dnsType={dnsType} onDnsTypeChange={setDnsType}
