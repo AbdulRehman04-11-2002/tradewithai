@@ -15,11 +15,13 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { IoIosEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
-import {LoginPayload} from "@/services/interface/auth/auth.interface"
+import { LoginPayload } from "@/services/interface/auth/auth.interface";
 import Link from "next/link";
+import { useLogin } from "@/services/mutation/auth.mutation";
 
 export default function LoginForm(): React.ReactNode {
   const [showPassword, setShowPassword] = useState(false);
+  const loginMutation = useLogin();
 
   const form = useForm<LoginPayload>({
     resolver: yupResolver(loginSchema),
@@ -31,7 +33,9 @@ export default function LoginForm(): React.ReactNode {
 
   const { control, handleSubmit, formState: { errors } } = form;
 
-  const onSubmit = (values: LoginPayload) => console.log("Login form values:", values);
+  const onSubmit = (values: LoginPayload) => {
+    loginMutation.mutate(values);
+  };
 
   return (
     <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-lg mx-auto">
@@ -100,11 +104,13 @@ export default function LoginForm(): React.ReactNode {
             </div>
             <a href="#" className="text-blue-600 hover:underline">Forgot password?</a>
           </div>
-          <Link href='/onboarding'>
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200">
-              Login
-            </Button>
-          </Link>
+          <Button 
+            type="submit" 
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled={loginMutation.isPending || !form.formState.isValid}
+          >
+            {loginMutation.isPending ? 'Logging in...' : 'Login'}
+          </Button>
         </form>
       </Form>
       <div className="mt-2 text-center">

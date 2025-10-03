@@ -8,15 +8,17 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { IoIosEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
-import { RegisterFormValues } from "@/services/interface/auth/auth.interface"
+import { RegisterPayload, RegisterFormData } from "@/services/interface/auth/auth.interface";
 import Link from "next/link";
+import { useRegister } from "@/services/mutation/auth.mutation";
 
 export default function RegisterForm(): React.ReactNode {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const registerMutation = useRegister();
 
-    const form = useForm<RegisterFormValues>({
-        resolver: yupResolver(registerSchema) as Resolver<RegisterFormValues>,
+    const form = useForm<RegisterFormData>({
+        resolver: yupResolver(registerSchema) as Resolver<RegisterFormData>,
         defaultValues: {
             fullName: "",
             email: "",
@@ -29,7 +31,20 @@ export default function RegisterForm(): React.ReactNode {
         },
     });
 
-    const onSubmit = (values: RegisterFormValues) => console.log("Register form values:", values);
+    const onSubmit = (values: RegisterFormData) => {
+        // Transform form data to API payload
+        const payload: RegisterPayload = {
+            email: values.email,
+            password: values.password,
+            fullName: values.fullName,
+            corporateName: values.corporateName,
+            designation: values.designation,
+            username: values.username,
+            role: "corporate",
+        };
+        
+        registerMutation.mutate(payload);
+    };
 
     return (
         <div className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-2xl mx-auto">
@@ -225,8 +240,12 @@ export default function RegisterForm(): React.ReactNode {
                             </FormItem>
                         )}
                     />
-                    <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200">
-                        Let&apos;s start
+                    <Button 
+                        type="submit" 
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled={registerMutation.isPending || !form.formState.isValid}
+                    >
+                        {registerMutation.isPending ? 'Creating account...' : "Let's start"}
                     </Button>
                 </form>
             </Form>

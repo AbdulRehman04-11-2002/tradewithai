@@ -8,12 +8,43 @@ export interface LoginPayload {
 export interface RegisterPayload {
     email: string;
     password: string;
-    name: string;
+    fullName: string;
+    corporateName: string;
+    designation: string;
+    username: string;
+    role: string;
 }
 
-export interface AuthUser extends User {
+export interface LoginResponse {
+    user: {
+        id: string;
+        email: string;
+        isActive: boolean;
+    };
     accessToken: string;
-    refreshToken?: string;
+    refreshToken: string;
+}
+
+export interface RegisterResponse {
+    user: {
+        id: string;
+        email: string;
+        username: string;
+        isActive: boolean;
+        createdAt: string;
+        updatedAt: string;
+    };
+    accessToken: string;
+    refreshToken: string;
+}
+
+export interface LogoutResponse {
+    message: string;
+}
+
+export interface RegisterFormData extends Omit<RegisterPayload, 'role'> {
+    confirmPassword: string;
+    keepUpdated: boolean;
 }
 
 export interface RegisterFormValues {
