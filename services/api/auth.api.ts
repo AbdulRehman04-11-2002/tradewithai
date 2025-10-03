@@ -1,31 +1,32 @@
 import { ApiResponse } from "../interface";
-import { AuthUser, LoginPayload, RegisterPayload } from "../interface/auth/auth.interface";
+import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse } from "../interface/auth/auth.interface";
 import axiosService from "../middleware/axios.middleware";
 import Routes from "../routes/routes";
 
 class AuthApiService  {
 
-  async login(credentials: LoginPayload): Promise<ApiResponse<AuthUser>> {
-    const { data } = await axiosService.post<ApiResponse<AuthUser>>(Routes.Auth.login, credentials);
+  async login(credentials: LoginPayload): Promise<LoginResponse> {
+    const response = await axiosService.post<LoginResponse>(Routes.Auth.login, credentials);
+    return response.data;
+  }
+
+  async register(payload: RegisterPayload): Promise<RegisterResponse> {
+    const response = await axiosService.post<RegisterResponse>(Routes.Auth.register, payload);
+    return response.data;
+  }
+
+  async logout(): Promise<LogoutResponse> {
+    const response = await axiosService.post<LogoutResponse>(Routes.Auth.logout);
+    return response.data;
+  }
+
+  async refreshToken(): Promise<ApiResponse<LoginResponse>> {
+    const { data } = await axiosService.post<ApiResponse<LoginResponse>>(Routes.Auth.refreshToken);
     return data;
   }
 
-  async register(payload: RegisterPayload): Promise<ApiResponse<AuthUser>> {
-    const { data } = await axiosService.post<ApiResponse<AuthUser>>(Routes.Auth.register, payload);
-    return data;
-  }
-
-  async logout(): Promise<void> {
-    await axiosService.post<void>(Routes.Auth.logout);
-  }
-
-  async refreshToken(): Promise<ApiResponse<AuthUser>> {
-    const { data } = await axiosService.post<ApiResponse<AuthUser>>(Routes.Auth.refreshToken);
-    return data;
-  }
-
-  async getCurrentUser(): Promise<ApiResponse<AuthUser>> {
-      const { data } = await axiosService.get<ApiResponse<AuthUser>>(Routes.Auth.me);
+  async getCurrentUser(): Promise<ApiResponse<LoginResponse>> {
+      const { data } = await axiosService.get<ApiResponse<LoginResponse>>(Routes.Auth.me);
       return data;
   }
 }

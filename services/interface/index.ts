@@ -4,15 +4,20 @@ export interface ApiResponse<T> {
     success: boolean;
     headers: any
     data: T;
-  }
-  
-  export interface Pagination {
+}
+
+export interface ApiErrorResponse {
+    statusCode: number;
+    message: string;
+}
+
+export interface Pagination {
     page: number;
     pageSize: number;
     total: number;
-  }
-  
-  export interface PaginatedResponse<T> extends ApiResponse<T[]> {
+}
+
+export interface PaginatedResponse<T> extends ApiResponse<T[]> {
     pagination: Pagination;
-  }
+}
   

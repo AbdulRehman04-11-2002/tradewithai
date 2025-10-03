@@ -28,12 +28,12 @@ const Navbar = () => {
 
         <div className="flex items-center space-x-3">
           <Link href="/login">
-            <button className="text-gray-700 hover:text-gray-900 font-medium px-4 py-2">
+            <button className="text-gray-700 hover:text-gray-900 font-medium px-4 py-2 rounded-lg transition-all duration-300 hover:bg-gray-100 hover:scale-105 cursor-pointer">
               Sign In
             </button>
           </Link>
           <Link href="/register">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium">
+            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer">
               Sign Up
             </button>
           </Link>
