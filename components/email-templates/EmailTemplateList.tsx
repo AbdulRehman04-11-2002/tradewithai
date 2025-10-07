@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { LuPlus, LuPencil } from 'react-icons/lu';
-import { EmailTemplate } from '@/interfaces/emailTemplate';
+import { LuPlus, LuPencil, LuTrash2 } from 'react-icons/lu';
+import { EmailTemplate } from '@/services/interface/email-template/email-template.interface';
 
 interface EmailTemplateListProps {
   templates: EmailTemplate[];
@@ -11,6 +11,7 @@ interface EmailTemplateListProps {
   onSelectTemplate: (template: EmailTemplate) => void;
   onCreateTemplate: () => void;
   onEditTemplate: () => void;
+  onDeleteTemplate: (templateId: string) => void;
 }
 
 export default function EmailTemplateList({
@@ -18,7 +19,8 @@ export default function EmailTemplateList({
   selectedTemplate,
   onSelectTemplate,
   onCreateTemplate,
-  onEditTemplate
+  onEditTemplate,
+  onDeleteTemplate
 }: EmailTemplateListProps) {
   return (
     <div className="w-[343px] h-full bg-[rgba(234,234,239,0.16)] border-r border-[rgba(0,0,0,0.18)] flex flex-col">
@@ -53,28 +55,41 @@ export default function EmailTemplateList({
                 : "hover:bg-[rgba(217,217,217,0.48)] border-[rgba(151,151,151,0.37)]"
             )}
           >
-            {/* Template Name */}
+            {/* Template Subject */}
             <h4 className="text-[#32324d] font-medium text-[16px] leading-[20px] mb-2">
-              {template.name}
+              {template.key}
             </h4>
             
-            {/* Last Edited */}
-            <p className="text-[#32324d] text-[14px] leading-[20px]">
-              Last edited: {template.lastEdited}
+            
+            {/* Last Updated */}
+            <p className="text-[#32324d] text-[12px] leading-[20px]">
+              Last edited: {new Date(template.updatedAt).toLocaleDateString()}
             </p>
 
-            {/* Edit Button for Selected Template */}
+            {/* Action Buttons for Selected Template */}
             {selectedTemplate?.id === template.id && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onEditTemplate();
-                }}
-                className="absolute right-4 top-4 p-1 hover:bg-white/20 rounded transition-colors"
-                title="Edit template"
-              >
-                <LuPencil className="w-3 h-3 text-[#293fcc]" />
-              </button>
+              <div className="absolute right-4 top-4 flex gap-1">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEditTemplate();
+                  }}
+                  className="p-1 hover:bg-white/20 rounded transition-colors"
+                  title="Edit template"
+                >
+                  <LuPencil className="w-3 h-3 text-[#293fcc]" />
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDeleteTemplate(template.id);
+                  }}
+                  className="p-1 hover:bg-white/20 rounded transition-colors"
+                  title="Delete template"
+                >
+                  <LuTrash2 className="w-3 h-3 text-red-500" />
+                </button>
+              </div>
             )}
           </div>
         ))}

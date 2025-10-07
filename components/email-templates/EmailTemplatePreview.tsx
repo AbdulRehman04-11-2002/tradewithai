@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react';
-import { EmailTemplate } from '@/interfaces/emailTemplate';
+import { EmailTemplate } from '@/services/interface/email-template/email-template.interface';
 
 interface EmailTemplatePreviewProps {
   template: EmailTemplate | null;
@@ -27,7 +27,7 @@ export default function EmailTemplatePreview({
         {/* Preview Header - part of the white container */}
         <div className="px-6 py-4 border-b border-gray-200 flex-shrink-0">
           <h3 className="text-[18px] font-medium text-gray-800">
-            {template.name} (Preview)
+            {template.subject} (Preview)
           </h3>
         </div>
 

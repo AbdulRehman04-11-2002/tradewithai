@@ -82,6 +82,11 @@ class AxiosService {
     return this.transformResponse(response);
   }
 
+  async patch<T>(url: string, data?: unknown, config?: RequestConfig): Promise<ApiResponse<T>> {
+    const response = await this.client.patch<T>(url, data, this.transformConfig(config));
+    return this.transformResponse(response);
+  }
+
   async delete<T>(url: string, config?: RequestConfig): Promise<ApiResponse<T>> {
     const response = await this.client.delete<T>(url, this.transformConfig(config));
     return this.transformResponse(response);

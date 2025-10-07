@@ -13,6 +13,14 @@ class Routes {
       profile: (userId: string) => `/users/${userId}`,
       updateProfile: (userId: string) => `/users/${userId}`,
     };
+
+    static EmailTemplates = {
+      list: (params?: { search?: string; key?: string }) => this.withQueryParams('/email-templates', params),
+      create: '/email-templates',
+      getById: (id: string) => `/email-templates/${id}`,
+      update: (id: string) => `/email-templates/${id}`,
+      delete: (id: string) => `/email-templates/${id}`,
+    };
   
     private static withQueryParams(
         path: string,
