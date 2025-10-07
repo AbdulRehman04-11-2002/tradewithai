@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import { LuPencil, LuCheck, LuX } from 'react-icons/lu';
-import { EmailTemplate } from '@/interfaces/emailTemplate';
+import { EmailTemplate } from '@/services/interface/email-template/email-template.interface';
 import ButtonEditor from './ButtonEditor';
 import Toolbar from './Toolbar';
 import { KEYBOARD_SHORTCUTS, CONTENT_EDITOR_STYLES } from './constants';
@@ -11,75 +11,74 @@ interface EmailTemplateEditorProps {
   template: EmailTemplate | null;
   onUpdateTemplate: (template: EmailTemplate) => void;
   onPreview: () => void;
+  isUpdating?: boolean;
 }
 
 export default function EmailTemplateEditor({
   template,
   onUpdateTemplate,
-  onPreview
+  onPreview,
+  isUpdating = false
 }: EmailTemplateEditorProps) {
-  const [isEditingName, setIsEditingName] = useState(false);
-  const [tempName, setTempName] = useState(template?.name || '');
+  const [isEditingKey, setIsEditingKey] = useState(false);
+  const [tempKey, setTempKey] = useState(template?.key || '');
   const [isButtonEditorOpen, setIsButtonEditorOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   // Initialize content when template changes
   React.useEffect(() => {
     if (template && contentRef.current) {
-      setTempName(template.name);
+      setTempKey(template.key);
       contentRef.current.innerHTML = template.content || '';
     }
   }, [template?.id]);
 
-  // Update template helper
-  const updateTemplate = useCallback((updates: Partial<EmailTemplate>) => {
-    if (template) {
-      onUpdateTemplate({ ...template, ...updates });
-    }
-  }, [template, onUpdateTemplate]);
-
-  // Handle subject changes
-  const handleSubjectChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    updateTemplate({ subject: e.target.value });
-  }, [updateTemplate]);
-
-  // Handle content changes
-  const handleContentChange = useCallback(() => {
-    if (contentRef.current) {
-      updateTemplate({ content: contentRef.current.innerHTML });
-    }
-  }, [updateTemplate]);
+  // Handle save and preview
+  const handleSaveAndPreview = useCallback(() => {
+    if (!template) return;
+    
+    // Get current values from the form
+    const currentContent = contentRef.current?.innerHTML || template.content;
+    
+    // Update the template with all current values
+    onUpdateTemplate({
+      ...template,
+      key: tempKey,
+      content: currentContent
+    });
+    
+    // Switch to preview mode
+    onPreview();
+  }, [template, tempKey, onUpdateTemplate, onPreview]);
 
   // Execute formatting commands
   const executeCommand = useCallback((command: string, value?: string) => {
     document.execCommand(command, false, value);
-    setTimeout(handleContentChange, 0);
-  }, [handleContentChange]);
+  }, []);
 
-  // Name editing functions
-  const handleNameEdit = () => setIsEditingName(true);
+  // Key editing functions
+  const handleKeyEdit = () => setIsEditingKey(true);
   
-  const handleNameSave = () => {
-    if (tempName.trim()) {
-      updateTemplate({ name: tempName.trim() });
+  const handleKeySave = () => {
+    if (tempKey.trim()) {
+      setTempKey(tempKey.trim());
     }
-    setIsEditingName(false);
+    setIsEditingKey(false);
   };
 
-  const handleNameCancel = () => {
-    setTempName(template?.name || '');
-    setIsEditingName(false);
+  const handleKeyCancel = () => {
+    setTempKey(template?.key || '');
+    setIsEditingKey(false);
   };
 
   // Insert button
   const insertButton = useCallback((buttonHtml?: string) => {
     if (buttonHtml) {
       document.execCommand('insertHTML', false, buttonHtml);
-      setTimeout(handleContentChange, 0);
     } else {
       setIsButtonEditorOpen(true);
     }
-  }, [handleContentChange]);
+  }, []);
 
   // Handle keyboard shortcuts
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
@@ -100,42 +99,42 @@ export default function EmailTemplateEditor({
   }
 
   return (
-    <div className="flex-1 bg-gray-100 flex flex-col h-full p-6">
+    <div className="flex-1 bg-gray-100 flex flex-col h-full p-6 min-h-0">
       {/* Header with Template Name and Edit Icon */}
       <div className="bg-white rounded-lg shadow-sm mb-4 flex-shrink-0">
         <div className="p-6 border-b border-[#e2e2ea]">
           <div className="flex items-center justify-between">
           <div>
               <div className="flex items-center gap-3 mb-2">
-                {isEditingName ? (
+                {isEditingKey ? (
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
-                      value={tempName}
-                      onChange={(e) => setTempName(e.target.value)}
+                      value={tempKey}
+                      onChange={(e) => setTempKey(e.target.value)}
                       className="text-[#32324d] font-medium text-[24px] bg-transparent border-b-2 border-[#293fcc] outline-none"
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleNameSave();
-                        if (e.key === 'Escape') handleNameCancel();
+                        if (e.key === 'Enter') handleKeySave();
+                        if (e.key === 'Escape') handleKeyCancel();
                       }}
                       autoFocus
                     />
-                    <button onClick={handleNameSave} className="text-green-600 hover:text-green-700">
+                    <button onClick={handleKeySave} className="text-green-600 hover:text-green-700">
                       <LuCheck className="h-5 w-5" />
                     </button>
-                    <button onClick={handleNameCancel} className="text-red-600 hover:text-red-700">
+                    <button onClick={handleKeyCancel} className="text-red-600 hover:text-red-700">
                       <LuX className="h-5 w-5" />
                     </button>
                   </div>
                 ) : (
                   <>
                     <h1 className="text-[24px] font-medium text-[#32324d]">
-              {template.name}
+                      {template.subject}
                     </h1>
                     <button 
-                      onClick={handleNameEdit}
+                      onClick={handleKeyEdit}
                       className="text-[#666687] hover:text-[#293fcc] transition-colors p-1"
-                      title="Edit template name"
+                      title="Edit template key"
                     >
                       <LuPencil className="h-5 w-5" />
                     </button>
@@ -144,9 +143,12 @@ export default function EmailTemplateEditor({
               </div>
               <p className="text-[#666687] text-[16px]">Real time editing</p>
             </div>
+          </div>
         </div>
       </div>
 
+      {/* Main Editor Container */}
+      <div className="bg-white rounded-lg shadow-sm flex flex-col flex-1 min-h-0">
         {/* Toolbar */}
         <Toolbar 
           onExecuteCommand={executeCommand}
@@ -154,42 +156,45 @@ export default function EmailTemplateEditor({
         />
 
         {/* Subject Field */}
-        <div className="px-6 py-4 border-b border-[#e2e2ea] bg-white flex-shrink-0">
+        <div className="px-6 py-4 border-b border-[#e2e2ea] flex-shrink-0">
           <input
             type="text"
             value={template.subject}
-            onChange={handleSubjectChange}
+            onChange={(e) => {
+              // Update local state only, will be saved on "Save and preview"
+              const updatedTemplate = { ...template, subject: e.target.value };
+              onUpdateTemplate(updatedTemplate);
+            }}
             placeholder="Subject: New Bid on Request #[Request Number]"
             className="w-full text-[16px] text-gray-900 placeholder-gray-500 bg-transparent border-none outline-none"
           />
         </div>
 
-        {/* Content Editor */}
-        <div className="flex-1 px-6 py-4 bg-white min-h-0">
+        {/* Content Editor - Scrollable Area */}
+        <div className="flex-1 px-6 py-4 overflow-y-auto min-h-0">
           <div
             ref={contentRef}
             contentEditable
-            onInput={handleContentChange}
             onKeyDown={handleKeyDown}
-            className="min-h-full text-[16px] leading-relaxed text-gray-900 focus:outline-none"
+            className="min-h-[200px] text-[16px] leading-relaxed text-gray-900 focus:outline-none"
             style={CONTENT_EDITOR_STYLES}
             suppressContentEditableWarning={true}
             onPaste={(e) => {
               e.preventDefault();
               const text = e.clipboardData.getData('text/plain');
               document.execCommand('insertText', false, text);
-              handleContentChange();
             }}
           />
         </div>
 
-        {/* Bottom Section with Create and Preview Button */}
-        <div className="px-6 py-4 border-t border-[#e2e2ea] bg-white flex justify-end flex-shrink-0">
+        {/* Bottom Section with Save and Preview Button */}
+        <div className="px-6 py-4 border-t border-[#e2e2ea] flex justify-end flex-shrink-0">
           <button
-            onClick={onPreview}
-            className="bg-[#4f46e5] text-white px-6 py-3 rounded-lg text-[16px] font-medium hover:bg-[#4338ca] transition-colors"
+            onClick={handleSaveAndPreview}
+            disabled={isUpdating}
+            className="bg-[#4f46e5] text-white px-6 py-3 rounded-lg text-[16px] font-medium hover:bg-[#4338ca] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Create and preview
+            {isUpdating ? 'Saving...' : 'Save and preview'}
           </button>
         </div>
       </div>
