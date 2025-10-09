@@ -3,7 +3,7 @@ import { ReactNodeViewRenderer } from '@tiptap/react';
 import { ButtonNodeView } from './ButtonNodeView';
 
 export interface ButtonOptions {
-  HTMLAttributes: Record<string, any>;
+  HTMLAttributes: Record<string, string | number | boolean>;
 }
 
 declare module '@tiptap/core' {

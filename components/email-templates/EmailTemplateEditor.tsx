@@ -34,7 +34,6 @@ export default function EmailTemplateEditor({
   const [editedKey, setEditedKey] = useState('');
   const [isButtonModalOpen, setIsButtonModalOpen] = useState(false);
   const [editingButton, setEditingButton] = useState<ButtonConfig | null>(null);
-  const [selectedButtonElement, setSelectedButtonElement] = useState<HTMLElement | null>(null);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -126,7 +125,6 @@ export default function EmailTemplateEditor({
     editor.chain().focus().setButton(buttonConfig).run();
     setIsButtonModalOpen(false);
     setEditingButton(null);
-    setSelectedButtonElement(null);
   };
 
 
@@ -134,7 +132,7 @@ export default function EmailTemplateEditor({
   // Clean event listener for button editing
   useEffect(() => {
     const handleEditButton = (event: CustomEvent) => {
-      const { attrs, updateAttributes, deleteNode } = event.detail;
+      const { attrs } = event.detail;
       setEditingButton(attrs);
       setIsButtonModalOpen(true);
     };
@@ -436,7 +434,6 @@ export default function EmailTemplateEditor({
         onClose={() => {
           setIsButtonModalOpen(false);
           setEditingButton(null);
-          setSelectedButtonElement(null);
         }}
         onInsert={handleInsertButton}
         existingButton={editingButton ?? undefined}
