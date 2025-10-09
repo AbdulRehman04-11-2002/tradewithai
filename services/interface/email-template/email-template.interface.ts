@@ -27,3 +27,15 @@ export interface EmailTemplateListParams {
   search?: string;
   key?: string;
 }
+
+export interface ButtonConfig {
+  text: string;
+  url: string;
+  bgColor: string;
+  textColor: string;
+  fontSize: string;
+  paddingVertical: string;
+  paddingHorizontal: string;
+  borderRadius: string;
+  alignment: 'left' | 'center' | 'right';
+}

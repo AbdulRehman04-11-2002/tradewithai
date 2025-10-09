@@ -2,48 +2,61 @@
 
 import React from 'react';
 import { EmailTemplate } from '@/services/interface/email-template/email-template.interface';
+import { processedContent } from '@/utils/helper';
 
 interface EmailTemplatePreviewProps {
   template: EmailTemplate | null;
-  isVisible?: boolean;
 }
 
 export default function EmailTemplatePreview({
-  template,
-  isVisible = true
+  template
 }: EmailTemplatePreviewProps) {
-  if (!template || !isVisible) {
+  
+  if (!template) {
     return (
-      <div className="flex-1 bg-gray-100 flex items-center justify-center">
-        <p className="text-gray-500 text-[16px]">Select a template to preview</p>
+      <div className="flex-1 flex items-center justify-center bg-[rgba(234,234,239,0.16)]">
+        <p className="text-[#606060] text-[14px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+          Select a template to preview
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 bg-gray-100 flex flex-col p-6">
-      {/* Single unified white container */}
-      <div className="bg-white rounded-lg shadow-sm flex-1 flex flex-col overflow-hidden">
-        {/* Preview Header - part of the white container */}
-        <div className="px-6 py-4 border-b border-gray-200 flex-shrink-0">
-          <h3 className="text-[18px] font-medium text-gray-800">
-            {template.subject} (Preview)
-          </h3>
-        </div>
+    <div className="flex-1 bg-[rgba(234,234,239,0.16)] border-r border-[rgba(0,0,0,0.18)] flex flex-col overflow-hidden">
+      {/* Header */}
+      <div className="h-[52px] px-[38px] flex items-center flex-shrink-0 bg-[rgba(234,234,239,0.16)] border-b border-[rgba(0,0,0,0.18)]">
+        <h1 className="font-semibold text-[18px] leading-[20px] text-[#32324d]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+          {template.key}
+        </h1>
+      </div>
 
-        {/* Email Content - seamlessly connected */}
-        <div className="flex-1 p-6 overflow-y-auto">
-          <div 
-            dangerouslySetInnerHTML={{ __html: template.content }}
-            style={{
-              fontFamily: 'system-ui, -apple-system, sans-serif',
-              fontSize: '16px',
-              lineHeight: '1.6',
-              color: '#111827'
-            }}
-          />
+      {/* Preview Container */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="bg-[#f8f8f8] rounded-tl-[4px] rounded-tr-[4px] mx-[8px] mt-[7px] flex flex-col" style={{ minHeight: '460px' }}>
+          {/* Subject Line */}
+          <div className="px-[20px] py-[18px] bg-[rgba(255,255,255,0.86)] border border-[rgba(0,0,0,0.09)] rounded-tl-[4px] rounded-tr-[4px]">
+            <p className="text-[14px] leading-[22px] text-black" style={{ fontFamily: 'Poppins, sans-serif' }}>
+              {template.subject}
+            </p>
+          </div>
+
+          {/* Content Preview */}
+          <div className="px-[20px] py-[18px] bg-[rgba(255,255,255,0.86)] border border-[rgba(0,0,0,0.14)] rounded-bl-[2px] rounded-br-[2px] mt-[9px] flex-1">
+            <div
+              dangerouslySetInnerHTML={{ __html: processedContent(template.content) }}
+              style={{
+                fontFamily: 'Poppins, sans-serif',
+                fontSize: '14px',
+                lineHeight: '22px',
+                color: '#000000'
+              }}
+              className="email-content"
+            />
+          </div>
         </div>
       </div>
     </div>
   );
 }
+

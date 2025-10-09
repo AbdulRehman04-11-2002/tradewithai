@@ -150,3 +150,17 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(96, 96, 96, 0.7);
 }
+
+/* Tiptap Email Template Editor - Preserve button inline styles */
+.ProseMirror {
+  outline: none;
+  font-family: inherit;
+}
+
+/* Regular links */
+.ProseMirror a:not(.email-button) {
+  color: #293fcc;
+  text-decoration: underline;
+}
+
+/* Button nodes are styled by the React component - no CSS needed */

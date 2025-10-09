@@ -23,9 +23,17 @@ jest.mock('react-hook-form', () => ({
 
 // Mock form components
 jest.mock('@/components/ui/form', () => ({
-  Form: ({ children }: any) => <form>{children}</form>,
+  Form: ({ children }: any) => <div>{children}</div>,
   FormControl: ({ children }: any) => <div>{children}</div>,
-  FormField: ({ render }: any) => render({ field: {}, fieldState: { error: null } }),
+  FormField: ({ render }: any) => render({ 
+    field: { 
+      value: 'confirming', 
+      onChange: jest.fn(), 
+      onBlur: jest.fn(), 
+      name: 'test-field' 
+    }, 
+    fieldState: { error: null } 
+  }),
   FormItem: ({ children }: any) => <div>{children}</div>,
   FormLabel: ({ children }: any) => <label>{children}</label>,
   FormMessage: ({ children }: any) => <div>{children}</div>,

@@ -1,5 +1,6 @@
 import { setCookie } from "cookies-next/client";
 import { PageState, SettingsUser, AdminFormData, UserFormData } from '@/interfaces/interface';
+import { ButtonConfig } from '@/services/interface/email-template/email-template.interface';
 
 export const getAccessToken = () => {
   const accessToken = localStorage.getItem("access-token");
@@ -63,3 +64,57 @@ export const settingsHelpers = {
     setEditingUser(null);
   }
 };
+
+// Color presets for UI components
+export const colorPresets = [
+  '#000000', '#ffffff', '#293fcc', '#4945ff', '#dc2626', '#16a34a', 
+  '#ea580c', '#9333ea', '#0891b2', '#64748b', '#f59e0b', '#ec4899'
+];
+
+// Date formatting helper
+export const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const compareDate = new Date(date);
+  compareDate.setHours(0, 0, 0, 0);
+  
+  if (compareDate.getTime() === today.getTime()) {
+    return 'Today';
+  }
+  
+  const day = date.getDate();
+  const month = date.getMonth() + 1;
+  const year = date.getFullYear().toString().slice(-2);
+  return `${day}/${month}/${year}`;
+};
+
+// Email content processing helper
+export const processedContent = (content: string): string => {
+  // Convert data-href to href for preview (actual email format) while preserving all styles
+  // This regex captures the entire href attribute and everything after it until the closing >
+  return content.replace(
+    /href="javascript:void\(0\)"\s+data-href="([^"]*)"([^>]*>)/g,
+    'href="$1"$2'
+  );
+};
+
+// Button functionality moved to TipTap extension - cleaner architecture
+
+/**
+ * Extracts a specific CSS property value from a style string
+ */
+function extractStyleValue(styleString: string, property: string, defaultValue: string): string {
+  const regex = new RegExp(`${property}:\\s*([^;!]+)`);
+  const match = styleString.match(regex);
+  return match ? match[1].trim().replace('!important', '') : defaultValue;
+}
+
+/**
+ * Determines text alignment from parent element style
+ */
+function getAlignmentFromStyle(parentStyle: string): 'left' | 'center' | 'right' {
+  if (parentStyle.includes('center')) return 'center';
+  if (parentStyle.includes('right')) return 'right';
+  return 'left';
+}
