@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,6 +25,14 @@ jest.mock('next/link', () => ({
 
 jest.mock('next/navigation', () => ({
   usePathname: () => '/dashboard',
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    back: jest.fn(),
+    forward: jest.fn(),
+    refresh: jest.fn(),
+    prefetch: jest.fn(),
+  }),
 }));
 
 // Mock react-icons
@@ -31,13 +40,34 @@ jest.mock('react-icons/md', () => ({
   MdOutlineLogout: () => <div data-testid="logout-icon">Logout</div>,
 }));
 
+jest.mock('react-icons/lu', () => ({
+  LuLayoutDashboard: () => <div data-testid="dashboard-icon">Dashboard</div>,
+  LuWorkflow: () => <div data-testid="workflow-icon">Workflow</div>,
+  LuFileText: () => <div data-testid="file-text-icon">FileText</div>,
+  LuFileStack: () => <div data-testid="file-stack-icon">FileStack</div>,
+  LuBanknote: () => <div data-testid="banknote-icon">Banknote</div>,
+  LuMail: () => <div data-testid="mail-icon">Mail</div>,
+  LuSettings: () => <div data-testid="settings-icon">Settings</div>,
+  LuBook: () => <div data-testid="book-icon">Book</div>,
+  LuUsers: () => <div data-testid="users-icon">Users</div>,
+  LuBuilding2: () => <div data-testid="building-icon">Building</div>,
+}));
+
 // Mock utils
 jest.mock('@/utils/links', () => ({
   navItems: [
-    { name: 'Dashboard', href: '/dashboard', icon: 'dashboard' },
-    { name: 'Templates', href: '/templates', icon: 'templates' },
+    { name: 'Dashboard', href: '/dashboard', icon: () => <div>Dashboard</div> },
+    { name: 'Templates', href: '/dashboard/templates', icon: () => <div>Templates</div> },
+    { name: 'Email Templates', href: '/dashboard/email-templates', icon: () => <div>Email</div> },
   ],
 }));
+
+// Test wrapper for components that need React Query
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    {children}
+  </QueryClientProvider>
+);
 
 describe('UI Components', () => {
   describe('Button', () => {
@@ -165,21 +195,33 @@ describe('UI Components', () => {
 
   describe('Navbar', () => {
     it('renders navbar with user info', () => {
-      render(<Navbar />);
+      render(
+        <TestWrapper>
+          <Navbar />
+        </TestWrapper>
+      );
       
       expect(screen.getByText('Yameen Yousuf')).toBeInTheDocument();
       expect(screen.getByTestId('logout-icon')).toBeInTheDocument();
     });
 
     it('has proper styling classes', () => {
-      render(<Navbar />);
+      render(
+        <TestWrapper>
+          <Navbar />
+        </TestWrapper>
+      );
 
       const navbar = screen.getByText('Yameen Yousuf').closest('div');
       expect(navbar).toBeInTheDocument();
     });
 
     it('renders avatar component', () => {
-      render(<Navbar />);
+      render(
+        <TestWrapper>
+          <Navbar />
+        </TestWrapper>
+      );
       
       const avatar = screen.getByText('CN');
       expect(avatar).toBeInTheDocument();

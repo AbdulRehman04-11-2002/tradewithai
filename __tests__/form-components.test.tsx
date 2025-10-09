@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LoginForm from '@/components/forms/auth/login/login.form';
 import RegisterForm from '@/components/forms/auth/register/register.form';
 
@@ -62,10 +63,21 @@ jest.mock('@/components/ui/button', () => ({
   Button: (props: any) => <button {...props}>{props.children}</button>,
 }));
 
+// Test wrapper for components that need React Query
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    {children}
+  </QueryClientProvider>
+);
+
 describe('Form Components', () => {
   describe('LoginForm', () => {
     it('renders login form with all elements', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       expect(screen.getByText('Welcome back!')).toBeInTheDocument();
       expect(screen.getByText('Log in to your Tredira.io account')).toBeInTheDocument();
@@ -79,7 +91,11 @@ describe('Form Components', () => {
     });
 
     it('renders logo image', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const logo = screen.getByAltText('Logo');
       expect(logo).toBeInTheDocument();
@@ -87,7 +103,11 @@ describe('Form Components', () => {
     });
 
     it('has proper form inputs with correct types', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const emailInput = screen.getByPlaceholderText('Enter your email');
       const passwordInput = screen.getByPlaceholderText('Enter your password');
@@ -100,14 +120,22 @@ describe('Form Components', () => {
     });
 
     it('renders password visibility toggle', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const toggleButton = screen.getByRole('button', { name: 'Show password' });
       expect(toggleButton).toBeInTheDocument();
     });
 
     it('renders register link with correct href', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const registerLink = screen.getByText('Register');
       expect(registerLink).toBeInTheDocument();
@@ -115,7 +143,11 @@ describe('Form Components', () => {
     });
 
     it('renders forgot password link', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const forgotPasswordLink = screen.getByText('Forgot password?');
       expect(forgotPasswordLink).toBeInTheDocument();
@@ -123,14 +155,22 @@ describe('Form Components', () => {
     });
 
     it('has proper styling classes', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const container = screen.getByText('Welcome back!').closest('div');
       expect(container).toHaveClass('bg-white', 'p-6', 'sm:p-8', 'md:p-10', 'rounded-xl', 'shadow-lg');
     });
 
     it('handles form submission', () => {
-      render(<LoginForm />);
+      render(
+        <TestWrapper>
+          <LoginForm />
+        </TestWrapper>
+      );
       
       const loginButton = screen.getByText('Login');
       expect(loginButton).toBeInTheDocument();
@@ -144,14 +184,22 @@ describe('Form Components', () => {
 
   describe('RegisterForm', () => {
     it('renders register form', () => {
-      render(<RegisterForm />);
+      render(
+        <TestWrapper>
+          <RegisterForm />
+        </TestWrapper>
+      );
       
       // Register form should render without errors
       expect(document.body).toBeInTheDocument();
     });
 
     it('has proper form structure', () => {
-      render(<RegisterForm />);
+      render(
+        <TestWrapper>
+          <RegisterForm />
+        </TestWrapper>
+      );
       
       // Form should have proper structure
       const form = document.querySelector('form');

@@ -1,146 +1,102 @@
 'use client'
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { useForm, Resolver } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { emailTemplateFormSchema } from '@/components/forms/email-templates/email-template.validation';
-import { CreateTemplateModalProps, EmailTemplateFormData } from '@/interfaces/interface';
+import { Label } from '@/components/ui/label';
+
+interface CreateTemplateModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onCreate: (data: { key: string; subject: string; content: string }) => void;
+}
 
 export default function CreateTemplateModal({
   isOpen,
   onClose,
-  onCreateTemplate,
-  editingTemplate
+  onCreate
 }: CreateTemplateModalProps) {
-  const form = useForm<EmailTemplateFormData>({
-    resolver: yupResolver(emailTemplateFormSchema) as Resolver<EmailTemplateFormData>,
-    defaultValues: {
-      name: editingTemplate?.name || '',
-      subject: editingTemplate?.subject || '',
-      content: editingTemplate?.content || ''
-    },
-  });
+  const [key, setKey] = useState('');
+  const [subject, setSubject] = useState('');
+  const [content, setContent] = useState('');
 
-  const { control, handleSubmit, formState: { }, reset } = form;
+  const handleCreate = () => {
+    if (!key.trim() || !subject.trim()) {
+      alert('Please fill in template name and subject');
+      return;
+    }
 
-  const onFormSubmit = (values: EmailTemplateFormData) => {
-    onCreateTemplate({
-      name: values.name.trim(),
-      subject: values.subject.trim(),
-      content: values.content || '<div><h3>Hi [Name]</h3><p>Your email content goes here...</p><p>Best Regards,<br/>Tradero.io</p></div>'
+    onCreate({
+      key: key.trim(),
+      subject: subject.trim(),
+      content: content || '<p>Start typing your email content here...</p>'
     });
-    reset();
-    onClose();
-  };
 
-  const handleClose = () => {
-    reset();
+    // Reset form
+    setKey('');
+    setSubject('');
+    setContent('');
     onClose();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[500px]">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-[#32324d] font-bold text-[20px]">
-            {editingTemplate ? 'Edit Template' : 'Create New Template'}
-          </DialogTitle>
+          <DialogTitle>Create New Template</DialogTitle>
         </DialogHeader>
-        
-        <Form {...form}>
-          <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
-            <FormField
-              control={control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-[#32324d] font-medium">
-                    Template Name *
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter template name"
-                      className="mt-1"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-sm" />
-                </FormItem>
-              )}
-            />
 
-            <FormField
-              control={control}
-              name="subject"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-[#32324d] font-medium">
-                    Email Subject *
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter email subject line"
-                      className="mt-1"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage className="text-red-500 text-sm" />
-                </FormItem>
-              )}
+        <div className="space-y-4">
+          {/* Template Key */}
+          <div className="space-y-2">
+            <Label htmlFor="template-name">
+              Template Name <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              id="template-name"
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              placeholder="e.g., Bank Bid Receive"
             />
+          </div>
 
-            <FormField
-              control={control}
-              name="content"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-[#32324d] font-medium">
-                    Initial Content (Optional)
-                  </FormLabel>
-                  <FormControl>
-                    <textarea
-                      placeholder="Enter initial email content or leave blank for default template"
-                      className="mt-1 w-full min-h-[100px] p-3 border border-gray-300 rounded-md resize-vertical"
-                      {...field}
-                    />
-                  </FormControl>
-                  <p className="text-xs text-gray-500 mt-1">
-                    You can use variables like [Name], [Bank Name], [Request Number] in your content
-                  </p>
-                  <FormMessage className="text-red-500 text-sm" />
-                </FormItem>
-              )}
+          {/* Subject */}
+          <div className="space-y-2">
+            <Label htmlFor="email-subject">
+              Email Subject <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              id="email-subject"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="e.g., New Bid on Request #[Request Number]"
             />
+          </div>
 
-            <div className="flex justify-end gap-3 pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleClose}
-                className="px-6"
-              >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                className="bg-[#293fcc] hover:bg-[#185abc] text-white px-6"
-              >
-                {editingTemplate ? 'Update Template' : 'Create Template'}
-              </Button>
-            </div>
-          </form>
-        </Form>
+          {/* Initial Content (Optional) */}
+          <div className="space-y-2">
+            <Label htmlFor="initial-content">Initial Content (Optional)</Label>
+            <textarea
+              id="initial-content"
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md text-[14px] focus:outline-none focus:ring-2 focus:ring-[#293fcc] resize-none"
+              placeholder="Leave empty to start with a blank template"
+              rows={4}
+            />
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="flex justify-end gap-3 mt-4">
+          <Button variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button onClick={handleCreate}>
+            Create Template
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );
