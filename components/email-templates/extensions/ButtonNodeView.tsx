@@ -1,5 +1,6 @@
 import React from 'react';
 import { NodeViewWrapper, ReactNodeViewProps } from '@tiptap/react';
+import { ButtonConfig } from '@/services/interface/email-template/email-template.interface';
 
 export const ButtonNodeView: React.FC<ReactNodeViewProps> = ({
   node,
@@ -7,7 +8,7 @@ export const ButtonNodeView: React.FC<ReactNodeViewProps> = ({
   deleteNode,
   selected,
 }) => {
-  const attrs = node.attrs as any;
+  const attrs = node.attrs as ButtonConfig;
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -17,12 +18,6 @@ export const ButtonNodeView: React.FC<ReactNodeViewProps> = ({
       detail: { attrs, updateAttributes, deleteNode }
     });
     window.dispatchEvent(event);
-  };
-
-  const alignmentStyles: Record<string, string> = {
-    left: 'text-align: left;',
-    center: 'text-align: center;',
-    right: 'text-align: right;'
   };
 
   return (
