@@ -40,3 +40,9 @@ export interface TemplateVariable {
   placeholder: string;
   defaultValue?: string;
 }
+
+export interface TemplateFormData {
+  key: string;
+  subject: string;
+  content: string;
+}

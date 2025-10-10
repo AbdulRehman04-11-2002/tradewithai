@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ButtonConfig } from '@/services/interface/email-template/email-template.interface';
+import { DEFAULT_BUTTON_CONFIG } from '@/utils/constant';
 
 interface ButtonCustomizationModalProps {
   isOpen: boolean;
@@ -20,57 +21,25 @@ export default function ButtonCustomizationModal({
   onInsert,
   existingButton
 }: ButtonCustomizationModalProps) {
-  const [buttonText, setButtonText] = useState('Click Here');
-  const [buttonUrl, setButtonUrl] = useState('#');
-  const [bgColor, setBgColor] = useState('#293fcc');
-  const [textColor, setTextColor] = useState('#ffffff');
-  const [fontSize, setFontSize] = useState('14');
-  const [paddingVertical, setPaddingVertical] = useState('10');
-  const [paddingHorizontal, setPaddingHorizontal] = useState('24');
-  const [borderRadius, setBorderRadius] = useState('4');
-  const [alignment, setAlignment] = useState<'left' | 'center' | 'right'>('left');
+  const [buttonConfig, setButtonConfig] = useState(DEFAULT_BUTTON_CONFIG);
 
   // Initialize with existing button values if editing
   React.useEffect(() => {
     if (existingButton && isOpen) {
-      setButtonText(existingButton.text);
-      setButtonUrl(existingButton.url);
-      setBgColor(existingButton.bgColor);
-      setTextColor(existingButton.textColor);
-      setFontSize(existingButton.fontSize);
-      setPaddingVertical(existingButton.paddingVertical);
-      setPaddingHorizontal(existingButton.paddingHorizontal);
-      setBorderRadius(existingButton.borderRadius);
-      setAlignment(existingButton.alignment);
+      setButtonConfig(existingButton);
+    } else if (isOpen) {
+      setButtonConfig(DEFAULT_BUTTON_CONFIG);
     }
   }, [existingButton, isOpen]);
 
-  const handleInsert = () => {
-    const buttonConfig: ButtonConfig = {
-      text: buttonText,
-      url: buttonUrl,
-      bgColor,
-      textColor,
-      fontSize,
-      paddingVertical,
-      paddingHorizontal,
-      borderRadius,
-      alignment
-    };
+  const handleChange = (key: keyof ButtonConfig, value: string) => {
+    setButtonConfig(prev => ({ ...prev, [key]: value }));
+  };
 
+  const handleInsert = () => {
     onInsert(buttonConfig);
     onClose();
-    
-    // Reset form
-    setButtonText('Click Here');
-    setButtonUrl('#');
-    setBgColor('#293fcc');
-    setTextColor('#ffffff');
-    setFontSize('14');
-    setPaddingVertical('10');
-    setPaddingHorizontal('24');
-    setBorderRadius('4');
-    setAlignment('left');
+    setButtonConfig(DEFAULT_BUTTON_CONFIG); // Reset form
   };
 
   return (
@@ -86,8 +55,8 @@ export default function ButtonCustomizationModal({
             <Label htmlFor="button-text">Button Text</Label>
             <Input
               id="button-text"
-              value={buttonText}
-              onChange={(e) => setButtonText(e.target.value)}
+              value={buttonConfig.text}
+              onChange={(e) => handleChange('text', e.target.value)}
               placeholder="Click Here"
             />
           </div>
@@ -98,8 +67,8 @@ export default function ButtonCustomizationModal({
             <Input
               id="button-url"
               type="url"
-              value={buttonUrl}
-              onChange={(e) => setButtonUrl(e.target.value)}
+              value={buttonConfig.url}
+              onChange={(e) => handleChange('url', e.target.value)}
               placeholder="https://example.com"
             />
           </div>
@@ -112,14 +81,14 @@ export default function ButtonCustomizationModal({
               <div className="flex gap-2">
                 <input
                   type="color"
-                  value={bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
+                  value={buttonConfig.bgColor}
+                  onChange={(e) => handleChange('bgColor', e.target.value)}
                   className="w-12 h-10 rounded border cursor-pointer"
                 />
                 <Input
                   id="bg-color"
-                  value={bgColor}
-                  onChange={(e) => setBgColor(e.target.value)}
+                  value={buttonConfig.bgColor}
+                  onChange={(e) => handleChange('bgColor', e.target.value)}
                   className="flex-1"
                 />
               </div>
@@ -131,14 +100,14 @@ export default function ButtonCustomizationModal({
               <div className="flex gap-2">
                 <input
                   type="color"
-                  value={textColor}
-                  onChange={(e) => setTextColor(e.target.value)}
+                  value={buttonConfig.textColor}
+                  onChange={(e) => handleChange('textColor', e.target.value)}
                   className="w-12 h-10 rounded border cursor-pointer"
                 />
                 <Input
                   id="text-color"
-                  value={textColor}
-                  onChange={(e) => setTextColor(e.target.value)}
+                  value={buttonConfig.textColor}
+                  onChange={(e) => handleChange('textColor', e.target.value)}
                   className="flex-1"
                 />
               </div>
@@ -152,8 +121,8 @@ export default function ButtonCustomizationModal({
               <Input
                 id="font-size"
                 type="number"
-                value={fontSize}
-                onChange={(e) => setFontSize(e.target.value)}
+                value={buttonConfig.fontSize}
+                onChange={(e) => handleChange('fontSize', e.target.value)}
                 min="10"
                 max="32"
               />
@@ -164,8 +133,8 @@ export default function ButtonCustomizationModal({
               <Input
                 id="padding-v"
                 type="number"
-                value={paddingVertical}
-                onChange={(e) => setPaddingVertical(e.target.value)}
+                value={buttonConfig.paddingVertical}
+                onChange={(e) => handleChange('paddingVertical', e.target.value)}
                 min="0"
                 max="50"
               />
@@ -176,8 +145,8 @@ export default function ButtonCustomizationModal({
               <Input
                 id="padding-h"
                 type="number"
-                value={paddingHorizontal}
-                onChange={(e) => setPaddingHorizontal(e.target.value)}
+                value={buttonConfig.paddingHorizontal}
+                onChange={(e) => handleChange('paddingHorizontal', e.target.value)}
                 min="0"
                 max="100"
               />
@@ -190,8 +159,8 @@ export default function ButtonCustomizationModal({
             <Input
               id="border-radius"
               type="number"
-              value={borderRadius}
-              onChange={(e) => setBorderRadius(e.target.value)}
+              value={buttonConfig.borderRadius}
+              onChange={(e) => handleChange('borderRadius', e.target.value)}
               min="0"
               max="50"
             />
@@ -203,24 +172,24 @@ export default function ButtonCustomizationModal({
             <div className="flex gap-2">
               <Button
                 type="button"
-                variant={alignment === 'left' ? 'default' : 'outline'}
-                onClick={() => setAlignment('left')}
+                variant={buttonConfig.alignment === 'left' ? 'default' : 'outline'}
+                onClick={() => handleChange('alignment', 'left')}
                 className="flex-1"
               >
                 Left
               </Button>
               <Button
                 type="button"
-                variant={alignment === 'center' ? 'default' : 'outline'}
-                onClick={() => setAlignment('center')}
+                variant={buttonConfig.alignment === 'center' ? 'default' : 'outline'}
+                onClick={() => handleChange('alignment', 'center')}
                 className="flex-1"
               >
                 Center
               </Button>
               <Button
                 type="button"
-                variant={alignment === 'right' ? 'default' : 'outline'}
-                onClick={() => setAlignment('right')}
+                variant={buttonConfig.alignment === 'right' ? 'default' : 'outline'}
+                onClick={() => handleChange('alignment', 'right')}
                 className="flex-1"
               >
                 Right
@@ -231,22 +200,22 @@ export default function ButtonCustomizationModal({
           {/* Preview */}
           <div className="space-y-2">
             <Label>Preview</Label>
-            <div className="border rounded-md p-4 bg-gray-50" style={{ textAlign: alignment }}>
+            <div className="border rounded-md p-4 bg-gray-50" style={{ textAlign: buttonConfig.alignment }}>
               <a
-                href={buttonUrl}
+                href={buttonConfig.url}
                 style={{
                   display: 'inline-block',
-                  padding: `${paddingVertical}px ${paddingHorizontal}px`,
-                  backgroundColor: bgColor,
-                  color: textColor,
+                  padding: `${buttonConfig.paddingVertical}px ${buttonConfig.paddingHorizontal}px`,
+                  backgroundColor: buttonConfig.bgColor,
+                  color: buttonConfig.textColor,
                   textDecoration: 'none',
-                  borderRadius: `${borderRadius}px`,
+                  borderRadius: `${buttonConfig.borderRadius}px`,
                   fontFamily: 'Roboto, sans-serif',
-                  fontSize: `${fontSize}px`,
+                  fontSize: `${buttonConfig.fontSize}px`,
                   fontWeight: 500
                 }}
               >
-                {buttonText}
+                {buttonConfig.text}
               </a>
             </div>
           </div>
