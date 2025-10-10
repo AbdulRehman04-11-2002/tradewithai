@@ -26,3 +26,18 @@ export const DEFAULT_ADMIN_DATA = {
   email: 'kai@doe.com',
   username: 'kai_doe'
 } as const;
+
+// Email Template Constants
+import { ButtonConfig } from '@/services/interface/email-template/email-template.interface';
+
+export const DEFAULT_BUTTON_CONFIG: ButtonConfig = {
+  text: 'Click Here',
+  url: '#',
+  bgColor: '#293fcc',
+  textColor: '#ffffff',
+  fontSize: '14',
+  paddingVertical: '10',
+  paddingHorizontal: '24',
+  borderRadius: '4',
+  alignment: 'left',
+};
