@@ -4,36 +4,19 @@ import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { LuX, LuBuilding2 } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
-import { BankData } from '@/utils/bankTableConfig';
-
-interface BankContact {
-  firstName: string;
-  email: string;
-  phone: string;
-}
+import { Bank } from '@/services/interface/bank/bank.interface';
 
 interface BankDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  bankData: BankData | null;
+  bankData: Bank | null;
 }
 
 export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDetailsModalProps) {
   if (!bankData) return null;
 
-  // Mock contacts data - in real app this would come from bankData
-  const contacts: BankContact[] = [
-    {
-      firstName: 'Ali',
-      email: 'User@gmail.com',
-      phone: '+9662332332'
-    },
-    {
-      firstName: 'Raheel',
-      email: 'User@gmail.com',
-      phone: '+9662332332'
-    }
-  ];
+  // Use actual contacts from bank data
+  const contacts = bankData.contacts || [];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -87,13 +70,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
                 <div className="grid grid-cols-2 gap-8">
                   {/* Left Column */}
                   <div className="space-y-4">
-                    {/* First Name */}
+                    {/* Name */}
                     <div>
                       <div className="text-[#414651] text-base font-black leading-5 mb-1">
-                        First Name
+                        Name
                       </div>
                       <div className="text-[#717680] text-base leading-6">
-                        {contact.firstName}
+                        {contact.name}
                       </div>
                     </div>
 

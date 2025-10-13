@@ -46,19 +46,19 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent 
-        className="max-w-[715px]! p-0 bg-white rounded-2xl shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
+        className="max-w-[715px]! p-0 bg-white rounded-[16px] shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
         showCloseButton={false}
       >
         {/* Header */}
-        <DialogHeader className="bg-white p-6 pb-5 border-b rounded-2xl">
+        <DialogHeader className="bg-white px-[39px] pt-[32px] pb-[20px] border-b border-[#eaeaef] rounded-[16px]">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-[23px]">
               {/* Icon */}
-              <div className="w-12 h-12 bg-white rounded-[10px] border border-[#e9eaeb] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] flex items-center justify-center">
+              <div className="w-[24px] h-[24px] flex items-center justify-center">
                 <LuBuilding2 className="w-6 h-6 text-[#414651]" />
               </div>
               {/* Title */}
-              <DialogTitle className="text-[#181d27] text-[26px] font-semibold leading-7">
+              <DialogTitle className="text-[#181d27] text-[26px] font-semibold leading-[28px]">
                 Add Contact
               </DialogTitle>
             </div>
@@ -67,38 +67,38 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
               variant="ghost" 
               size="icon"
               onClick={handleClose}
-              className="h-10 w-10 rounded-lg hover:bg-gray-100 -mt-1 -mr-1"
+              className="h-6 w-6 rounded-lg hover:bg-gray-100"
             >
-              <LuX className="h-6 w-6 text-[#717680]" />
+              <LuX className="h-4 w-4 text-[#717680]" />
             </Button>
           </div>
         </DialogHeader>
 
         {/* Content */}
-        <div className="p-8">
+        <div className="px-[39px] py-[32px]">
           {/* Section Title */}
-          <h3 className="text-xl font-medium text-[rgba(0,0,0,0.92)] tracking-[0.2px] leading-tight mb-8">
+          <h3 className="text-[20px] font-medium text-[rgba(0,0,0,0.92)] tracking-[0.2px] leading-[20px] mb-[32px]">
             Add contact person
           </h3>
 
           {/* Form */}
           <Form {...form}>
-            <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-8">
+            <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-[32px]">
               {/* Name and Phone Row */}
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-2 gap-[24px]">
                 {/* Name Field */}
                 <FormField
                   control={control}
                   name="name"
                   render={({ field }) => (
-                    <FormItem className="space-y-1.5">
-                      <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                    <FormItem className="space-y-[6px]">
+                      <FormLabel className="text-[#414651] text-[14px] font-medium leading-[20px]">
                         Name
                       </FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Ali"
-                          className="h-12 px-4 py-3 border border-[#d5d7da] rounded-lg shadow-sm"
+                          className="h-[44px] px-[14px] py-[10px] border border-[#d5d7da] rounded-[8px] text-[16px] leading-[24px] placeholder:text-[#717680]"
                           {...field}
                         />
                       </FormControl>
@@ -112,8 +112,8 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
                   control={control}
                   name="phone"
                   render={({ field }) => (
-                    <FormItem className="space-y-1.5">
-                      <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                    <FormItem className="space-y-[6px]">
+                      <FormLabel className="text-[#414651] text-[14px] font-medium leading-[20px]">
                         Phone*
                       </FormLabel>
                       <FormControl>
@@ -141,15 +141,15 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
                 control={control}
                 name="email"
                 render={({ field }) => (
-                  <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[#414651] text-sm font-medium leading-5">
+                  <FormItem className="space-y-[6px]">
+                    <FormLabel className="text-[#414651] text-[14px] font-medium leading-[20px]">
                       Email
                     </FormLabel>
                     <FormControl>
                       <Input
                         type="email"
                         placeholder="Ali@gmail.com"
-                        className="h-12 px-4 py-3 border border-[#d5d7da] rounded-lg shadow-sm"
+                        className="h-[44px] px-[14px] py-[10px] border border-[#d5d7da] rounded-[8px] text-[16px] leading-[24px] placeholder:text-[#717680]"
                         {...field}
                       />
                     </FormControl>
@@ -159,10 +159,10 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
               />
 
               {/* Submit Button */}
-              <div className="flex justify-end pt-6">
+              <div className="flex justify-end pt-[24px]">
                 <Button
                   type="submit"
-                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white font-semibold px-10 py-4 h-[57px] rounded-lg shadow-sm min-w-[131px]"
+                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white font-semibold px-[50px] py-[17px] h-[57px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] min-w-[131px] text-[16px] leading-[24px]"
                 >
                   Add
                 </Button>

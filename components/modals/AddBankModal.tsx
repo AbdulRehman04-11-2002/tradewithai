@@ -5,7 +5,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { LuX, LuBuilding2 } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   Form,
   FormControl,
@@ -18,8 +17,12 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { bankFormSchema } from '@/components/forms/banks/bank.validation';
 import { AddBankModalProps, BankFormData } from '@/interfaces/interface';
+import PhoneInput from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
+import { BANK_TYPES } from '@/utils/constant';
+import { useCreateBank } from '@/services/mutation/bank.mutation';
 
-export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModalProps) {
+export default function AddBankModal({ isOpen, onClose }: AddBankModalProps) {
   const form = useForm<BankFormData>({
     resolver: yupResolver(bankFormSchema),
     defaultValues: {
@@ -30,33 +33,37 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
       swiftCode: '',
       contactName: '',
       contactPhone: '',
-      contactEmail: '',
-      countryCode: 'SA'
+      contactEmail: ''
     },
   });
 
   const { control, handleSubmit, reset } = form;
+  const createBankMutation = useCreateBank();
 
   const onFormSubmit = (values: BankFormData) => {
-    onSubmit(values);
-    reset();
+    // Transform form data to API format
+    const bankData = {
+      country: values.country,
+      city: values.city,
+      name: values.bankName,
+      swiftCode: values.swiftCode,
+      type: values.bankType.toUpperCase() as 'CONFIRMING' | 'CURRENT',
+      contacts: [{
+        name: values.contactName,
+        phone: values.contactPhone,
+        email: values.contactEmail
+      }]
+    };
+    
+    createBankMutation.mutate(bankData, {
+      onSuccess: () => {
+        reset();
+        onClose();
+      }
+    });
   };
 
-  const bankTypes = [
-    { value: 'confirming', label: 'Confirming Bank' },
-    { value: 'current', label: 'Current Bank' },
-    { value: 'preferred', label: 'Preferred Bank' },
-    { value: 'advising', label: 'Advising Bank' }
-  ];
 
-  const countryCodes = [
-    { value: 'SA', label: 'SA', code: '+966' },
-    { value: 'AE', label: 'AE', code: '+971' },
-    { value: 'US', label: 'US', code: '+1' },
-    { value: 'UK', label: 'UK', code: '+44' },
-    { value: 'IN', label: 'IN', code: '+91' },
-    { value: 'PK', label: 'PK', code: '+92' },
-  ];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -105,7 +112,7 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
                   <FormItem>
                     <FormControl>
                       <div className="flex gap-6 mb-6">
-                        {bankTypes.map((type) => (
+                        {BANK_TYPES.map((type) => (
                           <label key={type.value} className="flex items-center gap-2 cursor-pointer">
                             <input
                               type="radio"
@@ -255,38 +262,16 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
                         Phone*
                       </FormLabel>
                       <FormControl>
-                        <div className="flex bg-white border border-[#d5d7da] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]">
-                          <FormField
-                            control={control}
-                            name="countryCode"
-                            render={({ field: countryField }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Select
-                                    value={countryField.value}
-                                    onValueChange={countryField.onChange}
-                                  >
-                                    <SelectTrigger className="w-auto border-none shadow-none bg-gray-50 rounded-tl-[8px] rounded-bl-[8px] rounded-tr-none rounded-br-none border-r border-r-[#d5d7da] focus:ring-0">
-                                      <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      {countryCodes.map((country) => (
-                                        <SelectItem key={country.value} value={country.value}>
-                                          <div className="flex items-center gap-2">
-                                            <span>{country.label}</span>
-                                          </div>
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
-                          <Input
-                            placeholder={countryCodes.find(c => c.value === form.watch('countryCode'))?.code || '+966'}
-                            className="border-none shadow-none rounded-tl-none rounded-bl-none text-[16px] text-[#717680] focus-visible:ring-0 flex-1"
-                            {...field}
+                        <div className="phone-input-container">
+                          <PhoneInput
+                            value={field.value}
+                            onChange={field.onChange}
+                            defaultCountry="SA"
+                            placeholder="+966"
+                            className="phone-input"
+                            countrySelectProps={{
+                              className: "country-select"
+                            }}
                           />
                         </div>
                       </FormControl>
@@ -323,9 +308,10 @@ export default function AddBankModal({ isOpen, onClose, onSubmit }: AddBankModal
             <div className="flex justify-end">
               <Button
                 type="submit"
+                disabled={createBankMutation.isPending}
                 className="bg-[#1aa053] hover:bg-[#1aa053]/90 text-white font-semibold text-[16px] px-8 py-4 h-[57px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
               >
-                Add
+                {createBankMutation.isPending ? 'Creating...' : 'Add'}
               </Button>
             </div>
           </form>

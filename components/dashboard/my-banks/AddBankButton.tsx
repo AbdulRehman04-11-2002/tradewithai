@@ -4,23 +4,9 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { LuPlus } from 'react-icons/lu';
 import AddBankModal from '@/components/modals/AddBankModal';
-import { AddBankButtonProps, BankFormData } from '@/interfaces/interface';
 
-export const AddBankButton: React.FC<AddBankButtonProps> = ({ onBankAdded }) => {
+export const AddBankButton: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleAddBank = (bankData: BankFormData) => {
-    // Here you would typically make an API call to add the bank
-    console.log('Adding bank:', bankData);
-    
-    // Notify parent component if callback provided
-    if (onBankAdded) {
-      onBankAdded(bankData);
-    }
-    
-    // Close the modal
-    setIsModalOpen(false);
-  };
 
   return (
     <>
@@ -37,7 +23,6 @@ export const AddBankButton: React.FC<AddBankButtonProps> = ({ onBankAdded }) => 
       <AddBankModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSubmit={handleAddBank}
       />
     </>
   );

@@ -41,3 +41,9 @@ export const DEFAULT_BUTTON_CONFIG: ButtonConfig = {
   borderRadius: '4',
   alignment: 'left',
 };
+
+// Bank Constants
+export const BANK_TYPES = [
+  { value: 'confirming', label: 'Confirming Bank' },
+  { value: 'current', label: 'Current Bank' },
+] as const;

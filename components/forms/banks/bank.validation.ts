@@ -3,7 +3,7 @@ import * as yup from "yup";
 export const bankFormSchema = yup.object().shape({
   bankType: yup
     .string()
-    .oneOf(['confirming', 'current', 'preferred', 'advising'], 'Please select a valid bank type')
+    .oneOf(['confirming', 'current'], 'Please select a valid bank type')
     .required('Bank type is required'),
   country: yup
     .string()
@@ -29,14 +29,10 @@ export const bankFormSchema = yup.object().shape({
     .required('Contact name is required'),
   contactPhone: yup
     .string()
-    .matches(/^[0-9+\-\s()]+$/, 'Invalid phone number format')
     .min(7, 'Phone number must be at least 7 digits')
     .required('Phone number is required'),
   contactEmail: yup
     .string()
     .email('Invalid email format')
     .required('Email is required'),
-  countryCode: yup
-    .string()
-    .required('Country code is required'),
 });
