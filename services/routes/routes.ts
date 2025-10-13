@@ -21,6 +21,14 @@ class Routes {
       update: (id: string) => `/email-templates/${id}`,
       delete: (id: string) => `/email-templates/${id}`,
     };
+
+    static Banks = {
+      list: () => '/banks',
+      create: '/banks',
+      getById: (id: string) => `/banks/${id}`,
+      update: (id: string) => `/banks/${id}`,
+      delete: (id: string) => `/banks/${id}`,
+    };
   
     private static withQueryParams(
         path: string,

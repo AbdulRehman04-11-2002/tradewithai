@@ -1,6 +1,7 @@
 import { UserRole } from "./enum";
 import { BankData, TableColumn, TabType } from "../utils/bankTableConfig";
 import { EmailTemplate } from "./emailTemplate";
+import { Bank } from "../services/interface/bank/bank.interface";
 
 export { UserRole };
 
@@ -78,7 +79,7 @@ export interface IRole {
 
 // Bank Form Interfaces
 export interface BankFormData {
-  bankType: 'confirming' | 'current' | 'preferred' | 'advising';
+  bankType: 'confirming' | 'current';
   country: string;
   city: string;
   bankName: string;
@@ -86,7 +87,6 @@ export interface BankFormData {
   contactName: string;
   contactPhone: string;
   contactEmail: string;
-  countryCode: string;
 }
 
 export interface ContactFormData {
@@ -99,7 +99,6 @@ export interface ContactFormData {
 export interface AddBankModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (bankData: BankFormData) => void;
 }
 
 export interface AddContactModalProps {
@@ -165,7 +164,7 @@ export interface BankModalsProps {
 // Modal State Interfaces
 export interface BankDetailsModalState {
   isOpen: boolean;
-  selectedBank: BankData | null;
+  selectedBank: Bank | null;
 }
 
 export interface AddContactModalState {

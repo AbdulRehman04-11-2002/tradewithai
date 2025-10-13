@@ -20,4 +20,7 @@ export interface Pagination {
 export interface PaginatedResponse<T> extends ApiResponse<T[]> {
     pagination: Pagination;
 }
+
+// Export bank interfaces
+export * from './bank/bank.interface';
   

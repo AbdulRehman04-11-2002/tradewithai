@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BankData } from './bankTableConfig';
+import { Bank } from '@/services/interface/bank/bank.interface';
 import { BankDetailsModalState, AddContactModalState } from '@/interfaces/interface';
 
 export const useBankModals = () => {
@@ -13,7 +14,7 @@ export const useBankModals = () => {
     editingBank: null,
   });
 
-  const openBankDetailsModal = (bank: BankData) => {
+  const openBankDetailsModal = (bank: Bank) => {
     setBankDetailsModal({ isOpen: true, selectedBank: bank });
   };
 
