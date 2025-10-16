@@ -7,14 +7,19 @@ export { UserRole };
 
 export interface User {
     id: string;
-    name: string;
-    username: string;
     email: string;
-    password: string;
-    role: UserRole;
-    status: 'Active' | 'Inactive';
-    accessToken: string;
-    refreshToken?: string;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    profile: {
+        id: string;
+        fullName: string;
+        role: string;
+        isActive: boolean;
+        createdAt: string;
+        updatedAt: string;
+        userId: string;
+    };
 }
 
 export interface ITemplate {

@@ -29,6 +29,10 @@ class Routes {
       update: (id: string) => `/banks/${id}`,
       delete: (id: string) => `/banks/${id}`,
     };
+
+    static AI = {
+      chat: '/ai/chat',
+    };
   
     private static withQueryParams(
         path: string,

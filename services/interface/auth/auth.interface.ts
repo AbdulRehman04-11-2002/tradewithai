@@ -42,6 +42,25 @@ export interface LogoutResponse {
     message: string;
 }
 
+export interface UserProfile {
+    id: string;
+    fullName: string;
+    role: string;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    userId: string;
+}
+
+export interface ProfileResponse {
+    id: string;
+    email: string;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    profile: UserProfile;
+}
+
 export interface RegisterFormData extends Omit<RegisterPayload, 'role'> {
     confirmPassword: string;
     keepUpdated: boolean;

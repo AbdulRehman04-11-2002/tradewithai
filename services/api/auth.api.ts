@@ -1,5 +1,5 @@
 import { ApiResponse } from "../interface";
-import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse } from "../interface/auth/auth.interface";
+import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse, ProfileResponse } from "../interface/auth/auth.interface";
 import axiosService from "../middleware/axios.middleware";
 import Routes from "../routes/routes";
 
@@ -25,9 +25,9 @@ class AuthApiService  {
     return data;
   }
 
-  async getCurrentUser(): Promise<ApiResponse<LoginResponse>> {
-      const { data } = await axiosService.get<ApiResponse<LoginResponse>>(Routes.Auth.me);
-      return data;
+  async getCurrentUser(): Promise<ProfileResponse> {
+      const response = await axiosService.get<ProfileResponse>('/auth/profile');
+      return response.data;
   }
 }
 
