@@ -10,7 +10,7 @@ export default function Navbar() {
     const logoutMutation = useLogout();
     const currentUser = useUserStore((state) => state.currentUser);
     const isAuthenticated = useUserStore((state) => state.isAuthenticated);
-
+    console.log(isAuthenticated);
     const handleLogout = () => {
         logoutMutation.mutate();
     };
