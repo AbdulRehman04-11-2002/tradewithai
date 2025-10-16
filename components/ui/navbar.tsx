@@ -4,9 +4,12 @@ import React from 'react';
 import { MdOutlineLogout } from "react-icons/md";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useLogout } from "@/services/mutation/auth.mutation";
+import { useUserStore } from "@/store/user.store";
 
 export default function Navbar() {
     const logoutMutation = useLogout();
+    const currentUser = useUserStore((state) => state.currentUser);
+    const isAuthenticated = useUserStore((state) => state.isAuthenticated);
 
     const handleLogout = () => {
         logoutMutation.mutate();
@@ -19,9 +22,11 @@ export default function Navbar() {
             <div className="flex items-center space-x-3">
                 <Avatar>
                     <AvatarImage src="https://github.com/shadcn.png" />
-                    <AvatarFallback>CN</AvatarFallback>
+                    <AvatarFallback>
+                        {currentUser?.profile?.fullName || 'U'}
+                    </AvatarFallback>
                 </Avatar>
-                <span className="hidden md:block">Yameen Yousuf</span>
+                <span className="hidden md:block">{currentUser?.profile?.fullName || 'User'}</span>
                 <button 
                     onClick={handleLogout}
                     disabled={logoutMutation.isPending}

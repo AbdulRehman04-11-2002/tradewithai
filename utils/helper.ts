@@ -1,4 +1,4 @@
-import { setCookie } from "cookies-next/client";
+import { setCookie, deleteCookie } from "cookies-next/client";
 import { PageState, SettingsUser, AdminFormData, UserFormData } from '@/interfaces/interface';
 import { ButtonConfig } from '@/services/interface/email-template/email-template.interface';
 
@@ -14,6 +14,7 @@ export const setAccessToken = (token: string) => {
 
 export const removeAccessToken = () => {
   localStorage.removeItem("access-token");
+  deleteCookie("access-token");
 };
 
 // Settings Helper Functions

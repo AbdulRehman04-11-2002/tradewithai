@@ -23,4 +23,7 @@ export interface PaginatedResponse<T> extends ApiResponse<T[]> {
 
 // Export bank interfaces
 export * from './bank/bank.interface';
+
+// Export AI interfaces
+export * from './ai/ai-chat.interface';
   
