@@ -1,8 +1,7 @@
 import React from 'react';
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import Image from 'next/image';
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { Send, Bot, Sparkles, Star, AlertCircle, Paperclip, AlertTriangle } from 'lucide-react';
+import { Send, Sparkles, Star, Paperclip, AlertTriangle } from 'lucide-react';
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { FormField as FormFieldType } from '@/services/interface/ai/ai-chat.interface';
@@ -31,7 +30,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
     },
   });
 
-  const { control, handleSubmit, reset, formState: { errors } } = form;
+  const { control, handleSubmit, reset, formState: {  } } = form;
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -272,14 +271,14 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
                           </p>
                         </div>
                         <div className="w-[41px] h-[41px] bg-white rounded-full flex items-center justify-center flex-shrink-0">
-                          <img src="http://localhost:3845/assets/4f5225b6f86bb1083c1a2a6c7ee81977f37d8866.svg" alt="User" className="w-5 h-5" />
+                          <Image src="/User.svg" alt="User" width={20} height={20} className="w-5 h-5" />
                         </div>
                       </div>
                     ) : (
                       /* AI Message */
                       <div className="flex gap-4 items-start">
                         <div className="w-[20px] h-[20px] flex items-center justify-center flex-shrink-0">
-                          <img src="http://localhost:3845/assets/1d1309ade7a76ce194df87c25f85742d2a2ae1a8.svg" alt="AI" className="w-5 h-5" />
+                          <Image src="/Ai.svg" alt="AI" width={20} height={20} className="w-5 h-5" />
                         </div>
                         <div className="flex flex-col gap-6 max-w-[660px]">
                           <div className="text-[18px] font-normal text-[rgba(0,0,0,0.56)] leading-[100.19%]">
@@ -317,7 +316,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
             {isLoading && (
                   <div className="flex gap-4 items-start mt-4">
                     <div className="w-[20px] h-[20px] flex items-center justify-center flex-shrink-0">
-                      <img src="http://localhost:3845/assets/1d1309ade7a76ce194df87c25f85742d2a2ae1a8.svg" alt="AI" className="w-5 h-5" />
+                      <Image src="/Ai.svg" alt="AI" width={20} height={20} className="w-5 h-5" />
                   </div>
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>

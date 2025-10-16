@@ -1,11 +1,10 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { authService } from '../api/auth.api';
-import { LoginResponse } from '../interface/auth/auth.interface';
-import { ApiResponse } from '../interface';
+import { ProfileResponse } from '../interface/auth/auth.interface';
 
 
 function useCurrentUser() {
-  return useQuery<ApiResponse<LoginResponse> | null>({
+  return useQuery<ProfileResponse | null>({
     queryKey: ['user'],
     queryFn: () => authService.getCurrentUser(),
   });
