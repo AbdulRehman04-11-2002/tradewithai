@@ -5,7 +5,7 @@ class Routes {
       register: '/auth/register',
       logout: '/auth/logout',
       refreshToken: '/auth/refresh',
-      me: '/auth/me',
+      me: '/auth/profile',
     };
   
     static Users = {
