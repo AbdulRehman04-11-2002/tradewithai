@@ -26,7 +26,7 @@ class AuthApiService  {
   }
 
   async getCurrentUser(): Promise<ProfileResponse> {
-      const response = await axiosService.get<ProfileResponse>('/auth/profile');
+      const response = await axiosService.get<ProfileResponse>(Routes.Auth.me);
       return response.data;
   }
 }
