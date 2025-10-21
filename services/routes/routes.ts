@@ -6,6 +6,9 @@ class Routes {
       logout: '/auth/logout',
       refreshToken: '/auth/refresh',
       me: '/auth/profile',
+      forgotPassword: '/auth/forgot-password',
+      verifyOTP: '/auth/verify-otp',
+      resendOTP: '/auth/resend-otp',
     };
   
     static Users = {

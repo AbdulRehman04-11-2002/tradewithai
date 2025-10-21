@@ -1,58 +1,94 @@
 import React from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
-const data = [
-  { name: 'Jan', 'This year': 12, 'Last year': 8 },
-  { name: 'Feb', 'This year': 15, 'Last year': 10 },
-  { name: 'Mar', 'This year': 17, 'Last year': 12 },
-  { name: 'Apr', 'This year': 14, 'Last year': 10 },
-  { name: 'May', 'This year': 18, 'Last year': 15 },
-  { name: 'Jun', 'This year': 20, 'Last year': 18 },
-  { name: 'Jul', 'This year': 22, 'Last year': 19 },
-];
+import { CHART_DATA, CHART_CONFIG } from '@/utils/chartConstants';
 
 const ChartComponent = () => (
-  <div className="bg-white p-4 rounded-lg shadow-sm w-full md:w-3/4 lg:w-[150%]">
-    <div className="flex items-center space-x-6 mb-6">
-      <button className="text-gray-900 font-medium border-b-2 border-gray-900 ">
-        Total Users
-      </button>
-      <button className="text-gray-500 hover:text-gray-700">
-        Total Projects
-      </button>
-      <button className="text-gray-500 hover:text-gray-700">
-        Operating Status
-      </button>
+  <div className="bg-white p-6 rounded-[16px] shadow-sm w-full">
+    <div className="flex items-center mb-6">
+      <div className="flex items-center space-x-6">
+        <button className="text-[#1c1c1c] font-semibold text-[14px]" style={{ fontFamily: 'Inter', fontWeight: 600 }}>
+          Total Users
+        </button>
+        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+          Total Projects
+        </button>
+        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+          Operating Status
+        </button>
+        <span className="text-[rgba(28,28,28,0.2)] text-[14px]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>|</span>
+        
+        <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 px-1 py-0.5 rounded-[8px]">
+            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: CHART_CONFIG.colors.thisYear }}></div>
+            <span className="text-[12px] text-[#1c1c1c] font-normal" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+              This year
+            </span>
+          </div>
+          <div className="flex items-center space-x-2 px-1 py-0.5 rounded-[8px]">
+            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: CHART_CONFIG.colors.lastYear }}></div>
+            <span className="text-[12px] text-[#1c1c1c] font-normal" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+              Last year
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div className="flex items-center space-x-4 mb-6">
-      <div className="flex items-center space-x-2">
-        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-        <span className="text-sm text-gray-600">This year</span>
-      </div>
-      <div className="flex items-center space-x-2">
-        <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-        <span className="text-sm text-gray-600">Last year</span>
-      </div>
-    </div>
-
-    <div className="h-70 w-full">
+    <div className={`h-[${CHART_CONFIG.dimensions.height}px] w-full`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
-          data={data}
-          margin={{
-            top: 5,
-            right: 30,
-            left: 20,
-            bottom: 5,
-          }}
+          data={CHART_DATA}
+          margin={CHART_CONFIG.margins}
         >
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
-          <XAxis dataKey="name" axisLine={false} tickLine={false} className="text-sm text-gray-500" />
-          <YAxis axisLine={false} tickLine={false} className="text-sm text-gray-500" tickFormatter={(value) => `${value}M`} />
-          <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-          <Line type="monotone" dataKey="This year" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
-          <Line type="monotone" dataKey="Last year" stroke="#6b7280" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(28,28,28,0.1)" />
+          <XAxis 
+            dataKey="name" 
+            axisLine={false} 
+            tickLine={false} 
+            className="text-[12px] text-[rgba(28,28,28,0.4)]" 
+            style={{ fontFamily: 'Inter', fontWeight: 400 }}
+            tick={{ fontSize: 12, fill: 'rgba(28,28,28,0.4)' }}
+          />
+          <YAxis 
+            axisLine={false} 
+            tickLine={false} 
+            className="text-[12px] text-[rgba(28,28,28,0.4)]" 
+            tickFormatter={(value) => `${value}M`}
+            style={{ fontFamily: 'Inter', fontWeight: 400 }}
+            tick={{ fontSize: 12, fill: 'rgba(28,28,28,0.4)' }}
+            domain={[0, 30]}
+            ticks={[0, 10, 20, 30]}
+          />
+          <Tooltip 
+            cursor={{ strokeDasharray: '3 3' }}
+            contentStyle={{
+              backgroundColor: 'rgba(28,28,28,0.8)',
+              border: 'none',
+              borderRadius: '8px',
+              color: 'white',
+              fontSize: '12px',
+              fontFamily: 'Inter',
+              backdropFilter: 'blur(20px)',
+              padding: '8px'
+            }}
+            formatter={(value, name) => [value, name]}
+          />
+          <Line 
+            type="monotone" 
+            dataKey="This year" 
+            stroke={CHART_CONFIG.colors.thisYear} 
+            strokeWidth={2} 
+            dot={{ r: 6, fill: CHART_CONFIG.colors.thisYear, stroke: '#ffffff', strokeWidth: 2 }} 
+            activeDot={{ r: 8, fill: CHART_CONFIG.colors.thisYear, stroke: '#ffffff', strokeWidth: 2 }} 
+          />
+          <Line 
+            type="monotone" 
+            dataKey="Last year" 
+            stroke={CHART_CONFIG.colors.lastYear} 
+            strokeWidth={2} 
+            strokeDasharray="5 5" 
+            dot={false} 
+          />
         </LineChart>
       </ResponsiveContainer>
     </div>

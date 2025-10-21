@@ -27,9 +27,9 @@ export default function QuestionSection() {
           >
             <button
               onClick={() => toggleExpanded(item.id)}
-              className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
+              className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <span className="text-lg font-medium text-gray-900">
+              <span className="text-xl font-medium text-gray-900">
                 {item.question}
               </span>
               <span className="text-2xl text-gray-500 font-light">

@@ -1,15 +1,19 @@
 import React from "react";
 import { IoCloseOutline } from "react-icons/io5";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DNS_TYPES, DNS_PROVIDERS } from "@/utils/onboardingConstants";
 
 interface Props {
   domain: string;
-  onDomainChange: (val: string) => void;
+  onDomainChange: (value: string) => void;
   dnsType: string;
-  onDnsTypeChange: (val: string) => void;
+  onDnsTypeChange: (value: string) => void;
   dnsName: string;
-  onDnsNameChange: (val: string) => void;
+  onDnsNameChange: (value: string) => void;
   dnsPointsTo: string;
-  onDnsPointsToChange: (val: string) => void;
+  onDnsPointsToChange: (value: string) => void;
   dnsProviders: string[];
   onDnsProviderChange: (provider: string) => void;
   onNext: () => void;
@@ -19,91 +23,200 @@ interface Props {
   progress: number;
 }
 
-const providerList = ["Godaddy", "hostinger", "Namecheap", "Bluehost", "Porkbun", "Other"];
-
-export default function OnboardingStage3({ domain, onDomainChange, dnsType, onDnsTypeChange, dnsName, onDnsNameChange, dnsPointsTo, onDnsPointsToChange, dnsProviders, onDnsProviderChange, onNext, onBack, onCancel }: Props) {
+export default function OnboardingStage3({
+  domain,
+  onDomainChange,
+  dnsType,
+  onDnsTypeChange,
+  dnsName,
+  onDnsNameChange,
+  dnsPointsTo,
+  onDnsPointsToChange,
+  dnsProviders: selectedProviders,
+  onDnsProviderChange,
+  onNext,
+  onBack,
+  onCancel,
+}: Props) {
   return (
-    <div className="bg-white rounded-xl shadow-lg w-full max-w-xl mx-auto flex flex-col max-h-[90vh]">
-      <div className="w-full flex bg-[#F6F6F9] shadow items-center justify-between px-6 py-2 rounded-t-xl">
-        <span className="text-gray-500 font-medium text-lg">3/3</span>
-        <button onClick={onCancel}>
-          <IoCloseOutline className="text-xl"/>
-        </button>
-      </div>
-      <div className="flex-1 overflow-y-auto p-8">
-        <h2 className="text-center text-3xl font-bold text-[#2C3152] mb-2">Complete your onboarding</h2>
-        <div className="mb-8">
-          <label className="block text-xl font-semibold text-[#23263B] mb-6 text-center">Resend Configuration</label>
-          <div className="mb-6">
-            <label className="block text-base font-medium text-[#23263B] mb-2">Domain:</label>
-            <input type="text" value={domain} onChange={e => onDomainChange(e.target.value)} placeholder="YourDomain.com" className="w-full h-12 px-4 rounded-lg border border-gray-300 focus:border-[#293FCC] focus:ring-1 focus:ring-[#293FCC] transition duration-200 mb-2 text-lg" />
-          </div>
-          <div className="mb-6">
-            <label className="block text-base font-medium text-[#23263B] mb-2">DNS Record:</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
-              <div>
-                <label className="block text-sm text-[#23263B] mb-1">Select Type</label>
-                <select value={dnsType} onChange={e => onDnsTypeChange(e.target.value)} className="w-full h-12 px-4 rounded-lg border border-gray-300 focus:border-[#293FCC] focus:ring-1 focus:ring-[#293FCC] transition duration-200">
-                  <option value="">Type</option>
-                  <option value="A">A</option>
-                  <option value="CNAME">CNAME</option>
-                  <option value="TXT">TXT</option>
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm text-[#23263B] mb-1">Name</label>
-                  <input type="text" value={dnsName} onChange={e => onDnsNameChange(e.target.value)} placeholder="Name" className="w-full h-12 px-4 rounded-lg border border-gray-300 focus:border-[#293FCC] focus:ring-1 focus:ring-[#293FCC] transition duration-200" />
+    <div className="bg-[#f6f6f9] min-h-screen flex items-center justify-center p-4">
+      {/* Main Modal Container */}
+      <div className="w-[829px] shadow-lg rounded-lg overflow-hidden">
+        {/* Header */}
+        <div className="bg-[#f6f6f9] border-b border-[#eaeaef] px-8 py-3 flex items-center justify-between h-[64px] rounded-t-lg">
+          <span className="text-[#5b616a] font-medium text-xl tracking-[0.5px]">3/3</span>
+          <button 
+            onClick={onCancel}
+            className="bg-white border border-[#dcdce4] rounded p-2.5 hover:bg-gray-50 transition-colors"
+          >
+            <IoCloseOutline className="w-3 h-3 text-gray-600" />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="bg-white px-8 py-8">
+          {/* Title */}
+          <h1 className="text-[#32324d] text-[32px] font-semibold text-center mb-6 leading-[40px]" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+            Complete your onboarding
+          </h1>
+
+          {/* Resend Configuration Section */}
+          <div className="max-w-[422px] mx-auto">
+            {/* Resend Configuration Header */}
+            <div className="text-center mb-6">
+              <h2 className="text-[#32324d] text-xl font-medium mb-6" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>Resend Configuration</h2>
+            </div>
+
+            {/* Domain Input */}
+            <div className="mb-6">
+              <label className="block text-[#32324d] text-base font-medium mb-2" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                Domain:
+              </label>
+              <Input
+                value={domain}
+                onChange={(e) => onDomainChange(e.target.value)}
+                placeholder="Enter your domain"
+                className="w-full h-[46px] border border-[#eaeaea] rounded-lg px-3 py-4 text-base"
+              />
+            </div>
+
+            {/* DNS Record Section */}
+            <div className="mb-6">
+              <label className="block text-[#32324d] text-base font-medium mb-2" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                DNS Record:
+              </label>
+              
+              {/* DNS Type and Name Row */}
+              <div className="flex gap-4 mb-4">
+                <div className="flex-1">
+                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                    Select Type
+                  </label>
+                  <Select value={dnsType} onValueChange={onDnsTypeChange}>
+                    <SelectTrigger className="w-full h-[40px] border border-[#dcdce4] rounded bg-white">
+                      <SelectValue placeholder="Type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {DNS_TYPES.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {type}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
-                <div>
-                  <label className="block text-sm text-[#23263B] mb-1">Points to</label>
-                  <input type="text" value={dnsPointsTo} onChange={e => onDnsPointsToChange(e.target.value)} placeholder="Points to" className="w-full h-12 px-4 rounded-lg border border-gray-300 focus:border-[#293FCC] focus:ring-1 focus:ring-[#293FCC] transition duration-200" />
+              </div>
+
+              {/* Name and Points to Row */}
+              <div className="flex gap-4">
+                <div className="flex-1">
+                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                    Name
+                  </label>
+                  <Input
+                    value={dnsName}
+                    onChange={(e) => onDnsNameChange(e.target.value)}
+                    placeholder=""
+                    className="w-full h-[40px] border border-[#dcdce4] rounded bg-white"
+                  />
+                </div>
+                <div className="flex-1">
+                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                    Points to
+                  </label>
+                  <Input
+                    value={dnsPointsTo}
+                    onChange={(e) => onDnsPointsToChange(e.target.value)}
+                    placeholder=""
+                    className="w-full h-[40px] border border-[#dcdce4] rounded bg-white"
+                  />
                 </div>
               </div>
             </div>
-          </div>
-          <div className="mb-6 text-center">
-            <span className="block text-base font-semibold text-[#23263B] mb-2">We can help you add these to your DNS</span>
-          </div>
-          <div className="mb-6">
-            <label className="block text-base font-medium text-[#23263B] mb-2">DNS Provider:</label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-2">
-              {providerList.map(provider => (
-                <label key={provider} className="flex items-center gap-2 cursor-pointer text-lg">
-                  <input type="checkbox" checked={dnsProviders.includes(provider)} onChange={() => onDnsProviderChange(provider)} className="accent-[#293FCC] w-5 h-5" /> {provider}
-                </label>
-              ))}
+
+            {/* Help Text */}
+            <div className="text-center mb-6">
+              <p className="text-[#32324d] text-base font-semibold mb-2" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+                We can help you add these to your DNS
+              </p>
             </div>
-            <a href="#" className="text-[#293FCC] hover:underline text-base font-medium block mt-2">View Guide</a>
+
+            {/* DNS Provider Section */}
+            <div className="mb-6">
+              <label className="block text-[#32324d] text-base font-medium mb-4" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                DNS Provider:
+              </label>
+              
+              {/* DNS Provider Checkboxes */}
+              <div className="grid grid-cols-3 gap-4">
+                {DNS_PROVIDERS.map((provider) => (
+                  <label key={provider} className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={selectedProviders.includes(provider)}
+                      onChange={() => onDnsProviderChange(provider)}
+                      className="w-5 h-5 rounded border border-[#c0c0cf] bg-white checked:bg-[#293fcc] checked:border-[#293fcc] focus:ring-[#293fcc] focus:ring-2"
+                    />
+                    <span className="text-[#32324d] text-sm font-medium" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                      {provider}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* View Guide Link */}
+            <div className="text-center mb-6">
+              <a href="#" className="text-[#293fcc] text-base font-normal no-underline hover:text-[#293fcc]/80" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
+                View Guide
+              </a>
+            </div>
+
+            {/* I have Added Button */}
+            <div className="text-center">
+              <Button
+                onClick={onNext}
+                className="bg-[#293fcc] hover:bg-[#293fcc]/90 text-white font-bold px-4 py-2.5 h-10 flex items-center gap-2 mx-auto"
+                style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+              >
+                <span className="text-sm">✓</span>
+                I have Added
+              </Button>
+            </div>
           </div>
-          <div className="mb-6">
-            <button type="button"
-              className="w-full px-6 py-3 rounded-lg bg-[#293FCC] hover:bg-[#001D6C] text-white font-semibold text-lg flex items-center justify-center gap-2"
-              onClick={onNext}
+        </div>
+
+        {/* Footer */}
+        <div className="bg-[#f6f6f9] border-t border-[#eaeaef] px-5 py-4 h-[68px] rounded-b-lg">
+          <div className="flex items-center justify-between">
+            {/* Back Button */}
+            <Button
+              variant="outline"
+              onClick={onBack}
+              className="border border-[#dcdce4] bg-white text-[#32324d] font-bold px-4 py-2.5 hover:bg-gray-50"
+              style={{ fontFamily: 'Roboto', fontWeight: 700 }}
             >
-              <span className="text-xl">✓</span> I have Added
-            </button>
+              Back
+            </Button>
+
+            {/* Progress Indicators */}
+            <div className="flex items-center gap-4">
+              <div className="w-4 h-4 rounded-full bg-[#293fcc]" />
+              <div className="w-4 h-4 rounded-full bg-[#293fcc]" />
+              <div className="w-4 h-4 rounded-full bg-[#293fcc]" />
+            </div>
+
+            {/* Next Button */}
+            <Button
+              onClick={onNext}
+              className="bg-[#293fcc] hover:bg-[#293fcc]/90 text-white font-bold px-4 py-2.5 flex items-center gap-2"
+              style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+            >
+              <span className="text-sm">✓</span>
+              Next
+            </Button>
           </div>
         </div>
-      </div>
-      <div className="flex items-center justify-between p-6 border-t border-gray-200 rounded-b-xl">
-        <button type="button"
-          className="px-6 py-3 rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-100 font-medium"
-          onClick={onBack}>Back</button>
-        <div className="flex-1 flex justify-center">
-          <div className="flex gap-4">
-        <span className="w-4 h-4 rounded-full bg-[#001D6C] border border-gray-300" />
-        <span className="w-4 h-4 rounded-full bg-[#001D6C] border border-gray-300" />
-            <span className="w-4 h-4 rounded-full bg-[#001D6C] border border-gray-300" />
-          </div>
-        </div>
-        <button
-          type="button"
-          className="px-6 py-2 rounded-lg bg-[#293FCC] hover:bg-blue-700 text-white font-semibold flex items-center gap-2"
-          onClick={onNext}
-        >
-          <span className="text-lg">✓</span> Next
-        </button>
       </div>
     </div>
   );

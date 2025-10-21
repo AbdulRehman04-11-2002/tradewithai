@@ -47,3 +47,16 @@ export const BANK_TYPES = [
   { value: 'confirming', label: 'Confirming Bank' },
   { value: 'current', label: 'Current Bank' },
 ] as const;
+
+// Onboarding Constants
+export const INDUSTRY_OPTIONS = [
+  "Technology",
+  "Healthcare", 
+  "Finance",
+  "Education",
+  "Manufacturing",
+  "Retail",
+  "Real Estate",
+  "Consulting",
+  "Other"
+] as const;

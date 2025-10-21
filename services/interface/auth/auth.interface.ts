@@ -66,6 +66,33 @@ export interface RegisterFormData extends Omit<RegisterPayload, 'role'> {
     keepUpdated: boolean;
 }
 
+export interface ForgotPasswordPayload {
+    email: string;
+}
+
+export interface ForgotPasswordResponse {
+    message: string;
+}
+
+export interface VerifyOTPPayload {
+    otp: string;
+    email: string;
+}
+
+export interface VerifyOTPResponse {
+    message: string;
+    success: boolean;
+}
+
+export interface ResendOTPPayload {
+    email: string;
+}
+
+export interface ResendOTPResponse {
+    message: string;
+    success: boolean;
+}
+
 export interface RegisterFormValues {
     fullName: string;
     email: string;

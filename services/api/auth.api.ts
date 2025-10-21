@@ -1,5 +1,5 @@
 import { ApiResponse } from "../interface";
-import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse, ProfileResponse } from "../interface/auth/auth.interface";
+import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse, ProfileResponse, ForgotPasswordPayload, ForgotPasswordResponse, VerifyOTPPayload, VerifyOTPResponse, ResendOTPPayload, ResendOTPResponse } from "../interface/auth/auth.interface";
 import axiosService from "../middleware/axios.middleware";
 import Routes from "../routes/routes";
 
@@ -28,6 +28,21 @@ class AuthApiService  {
   async getCurrentUser(): Promise<ProfileResponse> {
       const response = await axiosService.get<ProfileResponse>(Routes.Auth.me);
       return response.data;
+  }
+
+  async forgotPassword(payload: ForgotPasswordPayload): Promise<ForgotPasswordResponse> {
+    const response = await axiosService.post<ForgotPasswordResponse>(Routes.Auth.forgotPassword, payload);
+    return response.data;
+  }
+
+  async verifyOTP(payload: VerifyOTPPayload): Promise<VerifyOTPResponse> {
+    const response = await axiosService.post<VerifyOTPResponse>(Routes.Auth.verifyOTP, payload);
+    return response.data;
+  }
+
+  async resendOTP(payload: ResendOTPPayload): Promise<ResendOTPResponse> {
+    const response = await axiosService.post<ResendOTPResponse>(Routes.Auth.resendOTP, payload);
+    return response.data;
   }
 }
 

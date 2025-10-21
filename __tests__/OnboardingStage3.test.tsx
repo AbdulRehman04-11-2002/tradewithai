@@ -41,7 +41,7 @@ describe('OnboardingStage3', () => {
   it('calls onDomainChange when domain input changes', () => {
     render(<OnboardingStage3 {...defaultProps} />);
     
-    const domainInput = screen.getByPlaceholderText('YourDomain.com');
+    const domainInput = screen.getByPlaceholderText('Enter your domain');
     fireEvent.change(domainInput, { target: { value: 'example.com' } });
     
     expect(defaultProps.onDomainChange).toHaveBeenCalledWith('example.com');

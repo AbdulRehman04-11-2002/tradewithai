@@ -12,16 +12,16 @@ const Navbar = () => {
 
       <div className="flex items-center space-x-6 md:space-x-12 ml-auto">
         <div className="hidden md:flex items-center space-x-10">
-          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
             About
           </Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
             Features
           </Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
             Blogs
           </Link>
-          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium">
+          <Link href="#" className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
             Contact
           </Link>
         </div>

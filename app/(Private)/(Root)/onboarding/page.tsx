@@ -74,7 +74,14 @@ export default function OnboardingStagesPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA]">
-      {showComplete ? (<CompleteStage domain={domain} progress={progress} />) : (
+      {showComplete ? (
+        <CompleteStage 
+          domain={domain} 
+          progress={progress} 
+          onBack={() => setShowComplete(false)}
+          onCancel={handleCancel}
+        />
+      ) : (
         <>
           {stage === 1 && (<OnboardingStage1 value={industry} onChange={setIndustry} onNext={() => setStage(2)} onCancel={handleCancel}/>)}
           {stage === 2 && (<OnboardingStage2 useOwnDb={useOwnDb} onDbChange={setUseOwnDb} onNext={() => setStage(3)} onBack={handleBack}

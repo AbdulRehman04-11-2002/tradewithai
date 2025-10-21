@@ -32,7 +32,7 @@ export default function BlogSection() {
           
         </div>
         <div className="text-center">
-          <button className="px-8 py-4 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors duration-200">
+          <button className="px-8 py-4 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors duration-200 cursor-pointer">
             View All Blogs
           </button>
         </div>

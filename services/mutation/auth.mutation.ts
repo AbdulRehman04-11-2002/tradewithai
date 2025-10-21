@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { authService } from '../api/auth.api';
-import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse, ProfileResponse } from '../interface/auth/auth.interface';
+import { LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, LogoutResponse, ProfileResponse, ForgotPasswordPayload, ForgotPasswordResponse, VerifyOTPPayload, VerifyOTPResponse, ResendOTPPayload, ResendOTPResponse } from '../interface/auth/auth.interface';
 import { setAccessToken, removeAccessToken } from '@/utils/helper';
 import { useUserActions } from '@/store/user.store';
 import { useUserProfileMutation } from '../query/user-profile.query';
@@ -99,11 +99,66 @@ export function useRefreshToken() {
   });
 }
 
+export function useForgotPassword() {
+  return useMutation<ForgotPasswordResponse, Error, ForgotPasswordPayload>({
+    mutationFn: async (data: ForgotPasswordPayload) => {
+      const response = await authService.forgotPassword(data);
+      return response;
+    },
+    onSuccess: (data: ForgotPasswordResponse) => {
+      toast.success(data.message || 'Password reset email sent successfully!');
+    },
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to send password reset email. Please try again.';
+      toast.error(errorMessage);
+    },
+  });
+}
+
+export function useVerifyOTP() {
+  const router = useRouter();
+  
+  return useMutation<VerifyOTPResponse, Error, VerifyOTPPayload>({
+    mutationFn: async (data: VerifyOTPPayload) => {
+      const response = await authService.verifyOTP(data);
+      return response;
+    },
+    onSuccess: (data: VerifyOTPResponse) => {
+      toast.success(data.message || 'OTP verified successfully!');
+      // Redirect to reset password page or login page
+      router.replace('/login');
+    },
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Invalid OTP. Please try again.';
+      toast.error(errorMessage);
+    },
+  });
+}
+
+export function useResendOTP() {
+  return useMutation<ResendOTPResponse, Error, ResendOTPPayload>({
+    mutationFn: async (data: ResendOTPPayload) => {
+      const response = await authService.resendOTP(data);
+      return response;
+    },
+    onSuccess: (data: ResendOTPResponse) => {
+      toast.success(data.message || 'OTP resent successfully!');
+    },
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to resend OTP. Please try again.';
+      toast.error(errorMessage);
+    },
+  });
+}
+
 export class AuthMutation {
   static useLogin = useLogin;
   static useRegister = useRegister;
   static useLogout = useLogout;
   static useRefreshToken = useRefreshToken;
+  static useForgotPassword = useForgotPassword;
+  static useVerifyOTP = useVerifyOTP;
+  static useResendOTP = useResendOTP;
 }
 
 export default new AuthMutation();

@@ -26,7 +26,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ title, date, link, gradient, image,
       <div className="p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-3">{title}</h3>
         <div className="flex justify-between items-center">
-          <Link href={link} className="text-blue-700 hover:text-blue-800 font-medium">Read More...</Link>
+          <Link href={link} className="text-blue-700 hover:text-blue-800 font-medium cursor-pointer">Read More...</Link>
           <span className="text-gray-500 text-sm">{date}</span>
         </div>
       </div>

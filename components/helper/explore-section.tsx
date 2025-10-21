@@ -11,7 +11,7 @@ const ExploreSection = () => {
   return (
     <section className="bg-white py-20">
       <div className="container mx-auto px-6">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-16 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-poppins font-semibold text-gray-900 text-center mb-16 max-w-5xl mx-auto leading-tight">
           Let&apos;s Explore Our New and upcoming products Theme and Templates
         </h2>
 
@@ -41,7 +41,7 @@ const ExploreSection = () => {
               </div>
               
               <div className="p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">
+                <h3 className="text-lg font-normal text-gray-900 mb-4">
                   {product.title}
                 </h3>
                 
@@ -71,7 +71,7 @@ const ExploreSection = () => {
         </div>
 
         <div className="text-center">
-          <button className="bg-blue-700 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+          <button className="bg-blue-700 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors cursor-pointer">
             View All Products
           </button>
         </div>

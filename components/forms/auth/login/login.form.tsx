@@ -102,11 +102,11 @@ export default function LoginForm(): React.ReactNode {
               />
               <label htmlFor="remember-me" className="ml-2 text-gray-700">Remember me</label>
             </div>
-            <a href="#" className="text-blue-600 hover:underline">Forgot password?</a>
+            <Link href="/forgot-password" className="text-blue-600 hover:underline">Forgot password?</Link>
           </div>
           <Button 
             type="submit" 
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             disabled={loginMutation.isPending || !form.formState.isValid}
           >
             {loginMutation.isPending ? 'Logging in...' : 'Login'}
@@ -117,7 +117,7 @@ export default function LoginForm(): React.ReactNode {
         <span className="text-gray-600 text-sm">Don&apos;t have an account?</span>
         <Link
           href="/register"
-          className="ml-2 text-blue-600 font-semibold hover:underline transition-colors"
+          className="text-blue-600 font-semibold hover:underline transition-colors"
         >
           Register
         </Link>
