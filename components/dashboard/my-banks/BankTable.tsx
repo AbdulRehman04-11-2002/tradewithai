@@ -27,7 +27,10 @@ export const BankTable: React.FC<BankTableProps> = ({
               variant="ghost" 
               size="icon" 
               className="h-8 w-8 hover:bg-gray-100"
-              onClick={() => onViewContact(bank)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onViewContact(bank);
+              }}
             >
               <LuEye className="h-4 w-4 text-gray-600" />
             </Button>
@@ -35,7 +38,10 @@ export const BankTable: React.FC<BankTableProps> = ({
               variant="ghost" 
               size="icon" 
               className="h-8 w-8 hover:bg-gray-100"
-              onClick={() => onEditContact(bank)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditContact(bank);
+              }}
             >
               <LuPencil className="h-4 w-4 text-gray-600" />
             </Button>

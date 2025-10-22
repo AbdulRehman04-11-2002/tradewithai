@@ -33,7 +33,7 @@ export default function OTPForm(): React.ReactNode {
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, setValue, watch } = form;
+  const { control, handleSubmit, formState: { errors },  watch } = form;
   const otpValue = watch('otp');
 
   const onSubmit = (values: OTPFormData) => {

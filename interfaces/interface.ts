@@ -274,3 +274,17 @@ export interface ButtonEditorProps {
   initialData?: Partial<ButtonFormData>;
 }
 
+// Template Use Form Interfaces
+export interface FormData {
+  lcType: string;
+  bankName: string;
+  country: string;
+  city: string;
+  phone: string;
+  address: string;
+  poc: string;
+  swiftCode: string;
+  dateCreated: string;
+  designation: string;
+}
+

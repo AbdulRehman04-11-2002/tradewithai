@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X } from 'lucide-react';
 import Image from 'next/image';
-import { ITemplate } from '@/interfaces/interface';
+import { ITemplate, FormData } from '@/interfaces/interface';
 import TemplateUseForm from './TemplateUseForm';
 
 interface TemplateDisplayerProps {
@@ -29,11 +29,11 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
     setShowUseForm(true);
   };
 
-  const handleBackFromUseForm = () => {
-    setShowUseForm(false);
-  };
+  // const handleBackFromUseForm = () => {
+  //   setShowUseForm(false);
+  // };
 
-  const handleCreateRequest = (formData: any) => {
+  const handleCreateRequest = (formData: FormData) => {
     console.log('Creating request with data:', formData);
     // Here you would typically make an API call to create the request
     // Don't close the form immediately - let the modal handle the closing
@@ -43,8 +43,6 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
   if (showUseForm) {
     return (
       <TemplateUseForm
-        template={template}
-        onBack={handleBackFromUseForm}
         onClose={onClose}
         onCreateRequest={handleCreateRequest}
       />

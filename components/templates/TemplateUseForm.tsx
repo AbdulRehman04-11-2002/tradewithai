@@ -2,24 +2,20 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Trash2, Pencil } from 'lucide-react';
-import { ITemplate } from '@/interfaces/interface';
+import { FormData } from '@/interfaces/interface';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import SuccessModal from './SuccessModal';
 
 interface TemplateUseFormProps {
-  template: ITemplate;
-  onBack: () => void;
   onClose: () => void;
-  onCreateRequest: (formData: any) => void;
+  onCreateRequest: (formData: FormData) => void;
 }
 
 const TemplateUseForm: React.FC<TemplateUseFormProps> = ({ 
-  template, 
-  onBack, 
   onClose, 
   onCreateRequest 
 }) => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     lcType: '',
     bankName: '',
     country: '',

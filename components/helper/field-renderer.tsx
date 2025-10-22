@@ -1,6 +1,6 @@
 import React from 'react';
 import { Input } from "@/components/ui/input";
-import { Check, Pencil, Plus, X } from 'lucide-react';
+import {  Plus, X } from 'lucide-react';
 import { IField } from '@/interfaces/interface';
 import UploadFile from '@/components/helper/upload-file';
 import { Button } from '@/components/ui/button';
@@ -23,7 +23,6 @@ const FieldRenderer: React.FC<FieldRendererProps> = ({
   currentEditedFieldName,
   onNameChange,
   onSaveNameEdit,
-  onEditName,
   onOptionChange,
   onAddOption,
   onRemoveOption,

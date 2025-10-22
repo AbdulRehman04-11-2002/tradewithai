@@ -31,9 +31,9 @@ export default function TemplatesPage() {
     setIsEditing(true);
   };
 
-  const handleBackToDisplayer = () => {
-    setIsEditing(false);
-  };
+  // const handleBackToDisplayer = () => {
+  //   setIsEditing(false);
+  // };
 
   const handleCloseDisplayer = () => {
     setSelectedTemplate(null);
@@ -46,9 +46,9 @@ export default function TemplatesPage() {
     setSelectedTemplate(null);
   };
 
-  const handleBackFromCreating = () => {
-    setIsCreatingNew(false);
-  };
+  // const handleBackFromCreating = () => {
+  //   setIsCreatingNew(false);
+  // };
 
   const handleSaveCustomTemplate = (template: ITemplate) => {
     console.log("Saving custom template:", template);
@@ -64,8 +64,7 @@ export default function TemplatesPage() {
     return (
       <div className="p-6">
         <TemplateEditor
-          onSave={handleSaveCustomTemplate}
-          onBack={handleBackFromCreating}
+          onSave={handleSaveCustomTemplate}  
           isCreatingNew={true}
         />
       </div>
@@ -78,7 +77,7 @@ export default function TemplatesPage() {
         <TemplateEditor
           template={selectedTemplate}
           onSave={handleSaveTemplate}
-          onBack={handleBackToDisplayer}
+          
         />
       </div>
     );

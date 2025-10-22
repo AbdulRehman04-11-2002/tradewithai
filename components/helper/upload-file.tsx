@@ -1,5 +1,5 @@
 import React from 'react';
-import { GripVertical, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 
 interface UploadFieldProps {
@@ -8,7 +8,7 @@ interface UploadFieldProps {
 
 const UploadFile: React.FC<UploadFieldProps> = ({ fieldName }) => {
   const [selectedFiles, setSelectedFiles] = React.useState<File[]>([]);
-
+  console.log(selectedFiles);
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
       const filesArray = Array.from(event.target.files);

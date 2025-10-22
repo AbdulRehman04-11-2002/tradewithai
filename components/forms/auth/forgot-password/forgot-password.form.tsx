@@ -15,14 +15,12 @@ import Image from 'next/image';
 import Link from "next/link";
 import { useForgotPassword } from "@/services/mutation/auth.mutation";
 import { ForgotPasswordPayload } from "@/services/interface/auth/auth.interface";
-import { useRouter } from "next/navigation";
 
 interface ForgotPasswordFormData {
   email: string;
 }
 
 export default function ForgotPasswordForm(): React.ReactNode {
-  const router = useRouter();
   
   const form = useForm<ForgotPasswordFormData>({
     resolver: yupResolver(forgotPasswordSchema),

@@ -17,7 +17,7 @@ import {
 import FieldRenderer from '@/components/helper/field-renderer';
 import { useCreateTemplate, useUpdateTemplate } from '@/services/mutation/template.mutation';
 import { createTemplatePayload, updateTemplatePayload } from '@/utils/templateHelpers';
-import { useForm } from 'react-hook-form';
+import { useForm, Resolver, Control } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { templateFormSchema, TemplateFormData } from '@/components/forms/templates/template.validation';
 
@@ -25,18 +25,17 @@ import { templateFormSchema, TemplateFormData } from '@/components/forms/templat
 interface TemplateEditorProps {
   template?: ITemplate;
   onSave: (updatedTemplate: ITemplate) => void;
-  onBack?: () => void;
   isCreatingNew?: boolean;
 }
 
-const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBack, isCreatingNew = false }) => {
+const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCreatingNew = false }) => {
   // API mutations
   const createTemplateMutation = useCreateTemplate();
   const updateTemplateMutation = useUpdateTemplate();
 
   // React Hook Form setup
   const form = useForm<TemplateFormData>({
-    resolver: yupResolver(templateFormSchema) as any,
+    resolver: yupResolver(templateFormSchema) as Resolver<TemplateFormData>,
     mode: 'onChange',
     defaultValues: {
       name: template?.name || '',
@@ -50,7 +49,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
     }
   });
 
-  const { control, handleSubmit, watch, setValue, formState: { errors, isValid } } = form;
+  const { control, handleSubmit, watch, setValue, formState: { isValid } } = form;
   const watchedFields = watch('fields');
   const watchedName = watch('name');
   const [showPreviewModal, setShowPreviewModal] = React.useState(false);
@@ -102,12 +101,12 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
   };
 
   // Helper function to create template object for UI
-  const createUITemplate = (apiData: any, formData: TemplateFormData): ITemplate => ({
+  const createUITemplate = (apiData: { id?: string; name: string; description?: string }, formData: TemplateFormData): ITemplate => ({
     id: apiData.id || `custom-${Date.now()}`,
     name: apiData.name,
     type: 'custom',
     fields: formData.fields, // Use form data
-    description: apiData.description,
+    description: apiData.description || '',
     icon: FileText,
     bgColor: 'bg-white',
     iconColor: 'text-gray-700'
@@ -177,7 +176,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
           {isCreatingNew && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <FormField
-                control={control as any}
+                control={control as Control<TemplateFormData>}
                 name="name"
                 render={({ field }) => (
                   <FormItem className="space-y-1">
@@ -241,7 +240,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
 
         <div className="mb-8">
                 <FormField
-                  control={control as any}
+                  control={control as Control<TemplateFormData>}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
@@ -352,6 +351,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
 
         <div className="flex justify-end">
             <Button 
+              type="button"
               onClick={handleContinue} 
               className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px]"
             >
