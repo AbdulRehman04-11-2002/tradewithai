@@ -112,7 +112,7 @@ export interface AddContactModalProps {
   onSubmit: (contactData: ContactFormData) => void;
 }
 
-export interface BankDetailsModalProps {
+export interface ContactDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
   bankData: BankData | null;
@@ -150,6 +150,7 @@ export interface BankTableProps {
   columns: TableColumn[];
   onViewContact: (bank: BankData) => void;
   onEditContact: (bank: BankData) => void;
+  onViewBankDetails?: (bank: BankData) => void;
 }
 
 // Add Bank Button Interfaces
@@ -160,14 +161,16 @@ export interface AddBankButtonProps {
 // Bank Modals Interfaces
 export interface BankModalsProps {
   onContactAdded?: (contactData: any, bank: BankData) => void;
-  bankDetailsModal: BankDetailsModalState;
+  contactDetailsModal: ContactDetailsModalState;
   addContactModal: AddContactModalState;
-  closeBankDetailsModal: () => void;
+  bankDetailsModal: BankDetailsModalState;
+  closeContactDetailsModal: () => void;
   closeAddContactModal: () => void;
+  closeBankDetailsModal: () => void;
 }
 
 // Modal State Interfaces
-export interface BankDetailsModalState {
+export interface ContactDetailsModalState {
   isOpen: boolean;
   selectedBank: Bank | null;
 }
@@ -175,6 +178,11 @@ export interface BankDetailsModalState {
 export interface AddContactModalState {
   isOpen: boolean;
   editingBank: BankData | null;
+}
+
+export interface BankDetailsModalState {
+  isOpen: boolean;
+  selectedBank: Bank | null;
 }
 
 // Email Template Form Interfaces

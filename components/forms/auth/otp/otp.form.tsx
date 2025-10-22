@@ -5,11 +5,16 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { otpSchema } from "./otp.validation";
 import Image from 'next/image';
-import React, { useState, useRef } from 'react';
+import React from 'react';
 import { useVerifyOTP, useResendOTP } from "@/services/mutation/auth.mutation";
 import { VerifyOTPPayload, ResendOTPPayload } from "@/services/interface/auth/auth.interface";
 
@@ -20,8 +25,6 @@ interface OTPFormData {
 export default function OTPForm(): React.ReactNode {
   const verifyOTPMutation = useVerifyOTP();
   const resendOTPMutation = useResendOTP();
-  const [otpValues, setOtpValues] = useState(['', '', '', '', '']);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const form = useForm<OTPFormData>({
     resolver: yupResolver(otpSchema),
@@ -30,30 +33,8 @@ export default function OTPForm(): React.ReactNode {
     },
   });
 
-  const { control, handleSubmit, formState: { errors }, setValue } = form;
-
-  const handleOtpChange = (index: number, value: string) => {
-    if (value.length > 1) return; // Only allow single digit
-    
-    const newOtpValues = [...otpValues];
-    newOtpValues[index] = value;
-    setOtpValues(newOtpValues);
-    
-    // Update form value
-    const otpString = newOtpValues.join('');
-    setValue('otp', otpString);
-    
-    // Auto-focus next input
-    if (value && index < 4) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === 'Backspace' && !otpValues[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
+  const { control, handleSubmit, formState: { errors }, setValue, watch } = form;
+  const otpValue = watch('otp');
 
   const onSubmit = (values: OTPFormData) => {
     const payload: VerifyOTPPayload = {
@@ -102,28 +83,27 @@ export default function OTPForm(): React.ReactNode {
 
       <Form {...form}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-          <div className="flex justify-center gap-4">
-            {otpValues.map((value, index) => (
-              <input
-                key={index}
-                ref={(el) => { inputRefs.current[index] = el; }}
-                type="text"
-                inputMode="numeric"
-                maxLength={1}
-                value={value}
-                onChange={(e) => handleOtpChange(index, e.target.value)}
-                onKeyDown={(e) => handleKeyDown(index, e)}
-                className="w-14 h-14 text-center text-xl font-semibold border-2 border-[#e1e1e1] rounded-[12px] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200"
-                style={{ fontFamily: 'Roboto' }}
-              />
-            ))}
-          </div>
-          
           <FormField
             control={control}
             name="otp"
-            render={() => (
+            render={({ field }) => (
               <FormItem>
+                <div className="flex justify-center">
+                  <InputOTP
+                    maxLength={5}
+                    value={field.value}
+                    onChange={field.onChange}
+                    containerClassName="gap-4"
+                  >
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
+                      <InputOTPSlot index={1} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
+                      <InputOTPSlot index={2} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
+                      <InputOTPSlot index={3} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
+                      <InputOTPSlot index={4} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
+                    </InputOTPGroup>
+                  </InputOTP>
+                </div>
                 <FormMessage className="text-red-500 text-sm text-center">{errors.otp?.message}</FormMessage>
               </FormItem>
             )}
@@ -133,7 +113,7 @@ export default function OTPForm(): React.ReactNode {
             type="submit" 
             className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white py-3 rounded-[4px] font-normal transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-[14px] cursor-pointer" 
             style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '20px' }}
-            disabled={verifyOTPMutation.isPending || otpValues.join('').length !== 5}
+            disabled={verifyOTPMutation.isPending || otpValue.length !== 5}
           >
             {verifyOTPMutation.isPending ? 'Verifying...' : 'Verify OTP'}
           </Button>

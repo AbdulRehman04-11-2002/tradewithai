@@ -12,7 +12,6 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { forgotPasswordSchema } from "./forgot-password.validation";
 import Image from 'next/image';
-import React from 'react';
 import Link from "next/link";
 import { useForgotPassword } from "@/services/mutation/auth.mutation";
 import { ForgotPasswordPayload } from "@/services/interface/auth/auth.interface";
@@ -23,7 +22,6 @@ interface ForgotPasswordFormData {
 }
 
 export default function ForgotPasswordForm(): React.ReactNode {
-  const forgotPasswordMutation = useForgotPassword();
   const router = useRouter();
   
   const form = useForm<ForgotPasswordFormData>({
@@ -35,6 +33,8 @@ export default function ForgotPasswordForm(): React.ReactNode {
 
   const { control, handleSubmit, formState: { errors } } = form;
 
+  const forgotPasswordMutation = useForgotPassword();
+
   const onSubmit = (values: ForgotPasswordFormData) => {
     const payload: ForgotPasswordPayload = {
       email: values.email,
@@ -43,13 +43,6 @@ export default function ForgotPasswordForm(): React.ReactNode {
     localStorage.setItem('forgotPasswordEmail', values.email);
     forgotPasswordMutation.mutate(payload);
   };
-
-  // Redirect to OTP screen on success
-  React.useEffect(() => {
-    if (forgotPasswordMutation.isSuccess) {
-      router.push('/otp');
-    }
-  }, [forgotPasswordMutation.isSuccess, router]);
 
   return (
     <div className="bg-white p-6 sm:p-8 md:p-10 rounded-[4px] shadow-lg w-full max-w-lg mx-auto border border-[#eaeaef]">

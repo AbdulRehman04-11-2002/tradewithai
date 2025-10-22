@@ -33,6 +33,14 @@ class Routes {
       delete: (id: string) => `/banks/${id}`,
     };
 
+    static Templates = {
+      list: (params?: { search?: string; isActive?: boolean }) => this.withQueryParams('/form-templates', params),
+      create: '/form-templates',
+      getById: (id: string) => `/form-templates/${id}`,
+      update: (id: string) => `/form-templates/${id}`,
+      delete: (id: string) => `/form-templates/${id}`,
+    };
+
     static AI = {
       chat: '/ai/chat',
     };

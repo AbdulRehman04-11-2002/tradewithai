@@ -1,10 +1,10 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Save, ArrowLeft, GripVertical, Plus, Radio, Upload, ListChecks, X } from 'lucide-react';
-import LCRequestFormModal from '@/components/forms/templates/request.form';
-import { RequestFormValues } from '@/components/forms/templates/requestForm.validation';
+import { Check, GripVertical, Plus, Radio, Upload, ListChecks, X, Pencil, FileText } from 'lucide-react';
+import FieldPreviewModal from './FieldPreviewModal';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { IField, ITemplate } from '@/interfaces/interface';
 import {
   addField,
@@ -15,47 +15,59 @@ import {
   removeOption
 } from '@/components/helper/field-helpers';
 import FieldRenderer from '@/components/helper/field-renderer';
+import { useCreateTemplate, useUpdateTemplate } from '@/services/mutation/template.mutation';
+import { createTemplatePayload, updateTemplatePayload } from '@/utils/templateHelpers';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { templateFormSchema, TemplateFormData } from '@/components/forms/templates/template.validation';
 
-const FieldsData: IField[] = [
-  { id: 'field-1', name: 'LC Type', type: 'text' },
-  { id: 'field-2', name: 'Bank Name', type: 'text' },
-  { id: 'field-3', name: 'Bank Country', type: 'text' },
-  { id: 'field-4', name: 'Bank City', type: 'text' },
-  { id: 'field-5', name: 'Port of Shipment', type: 'text' },
-  { id: 'field-6', name: 'Port of Dispatch', type: 'text' },
-  { id: 'field-7', name: 'LC Issued Date', type: 'text' },
-  { id: 'field-8', name: 'Expected Date Add Confirmation', type: 'text' },
-  { id: 'field-9', name: 'Attach document or draft', type: 'upload' },
-];
 
 interface TemplateEditorProps {
-  template: ITemplate;
+  template?: ITemplate;
   onSave: (updatedTemplate: ITemplate) => void;
-  onBack: () => void;
+  onBack?: () => void;
+  isCreatingNew?: boolean;
 }
 
-const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBack }) => {
-  const [entryTitle, setEntryTitle] = React.useState(template.name || '');
-  const [fields, setFields] = React.useState<IField[]>(
-    template.fields?.map(field => ({
-      id: field.id,
-      name: field.name,
-      type: 'text' as const
-    })) || FieldsData
-  );
+const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBack, isCreatingNew = false }) => {
+  // API mutations
+  const createTemplateMutation = useCreateTemplate();
+  const updateTemplateMutation = useUpdateTemplate();
+
+  // React Hook Form setup
+  const form = useForm<TemplateFormData>({
+    resolver: yupResolver(templateFormSchema) as any,
+    mode: 'onChange',
+    defaultValues: {
+      name: template?.name || '',
+      description: template?.description || '',
+      fields: template?.fields?.map(field => ({
+        id: field.id,
+        name: field.name,
+        type: 'text' as const,
+        options: []
+      })) || []
+    }
+  });
+
+  const { control, handleSubmit, watch, setValue, formState: { errors, isValid } } = form;
+  const watchedFields = watch('fields');
+  const watchedName = watch('name');
+  const [showPreviewModal, setShowPreviewModal] = React.useState(false);
   const [editingFieldId, setEditingFieldId] = React.useState<string | null>(null);
   const [currentEditedFieldName, setCurrentEditedFieldName] = React.useState<string>('');
-  const [showLCRequestModal, setShowLCRequestModal] = React.useState(false);
 
+  // Field management functions using React Hook Form
   const handleAddField = (type: IField['type']) => {
     const newField = addField(type);
-    setFields([...fields, newField]);
-    setEditingFieldId(newField.id);
-    setCurrentEditedFieldName(newField.name);
+    const currentFields = watchedFields || [];
+    setValue('fields', [...currentFields, newField], { shouldValidate: true });
   };
 
   const handleRemoveField = (id: string) => {
-    setFields(removeField(id, fields));
+    const currentFields = watchedFields || [];
+    const updatedFields = removeField(id, currentFields);
+    setValue('fields', updatedFields, { shouldValidate: true });
   };
 
   const handleEditField = (id: string, currentName: string) => {
@@ -64,96 +76,259 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
   };
 
   const handleSaveFieldEdit = (id: string) => {
-    setFields(updateFieldName(id, currentEditedFieldName, fields));
+    const currentFields = watchedFields || [];
+    const updatedFields = updateFieldName(id, currentEditedFieldName, currentFields);
+    setValue('fields', updatedFields, { shouldValidate: true });
     setEditingFieldId(null);
     setCurrentEditedFieldName('');
   };
 
   const handleOptionChange = (fieldId: string, optionIndex: number, newValue: string) => {
-    setFields(updateFieldOptions(fieldId, optionIndex, newValue, fields));
+    const currentFields = watchedFields || [];
+    const updatedFields = updateFieldOptions(fieldId, optionIndex, newValue, currentFields);
+    setValue('fields', updatedFields, { shouldValidate: true });
   };
 
   const handleAddOption = (fieldId: string) => {
-    setFields(addOption(fieldId, fields));
+    const currentFields = watchedFields || [];
+    const updatedFields = addOption(fieldId, currentFields);
+    setValue('fields', updatedFields, { shouldValidate: true });
   };
 
   const handleRemoveOption = (fieldId: string, optionIndex: number) => {
-    setFields(removeOption(fieldId, optionIndex, fields));
+    const currentFields = watchedFields || [];
+    const updatedFields = removeOption(fieldId, optionIndex, currentFields);
+    setValue('fields', updatedFields, { shouldValidate: true });
   };
 
-  const handleSave = () => {
-    onSave({ ...template, name: entryTitle, fields });
+  // Helper function to create template object for UI
+  const createUITemplate = (apiData: any, formData: TemplateFormData): ITemplate => ({
+    id: apiData.id || `custom-${Date.now()}`,
+    name: apiData.name,
+    type: 'custom',
+    fields: formData.fields, // Use form data
+    description: apiData.description,
+    icon: FileText,
+    bgColor: 'bg-white',
+    iconColor: 'text-gray-700'
+  });
+
+  // Form submission handler
+  const onSubmit = async (data: TemplateFormData) => {
+    if (isCreatingNew) {
+      const payload = createTemplatePayload(data.name, data.fields);
+      const apiData = await createTemplateMutation.mutateAsync(payload);
+      const newTemplate = createUITemplate(apiData, data);
+      onSave(newTemplate);
+    } else if (template) {
+      const payload = updateTemplatePayload(data.name, data.description || template.description, data.fields);
+      const apiData = await updateTemplateMutation.mutateAsync({
+        id: template.id,
+        payload
+      });
+      const updatedTemplate = createUITemplate(apiData, data);
+      onSave(updatedTemplate);
+    }
   };
 
   const handleContinue = () => {
-    setShowLCRequestModal(true);
+    setShowPreviewModal(true);
   };
 
-  const handleLCRequestSubmit = (data: RequestFormValues) => {
-    console.log("LC Request Form Data:", data);
-  };
 
   return (
-    <div className="bg-gray-100 w-full p-2 relative">
-      <div className="flex justify-between items-center mb-2">
-        <h2 className="text-3xl font-bold text-gray-900">Template 1 (LC Confirmation)</h2>
-        <Button onClick={handleSave} className="bg-blue-600 hover:bg-blue-700 text-white flex items-center">
-          <Save className="w-4 h-4 mr-2" /> Save
-        </Button>
-      </div>
+    <div className="bg-[#f6f6f9] min-h-screen">
+      <Form {...form}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          {/* Header Section */}
+          <div className="bg-[#f6f6f9] px-14 py-2">
+            <div className="flex justify-between items-center">
+              <div className="flex flex-col">
+                <h1 className="font-['Roboto:Bold',_sans-serif] font-bold text-[32px] leading-[40px] text-[#32324d] mb-0">
+                  {isCreatingNew ? 'Create Form' : `Template 1 (${template?.name || 'LC Confirmation'})`}
+                </h1>
+              </div>
+              <Button 
+                type="submit"
+                disabled={createTemplateMutation.isPending || updateTemplateMutation.isPending || !isValid}
+                className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px] disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Check className="w-3 h-3" />
+                <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[14px] leading-[16px]">
+                  {(createTemplateMutation.isPending || updateTemplateMutation.isPending) ? 'Saving...' : 'Save'}
+                </span>
+              </Button>
+            </div>
+          </div>
 
-      <div className='rounded-xl shadow-lg bg-white p-4'>
-        <div className="flex items-center mb-6">
-          <Button variant="ghost" onClick={onBack} className="text-gray-700 text-lg hover:bg-gray-100">
-            <ArrowLeft className="w-5 h-5" />
+      {/* Main Content */}
+      <div className="px-14 py-4">
+        <div className="bg-white border border-[#eaeaef] rounded-[4px] p-8">
+          {/* Form Name Section - Only show when creating new */}
+          {isCreatingNew && (
+            <div className="mb-8">
+              <h2 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[20px] leading-[40px] text-[#32324d] mb-8">
+                Form Name
+              </h2>
+            </div>
+          )}
+
+          {/* Entry Title and LC Type Fields - Only show when creating new */}
+          {isCreatingNew && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <FormField
+                control={control as any}
+                name="name"
+                render={({ field }) => (
+                  <FormItem className="space-y-1">
+                    <FormLabel className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d]">
+                      Entry title
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        type="text"
+                        className="w-full h-[41px] px-4 py-2 border border-[#dcdce4] rounded-[4px] text-[14px] leading-[20px] text-[#666687]"
+                        placeholder="Title"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-red-500 text-sm" />
+                  </FormItem>
+                )}
+              />
+              
+              <div className="space-y-1">
+                <label className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d]">
+                  Lc Type
+                </label>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      className="w-full h-[41px] px-4 py-2 border border-[#dcdce4] rounded-[4px] text-[14px] leading-[20px] text-[#666687] justify-between bg-white hover:bg-white"
+                    >
+                      <span>Select LC Type</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
           </Button>
-          <span className='text-2xl font-semibold'>Edit Template</span>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-full">
+                    <DropdownMenuItem onClick={() => console.log('LC Confirmation')}>
+                      LC Confirmation
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => console.log('LC Discounting')}>
+                      LC Discounting
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => console.log('LC Confirmation & Discounting')}>
+                      LC Confirmation & Discounting
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
         </div>
+          )}
+
+          {/* Divider - Only show when creating new */}
+          {isCreatingNew && <div className="border-t border-[#eaeaef] mb-8" />}
+
+          {/* Existing Entry Title Section - Only show when editing existing */}
+          {!isCreatingNew && (
+            <div className="mb-8">
+              <h2 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[20px] leading-[40px] text-[#32324d] mb-8">
+                Edit Template
+              </h2>
 
         <div className="mb-8">
-          <h3 className="text-md font-semibold text-gray-800 mb-2">Entry title</h3>
-          <Input
-            type="text"
-            placeholder="Title"
-            value={entryTitle}
-            onChange={(e) => setEntryTitle(e.target.value)}
-            className="w-100 h-12 px-4 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition duration-200"
-          />
-          <p className="text-xs text-gray-500 mt-1">Set the display field of your entry</p>
+                <FormField
+                  control={control as any}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d] mb-2">
+                        Entry title
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="text"
+                          placeholder="Title"
+                          className="w-1/2 h-12 px-4 rounded-[4px] border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-red-500 text-sm" />
+                      <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#666687] mt-1">
+                        Set the display field of your entry
+                      </p>
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <hr className="border-[#eaeaef] mb-8" />
         </div>
-        <hr className='mb-4'/>
+          )}
+
         <div className="mb-8">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-md font-semibold text-gray-800">Form Builder</h3>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px] text-[#32324d]">
+                  Form Builder
+                </h3>
+                <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#666687]">
+                  Drag & drop the fields to build the layout
+                </p>
+              </div>
+              <Button 
+                variant="outline" 
+                className="bg-[rgba(41,63,204,0.14)] border border-[#d9d8ff] text-[#293fcc] hover:bg-[rgba(41,63,204,0.2)] flex items-center gap-2 px-4 py-2 rounded-[4px]"
+              >
+                <Pencil className="w-3 h-3" />
+                <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px]">Edit the fields</span>
+              </Button>
           </div>
-          <p className="text-xs text-gray-500 mb-4">Drag & drop the fields to build the layout</p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg shadow border border-gray-300">
-            {fields.map((field: IField) => (
+            <div className="border border-[#c0c0cf] border-dashed rounded-[4px] p-4 bg-gray-50 min-h-[400px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {watchedFields?.map((field: IField) => (
               <div
                 key={field.id}
-                className="flex items-start bg-white border border-gray-200 rounded-md p-3 shadow-sm"
+                    className={`relative bg-[#f6f6f9] border border-[#eaeaef] rounded-[4px] p-3 ${
+                      field.type === 'upload' ? 'min-h-[122px]' : 'min-h-[74px]'
+                    }`}
               >
-                <GripVertical className="w-5 h-5 text-gray-400 mt-1 mr-2 flex-shrink-0" />
+                    <GripVertical className="absolute left-[10px] top-[16px] w-3 h-3 text-gray-400" />
+                    <div className="absolute left-[32px] top-0 bottom-0 w-px bg-[#dcdce4]" />
+                    <div className="ml-[45px] mr-[60px]" data-field-container>
                 <FieldRenderer
                   field={field}
                   isEditing={editingFieldId === field.id}
                   currentEditedFieldName={currentEditedFieldName}
                   onNameChange={(e) => setCurrentEditedFieldName(e.target.value)}
                   onSaveNameEdit={() => handleSaveFieldEdit(field.id)}
-                  onEditName={() => handleEditField(field.id, field.name)}
+                  onEditName={() => {
+                    handleEditField(field.id, field.name);
+                  }}
                   onOptionChange={(index, value) => handleOptionChange(field.id, index, value)}
                   onAddOption={() => handleAddOption(field.id)}
                   onRemoveOption={(index) => handleRemoveOption(field.id, index)}
                 />
-                <X className="w-4 h-4 text-gray-500 cursor-pointer ml-2 mt-1 flex-shrink-0" onClick={() => handleRemoveField(field.id)} />
+                    </div>
+                    <Pencil className="absolute right-[34px] top-[11px] w-2.5 h-2.5 text-gray-500 cursor-pointer" onClick={() => handleEditField(field.id, field.name)} />
+                    <X className="absolute right-[12px] top-[11px] w-2.5 h-2.5 text-gray-500 cursor-pointer" onClick={() => handleRemoveField(field.id)} />
+                  </div>
+                ))}
               </div>
-            ))}
-            <div className="sm:col-span-2 flex justify-center mt-4">
+              
+              <div className="flex justify-center mt-6">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="flex items-center w-[80%] bg-blue-100 hover:text-blue-400 text-blue-800 border-blue-600 font-bold text-lg">
-                    <Plus className="w-4 h-4 mr-2" /> Insert another field
+                    <Button 
+                      variant="outline" 
+                      className="bg-[rgba(41,63,204,0.14)] border border-[#d9d8ff] text-[#293fcc] hover:bg-[rgba(41,63,204,0.2)] flex items-center gap-2 px-4 py-2 rounded-[4px]"
+                    >
+                      <Plus className="w-3 h-3" />
+                      <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px]">Insert another field</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
@@ -176,17 +351,25 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, onBac
         </div>
 
         <div className="flex justify-end">
-          <Button onClick={handleContinue} className="bg-blue-700 hover:bg-blue-700 text-lg text-white px-10 py-6">
-            Continue
+            <Button 
+              onClick={handleContinue} 
+              className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px]"
+            >
+              <Check className="w-3 h-3" />
+              <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[14px] leading-[16px]">Continue</span>
           </Button>
+          </div>
         </div>
       </div>
 
-      <LCRequestFormModal
-        isOpen={showLCRequestModal}
-        onClose={() => setShowLCRequestModal(false)}
-        onSubmit={handleLCRequestSubmit}
-      />
+          <FieldPreviewModal
+            isOpen={showPreviewModal}
+            onClose={() => setShowPreviewModal(false)}
+            fields={watchedFields || []}
+            templateName={watchedName || template?.name || 'New Template'}
+          />
+        </form>
+      </Form>
     </div>
   );
 };

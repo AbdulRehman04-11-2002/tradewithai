@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AddBankModal from '@/components/modals/AddBankModal';
-import BankDetailsModal from '@/components/modals/BankDetailsModal';
+import ContactDetailsModal from '@/components/modals/ContactDetailsModal';
 import { Bank } from '@/services/interface/bank/bank.interface';
 
 // Mock data
@@ -94,13 +94,13 @@ describe('Bank Module', () => {
     });
   });
 
-  describe('BankDetailsModal', () => {
+  describe('ContactDetailsModal', () => {
     it('renders bank details correctly', () => {
       const onClose = jest.fn();
       
       render(
         <TestWrapper>
-          <BankDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
+          <ContactDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
         </TestWrapper>
       );
 
@@ -124,7 +124,7 @@ describe('Bank Module', () => {
       
       render(
         <TestWrapper>
-          <BankDetailsModal isOpen={true} onClose={onClose} bankData={bankWithoutContacts} />
+          <ContactDetailsModal isOpen={true} onClose={onClose} bankData={bankWithoutContacts} />
         </TestWrapper>
       );
 
@@ -138,7 +138,7 @@ describe('Bank Module', () => {
       
       render(
         <TestWrapper>
-          <BankDetailsModal isOpen={true} onClose={onClose} bankData={null} />
+          <ContactDetailsModal isOpen={true} onClose={onClose} bankData={null} />
         </TestWrapper>
       );
 
@@ -151,7 +151,7 @@ describe('Bank Module', () => {
       
       render(
         <TestWrapper>
-          <BankDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
+          <ContactDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
         </TestWrapper>
       );
 
@@ -169,7 +169,7 @@ describe('Bank Module', () => {
       
       render(
         <TestWrapper>
-          <BankDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
+          <ContactDetailsModal isOpen={true} onClose={onClose} bankData={mockBank} />
         </TestWrapper>
       );
 

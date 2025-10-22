@@ -10,7 +10,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Eye, Plus } from 'lucide-react';
+import { Eye } from 'lucide-react';
+import { MdAddCircle } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { RiFolderReceivedFill } from "react-icons/ri";
 import { LuFileCheck } from "react-icons/lu";
@@ -92,7 +93,7 @@ const MyRequestsPage: React.FC = () => {
               <TableHead className="text-gray-600 font-semibold text-xs sm:text-sm text-right flex items-center justify-end">
                 Action
                 <Button variant="ghost" size="icon" className="ml-2 w-6 h-6 sm:w-8 sm:h-8">
-                  <Plus className="w-4 h-4 text-gray-600" />
+                  <MdAddCircle className="w-4 h-4 text-gray-600" />
                 </Button>
               </TableHead>
             </TableRow>
@@ -111,7 +112,7 @@ const MyRequestsPage: React.FC = () => {
                 <TableCell className="text-right">
                   <Button
                     variant="ghost"
-                    className="text-blue-600 hover:text-blue-800 text-xs sm:text-sm p-1 sm:p-2"
+                    className="text-black hover:text-gray-800 text-xs sm:text-sm p-1 sm:p-2 font-medium"
                     onClick={() => handleViewBidsClick(request)}
                   >
                     <Eye className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" /> View Bids

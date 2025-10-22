@@ -14,6 +14,7 @@ export const BankTable: React.FC<BankTableProps> = ({
   columns,
   onViewContact,
   onEditContact,
+  onViewBankDetails,
 }) => {
   const renderTableCell = (bank: BankData, column: TableColumn) => {
     const value = bank[column.key as keyof BankData];
@@ -84,7 +85,11 @@ export const BankTable: React.FC<BankTableProps> = ({
         </TableHeader>
         <TableBody>
           {data.map((bank) => (
-            <TableRow key={bank.id} className="border-[#f6f6f9] hover:bg-gray-50">
+            <TableRow 
+              key={bank.id} 
+              className="border-[#f6f6f9] hover:bg-gray-50 cursor-pointer"
+              onClick={() => onViewBankDetails?.(bank)}
+            >
               {columns.map((column) => renderTableCell(bank, column))}
             </TableRow>
           ))}

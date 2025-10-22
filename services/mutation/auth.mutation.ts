@@ -100,6 +100,8 @@ export function useRefreshToken() {
 }
 
 export function useForgotPassword() {
+  const router = useRouter();
+  
   return useMutation<ForgotPasswordResponse, Error, ForgotPasswordPayload>({
     mutationFn: async (data: ForgotPasswordPayload) => {
       const response = await authService.forgotPassword(data);
@@ -107,6 +109,7 @@ export function useForgotPassword() {
     },
     onSuccess: (data: ForgotPasswordResponse) => {
       toast.success(data.message || 'Password reset email sent successfully!');
+      router.push('/otp');
     },
     onError: (error: any) => {
       const errorMessage = error?.response?.data?.message || error?.message || 'Failed to send password reset email. Please try again.';

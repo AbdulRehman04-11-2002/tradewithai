@@ -50,7 +50,7 @@ import { Plus, Sparkles, LayoutTemplate, Banknote, FileText } from 'lucide-react
     id: 'custom-template',
     type: 'custom',
     name: 'Customize template of your choice',
-    description: 'from scratch',
+    description: 'Start from scratch',
     icon: Plus,
     bgColor: 'bg-white',
     iconColor: 'text-gray-700'

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import AddBankModal from '@/components/modals/AddBankModal';
 import AddContactModal from '@/components/modals/AddContactModal';
-import BankDetailsModal from '@/components/modals/BankDetailsModal';
+import ContactDetailsModal from '@/components/modals/ContactDetailsModal';
 
 // Mock react-hook-form
 jest.mock('react-hook-form', () => ({
@@ -70,7 +70,6 @@ describe('Modal Components', () => {
         <AddBankModal
           isOpen={true}
           onClose={jest.fn()}
-          onSubmit={jest.fn()}
         />
       );
       
@@ -81,7 +80,7 @@ describe('Modal Components', () => {
     it('handles close action', () => {
       const handleClose = jest.fn();
       render(
-        <AddBankModal
+        <AddContactModal
           isOpen={true}
           onClose={handleClose}
           onSubmit={jest.fn()}
@@ -99,7 +98,7 @@ describe('Modal Components', () => {
     it('handles save action', () => {
       const handleSubmit = jest.fn();
       render(
-        <AddBankModal
+        <AddContactModal
           isOpen={true}
           onClose={jest.fn()}
           onSubmit={handleSubmit}
@@ -119,7 +118,6 @@ describe('Modal Components', () => {
         <AddBankModal
           isOpen={false}
           onClose={jest.fn()}
-          onSubmit={jest.fn()}
         />
       );
       
@@ -132,7 +130,6 @@ describe('Modal Components', () => {
         <AddBankModal
           isOpen={true}
           onClose={jest.fn()}
-          onSubmit={jest.fn()}
         />
       );
       
@@ -220,22 +217,22 @@ describe('Modal Components', () => {
     });
   });
 
-  describe('BankDetailsModal', () => {
+  describe('ContactDetailsModal', () => {
   const mockBank = {
     id: '1',
-    bankName: 'Test Bank',
+    name: 'Test Bank',
     country: 'Test Country',
     city: 'Test City',
     swiftCode: 'TESTUS33',
-    contactPerson: 'John Doe',
-    contactEmail: 'test@bank.com',
+    type: 'CONFIRMING' as const,
     createdAt: '2024-01-01',
     updatedAt: '2024-01-01',
+    contacts: []
   };
 
     it('renders bank details modal with bank data', () => {
       render(
-        <BankDetailsModal
+        <ContactDetailsModal
           isOpen={true}
           onClose={jest.fn()}
           bankData={mockBank}
@@ -249,7 +246,7 @@ describe('Modal Components', () => {
     it('handles close action', () => {
       const handleClose = jest.fn();
       render(
-        <BankDetailsModal
+        <ContactDetailsModal
           isOpen={true}
           onClose={handleClose}
           bankData={mockBank}
@@ -266,7 +263,7 @@ describe('Modal Components', () => {
 
     it('renders when closed', () => {
       render(
-        <BankDetailsModal
+        <ContactDetailsModal
           isOpen={false}
           onClose={jest.fn()}
           bankData={mockBank}
@@ -279,7 +276,7 @@ describe('Modal Components', () => {
 
     it('renders with null bank data', () => {
       render(
-        <BankDetailsModal
+        <ContactDetailsModal
           isOpen={true}
           onClose={jest.fn()}
           bankData={null}
@@ -292,7 +289,7 @@ describe('Modal Components', () => {
 
     it('displays bank information', () => {
       render(
-        <BankDetailsModal
+        <ContactDetailsModal
           isOpen={true}
           onClose={jest.fn()}
           bankData={mockBank}

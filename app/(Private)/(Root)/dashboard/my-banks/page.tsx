@@ -26,12 +26,15 @@ export default function MyBanksPage() {
   
   // Modal state management
   const {
-    bankDetailsModal,
+    contactDetailsModal,
     addContactModal,
-    openBankDetailsModal,
+    bankDetailsModal,
+    openContactDetailsModal,
     openAddContactModal,
-    closeBankDetailsModal,
+    openBankDetailsModal,
+    closeContactDetailsModal,
     closeAddContactModal,
+    closeBankDetailsModal,
   } = useBankModals();
 
   // Filter banks by type and transform data
@@ -65,6 +68,14 @@ export default function MyBanksPage() {
   };
 
   const handleViewContact = (bankData: BankData) => {
+    // Find the original bank data from the API response
+    const originalBank = banks?.find(bank => bank.id === bankData.id);
+    if (originalBank) {
+      openContactDetailsModal(originalBank);
+    }
+  };
+
+  const handleViewBankDetails = (bankData: BankData) => {
     // Find the original bank data from the API response
     const originalBank = banks?.find(bank => bank.id === bankData.id);
     if (originalBank) {
@@ -109,6 +120,7 @@ export default function MyBanksPage() {
           columns={currentColumns}
           onViewContact={handleViewContact}
           onEditContact={openAddContactModal}
+          onViewBankDetails={handleViewBankDetails}
         />
       )}
 
@@ -123,10 +135,12 @@ export default function MyBanksPage() {
       {/* Modals */}
       <BankModals 
         onContactAdded={handleContactAdded}
-        bankDetailsModal={bankDetailsModal}
+        contactDetailsModal={contactDetailsModal}
         addContactModal={addContactModal}
-        closeBankDetailsModal={closeBankDetailsModal}
+        bankDetailsModal={bankDetailsModal}
+        closeContactDetailsModal={closeContactDetailsModal}
         closeAddContactModal={closeAddContactModal}
+        closeBankDetailsModal={closeBankDetailsModal}
       />
     </div>
   );

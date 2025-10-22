@@ -1,16 +1,19 @@
 'use client'
 
 import React from 'react';
-import BankDetailsModal from '@/components/modals/BankDetailsModal';
+import ContactDetailsModal from '@/components/modals/ContactDetailsModal';
 import AddContactModal from '@/components/modals/AddContactModal';
+import BankDetailsModal from '@/components/modals/BankDetailsModal';
 import { BankModalsProps } from '@/interfaces/interface';
 
 export const BankModals: React.FC<BankModalsProps> = ({ 
   onContactAdded,
-  bankDetailsModal,
+  contactDetailsModal,
   addContactModal,
-  closeBankDetailsModal,
-  closeAddContactModal
+  bankDetailsModal,
+  closeContactDetailsModal,
+  closeAddContactModal,
+  closeBankDetailsModal
 }) => {
 
   const handleAddContact = (contactData: { name: string; phone: string; email: string }) => {
@@ -28,16 +31,22 @@ export const BankModals: React.FC<BankModalsProps> = ({
 
   return (
     <>
-      <BankDetailsModal 
-        isOpen={bankDetailsModal.isOpen}
-        onClose={closeBankDetailsModal}
-        bankData={bankDetailsModal.selectedBank}
+      <ContactDetailsModal 
+        isOpen={contactDetailsModal.isOpen}
+        onClose={closeContactDetailsModal}
+        bankData={contactDetailsModal.selectedBank}
       />
 
       <AddContactModal
         isOpen={addContactModal.isOpen}
         onClose={closeAddContactModal}
         onSubmit={handleAddContact}
+      />
+
+      <BankDetailsModal
+        isOpen={bankDetailsModal.isOpen}
+        onClose={closeBankDetailsModal}
+        bankData={bankDetailsModal.selectedBank}
       />
     </>
   );

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { BankData } from './bankTableConfig';
 import { Bank } from '@/services/interface/bank/bank.interface';
-import { BankDetailsModalState, AddContactModalState } from '@/interfaces/interface';
+import { ContactDetailsModalState, AddContactModalState, BankDetailsModalState } from '@/interfaces/interface';
 
 export const useBankModals = () => {
-  const [bankDetailsModal, setBankDetailsModal] = useState<BankDetailsModalState>({
+  const [contactDetailsModal, setContactDetailsModal] = useState<ContactDetailsModalState>({
     isOpen: false,
     selectedBank: null,
   });
@@ -14,12 +14,17 @@ export const useBankModals = () => {
     editingBank: null,
   });
 
-  const openBankDetailsModal = (bank: Bank) => {
-    setBankDetailsModal({ isOpen: true, selectedBank: bank });
+  const [bankDetailsModal, setBankDetailsModal] = useState<BankDetailsModalState>({
+    isOpen: false,
+    selectedBank: null,
+  });
+
+  const openContactDetailsModal = (bank: Bank) => {
+    setContactDetailsModal({ isOpen: true, selectedBank: bank });
   };
 
-  const closeBankDetailsModal = () => {
-    setBankDetailsModal({ isOpen: false, selectedBank: null });
+  const closeContactDetailsModal = () => {
+    setContactDetailsModal({ isOpen: false, selectedBank: null });
   };
 
   const openAddContactModal = (bank: BankData) => {
@@ -30,12 +35,23 @@ export const useBankModals = () => {
     setAddContactModal({ isOpen: false, editingBank: null });
   };
 
+  const openBankDetailsModal = (bank: Bank) => {
+    setBankDetailsModal({ isOpen: true, selectedBank: bank });
+  };
+
+  const closeBankDetailsModal = () => {
+    setBankDetailsModal({ isOpen: false, selectedBank: null });
+  };
+
   return {
-    bankDetailsModal,
+    contactDetailsModal,
     addContactModal,
-    openBankDetailsModal,
-    closeBankDetailsModal,
+    bankDetailsModal,
+    openContactDetailsModal,
+    closeContactDetailsModal,
     openAddContactModal,
     closeAddContactModal,
+    openBankDetailsModal,
+    closeBankDetailsModal,
   };
 };

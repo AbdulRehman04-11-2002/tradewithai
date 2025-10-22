@@ -10,6 +10,7 @@ import { ITemplate } from '@/interfaces/interface';
 export default function TemplatesPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<ITemplate | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [showAIGenerationModal, setShowAIGenerationModal] = useState(false);
 
   const handleSelectTemplate = (template: ITemplate) => {
@@ -18,6 +19,8 @@ export default function TemplatesPage() {
       setIsEditing(false);
     } else if (template.type === 'ai') {
       setShowAIGenerationModal(true);
+    } else if (template.type === 'custom') {
+      setIsCreatingNew(true);
     } else {
       console.log(`Functionality for ${template.name} (type: ${template.type}) will be implemented here.`);
     }
@@ -43,10 +46,31 @@ export default function TemplatesPage() {
     setSelectedTemplate(null);
   };
 
+  const handleBackFromCreating = () => {
+    setIsCreatingNew(false);
+  };
+
+  const handleSaveCustomTemplate = (template: ITemplate) => {
+    console.log("Saving custom template:", template);
+    setIsCreatingNew(false);
+  };
+
   const handleStartAIGeneration = () => {
     console.log("Starting AI generation...");
     setShowAIGenerationModal(false);
   };
+
+  if (isCreatingNew) {
+    return (
+      <div className="p-6">
+        <TemplateEditor
+          onSave={handleSaveCustomTemplate}
+          onBack={handleBackFromCreating}
+          isCreatingNew={true}
+        />
+      </div>
+    );
+  }
 
   if (isEditing && selectedTemplate) {
     return (
@@ -74,11 +98,7 @@ export default function TemplatesPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="mb-6">
-        <h1 className="text-4xl font-semibold mb-1 text-gray-900">Templates</h1>
-        <p className="text-gray-600">Customize your template of your required product</p>
-      </div>
+    <div className="bg-[#f6f6f9] min-h-screen">
       <TemplateSelectionGrid onSelectTemplate={handleSelectTemplate} />
 
       <AIGenerationModal

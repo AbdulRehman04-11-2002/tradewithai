@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X } from 'lucide-react';
 import Image from 'next/image';
 import { ITemplate } from '@/interfaces/interface';
+import TemplateUseForm from './TemplateUseForm';
 
 interface TemplateDisplayerProps {
   template: ITemplate;
@@ -12,7 +13,9 @@ interface TemplateDisplayerProps {
 }
 
 const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditTemplate, onBack, onClose }) => {
-  const previewImage = template.previewImage || 'https://placehold.co/400x300/e0e0e0/000000?text=Template+Preview';
+  const [showUseForm, setShowUseForm] = useState(false);
+
+  const previewImage = template.previewImage || '/assets/template-placeholder.svg';
 
   const features = [
     'Pre-defined structure for LC details, parties, and timelines',
@@ -21,6 +24,32 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
     'Customizable expiry, issue dates, and currency settings',
     'End-to-end encrypted data handling',
   ];
+
+  const handleUseTemplate = () => {
+    setShowUseForm(true);
+  };
+
+  const handleBackFromUseForm = () => {
+    setShowUseForm(false);
+  };
+
+  const handleCreateRequest = (formData: any) => {
+    console.log('Creating request with data:', formData);
+    // Here you would typically make an API call to create the request
+    // Don't close the form immediately - let the modal handle the closing
+  };
+
+  // Show the use form when "Use this" is clicked
+  if (showUseForm) {
+    return (
+      <TemplateUseForm
+        template={template}
+        onBack={handleBackFromUseForm}
+        onClose={onClose}
+        onCreateRequest={handleCreateRequest}
+      />
+    );
+  }
 
   return (
     <div className="bg-white rounded-lg shadow-lg w-full p-8 relative">
@@ -39,14 +68,17 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-        <div className="relative w-full h-60 lg:h-auto overflow-hidden rounded-lg">
+        <div className="relative w-full h-60 lg:h-auto overflow-hidden rounded-lg bg-gray-100 flex items-center justify-center">
           <Image
             src={previewImage}
             alt="Template Preview"
-            width={60}
-            height={60}
-            // objectFit="contain"
-            className="w-120 h-80"
+            width={400}
+            height={300}
+            className="w-full h-full object-contain"
+            onError={(e) => {
+              // Fallback to a simple div if image fails to load
+              e.currentTarget.style.display = 'none';
+            }}
           />
         </div>
         <div>
@@ -72,7 +104,10 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
         <Button onClick={() => onEditTemplate(template)} className="mt-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2">
           Edit template
         </Button>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 mt-2 mb-4 mr-2">
+        <Button 
+          onClick={handleUseTemplate}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 mt-2 mb-4 mr-2"
+        >
           Use this
         </Button>
       </div>
