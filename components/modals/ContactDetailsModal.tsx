@@ -21,7 +21,7 @@ export default function ContactDetailsModal({ isOpen, onClose, bankData }: Conta
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent 
-        className="max-w-[688px] p-0 bg-white rounded-2xl shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
+        className="max-w-[688px]! max-h-[90vh] p-0 bg-white rounded-2xl shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)] flex flex-col"
         showCloseButton={false}
       >
         {/* Header */}
@@ -53,7 +53,7 @@ export default function ContactDetailsModal({ isOpen, onClose, bankData }: Conta
         </DialogHeader>
 
         {/* Content */}
-        <div className="p-6 pt-5">
+        <div className="p-6 pt-5 overflow-y-auto flex-1">
           {/* Contacts Header */}
           <div className="flex items-center gap-3 mb-6">
             <h3 

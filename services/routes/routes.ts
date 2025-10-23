@@ -31,6 +31,7 @@ class Routes {
       getById: (id: string) => `/banks/${id}`,
       update: (id: string) => `/banks/${id}`,
       delete: (id: string) => `/banks/${id}`,
+      addContacts: (id: string) => `/banks/${id}/contacts`,
     };
 
     static Templates = {

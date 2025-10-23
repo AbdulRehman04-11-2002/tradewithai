@@ -88,22 +88,21 @@ export default function OTPForm(): React.ReactNode {
             name="otp"
             render={({ field }) => (
               <FormItem>
-                <div className="flex justify-center">
-                  <InputOTP
-                    maxLength={5}
-                    value={field.value}
-                    onChange={field.onChange}
-                    containerClassName="gap-4"
-                  >
-                    <InputOTPGroup>
-                      <InputOTPSlot index={0} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
-                      <InputOTPSlot index={1} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
-                      <InputOTPSlot index={2} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
-                      <InputOTPSlot index={3} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
-                      <InputOTPSlot index={4} className="w-14 h-14 text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc]" />
-                    </InputOTPGroup>
-                  </InputOTP>
-                </div>
+                 <div className="flex justify-center">
+                   <InputOTP
+                     maxLength={5}
+                     value={field.value}
+                     onChange={field.onChange}
+                   >
+                     <InputOTPGroup className="flex gap-[20px]">
+                       <InputOTPSlot index={0} className="w-[56px] h-[56px] text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] text-center" />
+                       <InputOTPSlot index={1} className="w-[56px] h-[56px] text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] text-center" />
+                       <InputOTPSlot index={2} className="w-[56px] h-[56px] text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] text-center" />
+                       <InputOTPSlot index={3} className="w-[56px] h-[56px] text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] text-center" />
+                       <InputOTPSlot index={4} className="w-[56px] h-[56px] text-xl font-semibold rounded-[12px] border-2 border-[#e1e1e1] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] text-center" />
+                     </InputOTPGroup>
+                   </InputOTP>
+                 </div>
                 <FormMessage className="text-red-500 text-sm text-center">{errors.otp?.message}</FormMessage>
               </FormItem>
             )}
@@ -111,7 +110,7 @@ export default function OTPForm(): React.ReactNode {
           
           <Button 
             type="submit" 
-            className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white py-3 rounded-[4px] text-button cursor-pointer" 
+            className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white! py-3 rounded-[4px] text-button cursor-pointer" 
             style={{}}
             disabled={verifyOTPMutation.isPending || otpValue.length !== 5}
           >
@@ -120,19 +119,18 @@ export default function OTPForm(): React.ReactNode {
         </form>
       </Form>
       
-      <div className="mt-8 text-center">
-        <p className="text-[#989898] text-[16px]">
-          Haven&apos;t got the code yet?{' '}
-          <button
-            onClick={handleResendOTP}
-            disabled={resendOTPMutation.isPending}
-            className="text-[#648ddb] underline hover:text-[#293fcc] transition-colors cursor-pointer"
-            style={{}}
-          >
-            {resendOTPMutation.isPending ? 'Sending...' : 'Resend code'}
-          </button>
-        </p>
-      </div>
+       <div className="mt-6 text-left">
+         <p className="font-roboto font-semibold text-[16px] leading-[20px] tracking-[-0.5px] text-[#2a2a2a]">
+           <span className="text-[#989898]">Haven&apos;t got the code yet? </span>
+           <button
+             onClick={handleResendOTP}
+             disabled={resendOTPMutation.isPending}
+             className="text-[#648ddb] underline hover:text-[#293fcc] transition-colors cursor-pointer [text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-solid"
+           >
+             {resendOTPMutation.isPending ? 'Sending...' : 'Resend code'}
+           </button>
+         </p>
+       </div>
     </div>
   );
 }

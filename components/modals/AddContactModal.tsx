@@ -17,10 +17,13 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { contactFormSchema } from '@/components/forms/banks/contact.validation';
 import { AddContactModalProps, ContactFormData } from '@/interfaces/interface';
+import { useAddContacts } from '@/services/mutation/bank.mutation';
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
-export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContactModalProps) {
+export default function AddContactModal({ isOpen, onClose, bankId }: AddContactModalProps) {
+  const addContactsMutation = useAddContacts();
+  
   const form = useForm<ContactFormData>({
     resolver: yupResolver(contactFormSchema),
     defaultValues: {
@@ -32,8 +35,13 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
 
   const { control, handleSubmit, reset } = form;
 
-  const onFormSubmit = (values: ContactFormData) => {
-    onSubmit(values);
+  const onFormSubmit = async (values: ContactFormData) => {
+    await addContactsMutation.mutateAsync({
+      bankId,
+      payload: {
+        contacts: [values]
+      }
+    });
     reset();
     onClose();
   };
@@ -46,7 +54,7 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent 
-        className="max-w-[715px]! p-0 bg-white rounded-[16px] shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)]"
+        className="max-w-[715px]! max-h-[90vh] p-0 bg-white rounded-[16px] shadow-[0px_20px_24px_-4px_rgba(10,13,18,0.1),0px_8px_8px_-4px_rgba(10,13,18,0.04)] flex flex-col"
         showCloseButton={false}
       >
         {/* Header */}
@@ -75,7 +83,7 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
         </DialogHeader>
 
         {/* Content */}
-        <div className="px-[39px] py-[32px]">
+        <div className="px-[39px] py-[32px] overflow-y-auto flex-1">
           {/* Section Title */}
           <h3 className="text-[20px] font-medium text-[rgba(0,0,0,0.92)] tracking-[0.2px] leading-[20px] mb-[32px]">
             Add contact person
@@ -162,9 +170,10 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
               <div className="flex justify-end pt-[24px]">
                 <Button
                   type="submit"
-                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white text-body-large"
+                  disabled={addContactsMutation.isPending}
+                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white! text-body-large disabled:opacity-50"
                 >
-                  Add
+                  {addContactsMutation.isPending ? 'Adding...' : 'Add'}
                 </Button>
               </div>
             </form>
