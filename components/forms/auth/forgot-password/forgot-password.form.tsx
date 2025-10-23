@@ -91,7 +91,7 @@ export default function ForgotPasswordForm(): React.ReactNode {
           
           <Button 
             type="submit" 
-            className="w-full bg-[#293fcc] hover:bg-[#293fcc] text-white py-3 rounded-[4px] text-button" 
+            className="w-full bg-[#293fcc] hover:bg-[#293fcc] text-white! py-3 rounded-[4px] text-button" 
             style={{}}
             disabled={forgotPasswordMutation.isPending || !form.formState.isValid}
           >

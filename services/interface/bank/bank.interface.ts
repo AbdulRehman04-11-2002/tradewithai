@@ -57,3 +57,13 @@ export interface DeleteBankResponse {
   message: string;
   success: boolean;
 }
+
+export interface AddContactsRequest {
+  contacts: {
+    name: string;
+    phone: string;
+    email: string;
+  }[];
+}
+
+export interface AddContactsResponse extends Bank {}

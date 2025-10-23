@@ -8,7 +8,9 @@ import {
   UpdateBankRequest,
   CreateBankResponse,
   UpdateBankResponse,
-  DeleteBankResponse
+  DeleteBankResponse,
+  AddContactsRequest,
+  AddContactsResponse
 } from '../interface/bank/bank.interface';
 
 export function useCreateBank() {
@@ -77,10 +79,33 @@ export function useDeleteBank() {
   });
 }
 
+export function useAddContacts() {
+  const queryClient = useQueryClient();
+  
+  return useMutation<AddContactsResponse, Error, { bankId: string; payload: AddContactsRequest }>({
+    mutationFn: async ({ bankId, payload }) => {
+      const response = await bankService.addContacts(bankId, payload);
+      return response;
+    },
+    onSuccess: (data: AddContactsResponse) => {
+      console.log('Contacts added successfully:', data);
+      toast.success('Contacts added successfully!');
+      // Invalidate and refetch banks list and specific bank
+      queryClient.invalidateQueries({ queryKey: ['banks'] });
+      queryClient.invalidateQueries({ queryKey: ['bank', data.id] });
+    },
+    onError: (error: any) => {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to add contacts. Please try again.';
+      toast.error(errorMessage);
+    },
+  });
+}
+
 export class BankMutation {
   static useCreateBank = useCreateBank;
   static useUpdateBank = useUpdateBank;
   static useDeleteBank = useDeleteBank;
+  static useAddContacts = useAddContacts;
 }
 
 export default new BankMutation();

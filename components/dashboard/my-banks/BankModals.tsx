@@ -7,7 +7,6 @@ import BankDetailsModal from '@/components/modals/BankDetailsModal';
 import { BankModalsProps } from '@/interfaces/interface';
 
 export const BankModals: React.FC<BankModalsProps> = ({ 
-  onContactAdded,
   contactDetailsModal,
   addContactModal,
   bankDetailsModal,
@@ -15,19 +14,6 @@ export const BankModals: React.FC<BankModalsProps> = ({
   closeAddContactModal,
   closeBankDetailsModal
 }) => {
-
-  const handleAddContact = (contactData: { name: string; phone: string; email: string }) => {
-    // Here you would typically make an API call to add the contact
-    console.log('Adding contact:', contactData, 'to bank:', addContactModal.editingBank);
-    
-    // Notify parent component if callback provided
-    if (onContactAdded && addContactModal.editingBank) {
-      onContactAdded(contactData, addContactModal.editingBank);
-    }
-    
-    // Close the modal
-    closeAddContactModal();
-  };
 
   return (
     <>
@@ -40,7 +26,7 @@ export const BankModals: React.FC<BankModalsProps> = ({
       <AddContactModal
         isOpen={addContactModal.isOpen}
         onClose={closeAddContactModal}
-        onSubmit={handleAddContact}
+        bankId={addContactModal.editingBank?.id || ''}
       />
 
       <BankDetailsModal

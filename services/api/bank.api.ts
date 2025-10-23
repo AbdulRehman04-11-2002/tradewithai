@@ -6,7 +6,9 @@ import {
   GetBanksResponse, 
   UpdateBankRequest, 
   UpdateBankResponse, 
-  DeleteBankResponse
+  DeleteBankResponse,
+  AddContactsRequest,
+  AddContactsResponse
 } from '../interface/bank/bank.interface';
 import axiosService from "../middleware/axios.middleware";
 import Routes from '../routes/routes';
@@ -35,6 +37,11 @@ class BankApiService {
 
   async deleteBank(id: string): Promise<DeleteBankResponse> {
     const response = await axiosService.delete<DeleteBankResponse>(Routes.Banks.delete(id));
+    return response.data;
+  }
+
+  async addContacts(bankId: string, payload: AddContactsRequest): Promise<AddContactsResponse> {
+    const response = await axiosService.patch<AddContactsResponse>(Routes.Banks.addContacts(bankId), payload);
     return response.data;
   }
 }

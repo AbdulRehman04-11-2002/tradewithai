@@ -110,7 +110,7 @@ export interface AddBankModalProps {
 export interface AddContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (contactData: ContactFormData) => void;
+  bankId: string;
 }
 
 export interface ContactDetailsModalProps {
