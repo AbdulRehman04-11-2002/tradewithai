@@ -210,7 +210,6 @@ export default function ButtonCustomizationModal({
                   color: buttonConfig.textColor,
                   textDecoration: 'none',
                   borderRadius: `${buttonConfig.borderRadius}px`,
-                  fontFamily: 'Roboto, sans-serif',
                   fontSize: `${buttonConfig.fontSize}px`,
                   fontWeight: 500
                 }}

@@ -309,7 +309,7 @@ export default function AddBankModal({ isOpen, onClose }: AddBankModalProps) {
               <Button
                 type="submit"
                 disabled={createBankMutation.isPending}
-                className="bg-[#1aa053] hover:bg-[#1aa053]/90 text-white font-semibold text-[16px] px-8 py-4 h-[57px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
+                className="bg-[#1aa053] hover:bg-[#1aa053]/90 text-white text-body-large px-8 py-4 h-[57px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
               >
                 {createBankMutation.isPending ? 'Creating...' : 'Add'}
               </Button>

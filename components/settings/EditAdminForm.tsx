@@ -57,13 +57,13 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
               className="flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity"
             >
               <LuArrowLeft className="w-2.5 h-2.5 text-[#4945ff]" />
-              <span className="text-[12px] font-bold text-[#4945ff] uppercase leading-[16px] font-roboto">
+              <span className="text-caption">
                 BACK
               </span>
             </button>
 
             {/* Title and Description */}
-            <h1 className="text-[32px] font-semibold text-[#32324d] leading-[40px] font-roboto mb-2">
+            <h1 className="text-display mb-2">
               Edit Admin
             </h1>
             <p className="text-[16px] text-[#666687] leading-[24px] font-roboto">
@@ -113,7 +113,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                     name="name"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                        <FormLabel className="text-label">
                           Name
                         </FormLabel>
                         <FormControl>
@@ -133,7 +133,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                     name="description"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                        <FormLabel className="text-label">
                           Description
                         </FormLabel>
                         <FormControl>
@@ -161,7 +161,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="firstName"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             First name<span className="text-[#d02b20]">*</span>
                           </FormLabel>
                           <FormControl>
@@ -179,7 +179,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="lastName"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             Last name
                           </FormLabel>
                           <FormControl>
@@ -201,7 +201,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="email"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             Email<span className="text-[#d02b20]">*</span>
                           </FormLabel>
                           <FormControl>
@@ -220,7 +220,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="username"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             Username
                           </FormLabel>
                           <FormControl>
@@ -242,7 +242,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="password"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             Password
                           </FormLabel>
                           <FormControl>
@@ -270,7 +270,7 @@ export default function EditAdminForm({ onBack, onSave, initialData }: EditAdmin
                       name="passwordConfirm"
                       render={({ field }) => (
                         <FormItem className="flex flex-col gap-1">
-                          <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                          <FormLabel className="text-label">
                             Password confirmation
                           </FormLabel>
                           <FormControl>

@@ -89,10 +89,10 @@ export default function EmailTemplatesPage() {
       <div className="h-screen flex flex-col overflow-hidden bg-[#f6f6f9]">
         <div className="bg-[#f6f6f9] border-b border-[rgba(0,0,0,0.16)] flex-shrink-0 h-[133px] flex items-center px-[38px]">
           <div>
-            <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px] mb-[12px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+            <h1 className="text-display mb-[12px]">
               Create Email Templates
             </h1>
-            <p className="text-[#666687] text-[16px] leading-[24px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+            <p className="text-[#666687] text-[16px] leading-[24px]">
               Loading your email templates...
             </p>
           </div>
@@ -110,10 +110,10 @@ export default function EmailTemplatesPage() {
       <div className="h-screen flex flex-col overflow-hidden bg-[#f6f6f9]">
         <div className="bg-[#f6f6f9] border-b border-[rgba(0,0,0,0.16)] flex-shrink-0 h-[133px] flex items-center px-[38px]">
           <div>
-            <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px] mb-[12px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+            <h1 className="text-display mb-[12px]">
               Create Email Templates
             </h1>
-            <p className="text-[#666687] text-[16px] leading-[24px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+            <p className="text-[#666687] text-[16px] leading-[24px]">
               Error loading email templates
             </p>
           </div>
@@ -130,10 +130,10 @@ export default function EmailTemplatesPage() {
       {/* Header Section */}
       <div className="bg-[#f6f6f9] border-b border-[rgba(0,0,0,0.16)] flex-shrink-0 h-[133px] flex items-center px-[38px]">
         <div>
-          <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px] mb-[12px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+          <h1 className="text-display mb-[12px]">
             Email Templates
           </h1>
-          <p className="text-[#666687] text-[16px] leading-[24px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+          <p className="text-[#666687] text-[16px] leading-[24px]">
             All your email templates are showcased here
           </p>
         </div>

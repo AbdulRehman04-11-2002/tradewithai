@@ -143,7 +143,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
           <div className="bg-[#f6f6f9] px-14 py-2">
             <div className="flex justify-between items-center">
               <div className="flex flex-col">
-                <h1 className="font-['Roboto:Bold',_sans-serif] font-bold text-[32px] leading-[40px] text-[#32324d] mb-0">
+                <h1 className="text-display mb-0">
                   {isCreatingNew ? 'Create Form' : `Template 1 (${template?.name || 'LC Confirmation'})`}
                 </h1>
               </div>
@@ -153,7 +153,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                 className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Check className="w-3 h-3" />
-                <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[14px] leading-[16px]">
+                <span className="text-button">
                   {(createTemplateMutation.isPending || updateTemplateMutation.isPending) ? 'Saving...' : 'Save'}
                 </span>
               </Button>
@@ -166,7 +166,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
           {/* Form Name Section - Only show when creating new */}
           {isCreatingNew && (
             <div className="mb-8">
-              <h2 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[20px] leading-[40px] text-[#32324d] mb-8">
+              <h2 className="text-heading-2 mb-8">
                 Form Name
               </h2>
             </div>
@@ -180,7 +180,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                 name="name"
                 render={({ field }) => (
                   <FormItem className="space-y-1">
-                    <FormLabel className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d]">
+                    <FormLabel className="text-label">
                       Entry title
                     </FormLabel>
                     <FormControl>
@@ -197,7 +197,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
               />
               
               <div className="space-y-1">
-                <label className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d]">
+                <label className="text-label">
                   Lc Type
                 </label>
                 <DropdownMenu>
@@ -234,7 +234,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
           {/* Existing Entry Title Section - Only show when editing existing */}
           {!isCreatingNew && (
             <div className="mb-8">
-              <h2 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[20px] leading-[40px] text-[#32324d] mb-8">
+              <h2 className="text-heading-2 mb-8">
                 Edit Template
               </h2>
 
@@ -244,7 +244,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#32324d] mb-2">
+                      <FormLabel className="text-label mb-2">
                         Entry title
                       </FormLabel>
                       <FormControl>
@@ -256,7 +256,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                         />
                       </FormControl>
                       <FormMessage className="text-red-500 text-sm" />
-                      <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#666687] mt-1">
+                      <p className="text-body-small text-muted mt-1">
                         Set the display field of your entry
                       </p>
                     </FormItem>
@@ -271,10 +271,10 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
         <div className="mb-8">
           <div className="flex justify-between items-center mb-4">
               <div className="flex flex-col gap-1">
-                <h3 className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px] text-[#32324d]">
+                <h3 className="text-heading-5">
                   Form Builder
                 </h3>
-                <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#666687]">
+                <p className="text-body-small text-muted">
                   Drag & drop the fields to build the layout
                 </p>
               </div>
@@ -283,7 +283,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                 className="bg-[rgba(41,63,204,0.14)] border border-[#d9d8ff] text-[#293fcc] hover:bg-[rgba(41,63,204,0.2)] flex items-center gap-2 px-4 py-2 rounded-[4px]"
               >
                 <Pencil className="w-3 h-3" />
-                <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px]">Edit the fields</span>
+                <span className="text-button-small">Edit the fields</span>
               </Button>
           </div>
 
@@ -327,7 +327,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                       className="bg-[rgba(41,63,204,0.14)] border border-[#d9d8ff] text-[#293fcc] hover:bg-[rgba(41,63,204,0.2)] flex items-center gap-2 px-4 py-2 rounded-[4px]"
                     >
                       <Plus className="w-3 h-3" />
-                      <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[12px] leading-[16px]">Insert another field</span>
+                      <span className="text-button-small">Insert another field</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
@@ -356,7 +356,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
               className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px]"
             >
               <Check className="w-3 h-3" />
-              <span className="font-['Roboto:Bold',_sans-serif] font-bold text-[14px] leading-[16px]">Continue</span>
+              <span className="text-button">Continue</span>
           </Button>
           </div>
         </div>

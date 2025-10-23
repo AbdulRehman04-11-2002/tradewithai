@@ -67,7 +67,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
       <div className="w-[829px] shadow-lg rounded-lg overflow-hidden">
         {/* Header */}
         <div className="bg-[#f6f6f9] border-b border-[#eaeaef] px-8 py-3 flex items-center justify-between h-[64px] rounded-t-lg">
-          <span className="text-[#5b616a] font-medium text-xl tracking-[0.5px]" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+          <span className="text-[#5b616a] font-medium text-xl tracking-[0.5px]">
             3/3
           </span>
           <button 
@@ -81,7 +81,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
         {/* Content */}
         <div className="bg-white px-8 py-8">
           {/* Title */}
-          <h1 className="text-[#32324d] text-[32px] font-semibold text-center mb-6 leading-[40px]" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+          <h1 className="text-[#32324d] text-[32px] font-semibold text-center mb-6 leading-[40px]">
             Complete your onboarding
           </h1>
 
@@ -89,18 +89,18 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
           <div className="max-w-[422px] mx-auto">
             {/* Resend Configuration Header */}
             <div className="text-center mb-6">
-              <h2 className="text-[#32324d] text-xl font-medium mb-6" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+              <h2 className="text-[#32324d] text-xl font-medium mb-6">
                 Resend Configuration
               </h2>
             </div>
 
             {/* Domain Input */}
             <div className="mb-6">
-              <label className="block text-[#32324d] text-base font-medium mb-2" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+              <label className="block text-[#32324d] text-base font-medium mb-2">
                 Domain:
               </label>
               <div className="bg-white border border-[#eaeaea] rounded-lg h-[46px] px-3 py-4 flex items-center">
-                <span className="text-[#8e8ea9] text-xs font-bold" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                <span className="text-[#8e8ea9] text-xs font-bold">
                   {domain || "YourDomain.com"}
                 </span>
               </div>
@@ -119,7 +119,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
                     <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeDasharray="60 40" className="text-[#0043ce]"/>
                   </svg>
                 )}
-                <p className="text-[#32324d] text-base font-semibold" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+                <p className="text-[#32324d] text-base font-semibold">
                   {isComplete ? "Congratulations your domain has been added!" : "Verifying your domain....."}
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
             {/* Sender Prefix Input - Only show when complete */}
             {isComplete && (
               <div className="mt-6">
-                <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                <label className="block text-[#32324d] text-xs font-bold mb-1">
                   Sender Prefix
                 </label>
                 <div className="relative">
@@ -136,12 +136,12 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
                     type="text"
                     placeholder="eg.Info@yourdomain.com"
                     className="w-full h-[40px] border border-[#dcdce4] rounded bg-white text-xs placeholder:text-[rgba(50,50,77,0.36)]"
-                    style={{ fontFamily: 'Roboto', fontWeight: 500 }}
+                    style={{}}
                   />
                 </div>
                 {/* Optional text positioned below the input field on the right side */}
                 <div className="flex justify-end mt-1">
-                  <span className="text-[rgba(50,50,77,0.72)] text-xs font-light leading-[16px]" style={{ fontFamily: 'Roboto', fontWeight: 300 }}>
+                  <span className="text-[rgba(50,50,77,0.72)] text-xs font-light leading-[16px]">
                     Optional
                   </span>
                 </div>
@@ -160,7 +160,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
               variant="outline"
               onClick={onBack}
               className="border border-[#dcdce4] bg-white text-[#32324d] font-bold px-4 py-2.5 hover:bg-gray-50"
-              style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+              style={{}}
             >
               Back
             </Button>
@@ -176,7 +176,7 @@ export default function CompleteStage({ domain, progress, onBack, onCancel }: Pr
             <Link href='/dashboard'>
               <Button
                 className="bg-[#293fcc] hover:bg-[#293fcc]/90 text-white font-bold px-4 py-2.5 flex items-center gap-2"
-                style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+                style={{}}
                 disabled={!isComplete}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-white">

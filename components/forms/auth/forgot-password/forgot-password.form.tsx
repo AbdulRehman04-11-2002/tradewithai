@@ -57,11 +57,11 @@ export default function ForgotPasswordForm(): React.ReactNode {
         </div>
       </div>
       
-      <h2 className="text-center text-[32px] font-normal text-[#32324d] mb-2" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '40px' }}>
+      <h2 className="text-center text-display mb-2">
         Forgot password?
       </h2>
       
-      <p className="text-center text-[14px] text-[#101010] mb-8" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '24px' }}>
+      <p className="text-center text-[14px] text-[#101010] mb-8">
         Please enter your email we&apos;ll send a one-time password (OTP) to verify your identity.
       </p>
 
@@ -72,7 +72,7 @@ export default function ForgotPasswordForm(): React.ReactNode {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-[#32324d] font-medium text-[14px]" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                <FormLabel className="text-[#32324d] font-medium text-[14px]">
                   Password
                 </FormLabel>
                 <FormControl>
@@ -80,7 +80,7 @@ export default function ForgotPasswordForm(): React.ReactNode {
                     type="email"
                     placeholder="Enter your email"
                     className="h-10 px-4 rounded-[4px] border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                    style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                    style={{}}
                     {...field}
                   />
                 </FormControl>
@@ -91,8 +91,8 @@ export default function ForgotPasswordForm(): React.ReactNode {
           
           <Button 
             type="submit" 
-            className="w-full bg-[#293fcc] hover:bg-[#293fcc] text-white py-3 rounded-[4px] font-normal transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-[14px]" 
-            style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '20px' }}
+            className="w-full bg-[#293fcc] hover:bg-[#293fcc] text-white py-3 rounded-[4px] text-button" 
+            style={{}}
             disabled={forgotPasswordMutation.isPending || !form.formState.isValid}
           >
             {forgotPasswordMutation.isPending ? 'Sending...' : 'Login'}

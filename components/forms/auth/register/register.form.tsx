@@ -53,8 +53,8 @@ export default function RegisterForm(): React.ReactNode {
             <div className="flex justify-center mb-6">
                 <Image src="/assets/logo.svg" alt="Logo" width={60} height={60} className="" />
             </div>
-            <h2 className="text-center text-[32px] font-normal text-[#32324d] mb-2" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '40px' }}>Welcome to Tredora.io!</h2>
-            <p className="text-center text-[16px] text-[#8e8ea9] mb-8" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '24px' }}>
+            <h2 className="text-center text-[32px] font-normal text-[#32324d] mb-2">Welcome to Tredora.io!</h2>
+            <p className="text-center text-[16px] text-[#8e8ea9] mb-8">
                 Credentials are only used to authenticate in Strapi. All data will be stored in your database.
             </p>
 
@@ -65,13 +65,13 @@ export default function RegisterForm(): React.ReactNode {
                         name="fullName"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Full Name<span className="text-[#d02b20]">*</span></FormLabel>
+                                <FormLabel className="text-label">Full Name<span className="text-[#d02b20]">*</span></FormLabel>
                                 <FormControl>
                                     <Input
                                         type="text"
                                         placeholder="Hania Hasan"
                                         className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                                        style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                        style={{}}
                                         {...field}
                                     />
                                 </FormControl>
@@ -84,13 +84,13 @@ export default function RegisterForm(): React.ReactNode {
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Email<span className="text-[#d02b20]">*</span></FormLabel>
+                                <FormLabel className="text-label">Email<span className="text-[#d02b20]">*</span></FormLabel>
                                 <FormControl>
                                     <Input
                                         type="email"
                                         placeholder="haniahasan@gmail.com"
                                         className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                                        style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                        style={{}}
                                         {...field}
                                     />
                                 </FormControl>
@@ -104,13 +104,13 @@ export default function RegisterForm(): React.ReactNode {
                             name="corporateName"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Corporate name<span className="text-[#d02b20]">*</span></FormLabel>
+                                    <FormLabel className="text-label">Corporate name<span className="text-[#d02b20]">*</span></FormLabel>
                                     <FormControl>
                                         <Input
                                             type="text"
                                             placeholder=""
                                             className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                                        style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                        style={{}}
                                             {...field}
                                         />
                                     </FormControl>
@@ -123,13 +123,13 @@ export default function RegisterForm(): React.ReactNode {
                             name="designation"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Designation</FormLabel>
+                                    <FormLabel className="text-label">Designation</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="text"
                                             placeholder=""
                                             className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                                        style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                        style={{}}
                                             {...field}
                                         />
                                     </FormControl>
@@ -143,17 +143,17 @@ export default function RegisterForm(): React.ReactNode {
                         name="username"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Add Username<span className="text-[#d02b20]">*</span></FormLabel>
+                                <FormLabel className="text-label">Add Username<span className="text-[#d02b20]">*</span></FormLabel>
                                 <FormControl>
                                     <Input
                                         type="text"
                                         placeholder="hania.tredero.io"
                                         className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 text-[14px] text-[#666687]" 
-                                        style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                        style={{}}
                                         {...field}
                                     />
                                 </FormControl>
-                                <p className="text-[#666687] text-[12px] mt-1" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '16px' }}>This username will be used as your domain</p>
+                                <p className="text-[#666687] text-[12px] mt-1">This username will be used as your domain</p>
                                 <FormMessage className="text-red-500 text-sm" />
                             </FormItem>
                         )}
@@ -163,14 +163,14 @@ export default function RegisterForm(): React.ReactNode {
                         name="password"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Password<span className="text-[#d02b20]">*</span></FormLabel>
+                                <FormLabel className="text-label">Password<span className="text-[#d02b20]">*</span></FormLabel>
                                 <FormControl>
                                     <div className="relative">
                                         <Input
                                             type={showPassword ? "text" : "password"}
                                             placeholder=""
                                             className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 pr-10 text-[14px] text-[#666687]" 
-                                            style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                            style={{}}
                                             {...field}
                                         />
                                         <button
@@ -183,7 +183,7 @@ export default function RegisterForm(): React.ReactNode {
                                         </button>
                                     </div>
                                 </FormControl>
-                                <p className="text-[#666687] text-[12px] mt-1" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '16px' }}>Password must be at least 8 characters, 1 uppercase, 1 lowercase & 1 number</p>
+                                <p className="text-[#666687] text-[12px] mt-1">Password must be at least 8 characters, 1 uppercase, 1 lowercase & 1 number</p>
                                 <FormMessage className="text-red-500 text-sm" />
                             </FormItem>
                         )}
@@ -193,14 +193,14 @@ export default function RegisterForm(): React.ReactNode {
                         name="confirmPassword"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel className="text-[#32324d] font-bold text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>Confirmation password<span className="text-[#d02b20]">*</span></FormLabel>
+                                <FormLabel className="text-label">Confirmation password<span className="text-[#d02b20]">*</span></FormLabel>
                                 <FormControl>
                                     <div className="relative">
                                         <Input
                                             type={showConfirmPassword ? "text" : "password"}
                                             placeholder=""
                                             className="h-10 px-4 rounded border border-[#dcdce4] focus:border-[#293fcc] focus:ring-1 focus:ring-[#293fcc] transition duration-200 pr-10 text-[14px] text-[#666687]" 
-                                            style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+                                            style={{}}
                                             {...field}
                                         />
                                         <button
@@ -232,7 +232,7 @@ export default function RegisterForm(): React.ReactNode {
                                     />
                                 </FormControl>
                                 <div className="flex-1">
-                                    <FormLabel htmlFor="keep-updated" className="text-[#32324d] text-[14px] leading-5 block" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
+                                    <FormLabel htmlFor="keep-updated" className="text-[#32324d] text-[14px] leading-5 block">
                                         Keep me updated about the new features and upcoming improvements (by doing this you accept the{' '}
                                         <Link href="/terms" className="text-[#4945ff] hover:underline cursor-pointer" target="_blank" rel="noopener noreferrer">
                                             terms
@@ -251,7 +251,7 @@ export default function RegisterForm(): React.ReactNode {
                     <Button 
                         type="submit" 
                         className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white py-3 rounded-lg font-normal transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-[14px] cursor-pointer" 
-                        style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '16px' }}
+                        style={{}}
                         disabled={registerMutation.isPending}
                     >
                         {registerMutation.isPending ? 'Creating account...' : "Let's start"}

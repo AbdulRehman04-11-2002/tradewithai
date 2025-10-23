@@ -38,7 +38,6 @@ export const ButtonNodeView: React.FC<ReactNodeViewProps> = ({
           color: attrs.textColor,
           textDecoration: 'none',
           borderRadius: `${attrs.borderRadius}px`,
-          fontFamily: 'Roboto, sans-serif',
           fontSize: `${attrs.fontSize}px`,
           fontWeight: 500,
           cursor: 'pointer',

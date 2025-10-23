@@ -72,11 +72,11 @@ export default function OTPForm(): React.ReactNode {
         </div>
       </div>
       
-      <h2 className="text-center text-[32px] font-normal text-[#32324d] mb-2" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '40px' }}>
+      <h2 className="text-center text-display mb-2">
         Enter OTP
       </h2>
       
-      <p className="text-center text-[16px] text-[rgba(0,0,0,0.8)] mb-8" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '28px' }}>
+      <p className="text-center text-[16px] text-[rgba(0,0,0,0.8)] mb-8">
         Enter the OTP that we have sent on your email{' '}
         <span className="text-black font-semibold">{userEmail}</span>
       </p>
@@ -111,8 +111,8 @@ export default function OTPForm(): React.ReactNode {
           
           <Button 
             type="submit" 
-            className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white py-3 rounded-[4px] font-normal transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-[14px] cursor-pointer" 
-            style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '20px' }}
+            className="w-full bg-[#293fcc] hover:bg-[#1e2a99] text-white py-3 rounded-[4px] text-button cursor-pointer" 
+            style={{}}
             disabled={verifyOTPMutation.isPending || otpValue.length !== 5}
           >
             {verifyOTPMutation.isPending ? 'Verifying...' : 'Verify OTP'}
@@ -121,13 +121,13 @@ export default function OTPForm(): React.ReactNode {
       </Form>
       
       <div className="mt-8 text-center">
-        <p className="text-[#989898] text-[16px]" style={{ fontFamily: 'Roboto', fontWeight: 400, lineHeight: '20px' }}>
+        <p className="text-[#989898] text-[16px]">
           Haven&apos;t got the code yet?{' '}
           <button
             onClick={handleResendOTP}
             disabled={resendOTPMutation.isPending}
             className="text-[#648ddb] underline hover:text-[#293fcc] transition-colors cursor-pointer"
-            style={{ fontFamily: 'Roboto', fontWeight: 400 }}
+            style={{}}
           >
             {resendOTPMutation.isPending ? 'Sending...' : 'Resend code'}
           </button>

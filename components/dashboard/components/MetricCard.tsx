@@ -22,10 +22,10 @@ const MetricCard: React.FC<MetricCardProps> = ({ iconSrc, title, value, bgColor,
         />
       </div>
       <div className="text-center">
-        <p className="text-[32px] font-normal text-[#232d42] mb-1" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
+        <p className="text-[32px] font-normal text-[#232d42] mb-1">
           {value}
         </p>
-        <p className="text-[18px] font-semibold text-[#0f0f0f]" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+        <p className="text-heading-3">
           {title}
         </p>
       </div>

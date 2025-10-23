@@ -35,7 +35,7 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               {/* Title */}
               <DialogTitle 
                 className="text-[#181d27] text-[18px] font-semibold leading-[28px]"
-                style={{ fontFamily: 'Roboto, sans-serif' }}
+                style={{}}
               >
                 Bank Details
               </DialogTitle>
@@ -64,13 +64,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   Bank
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.name}
                 </div>
@@ -80,13 +80,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   City
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.city || 'N/A'}
                 </div>
@@ -96,13 +96,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   Created At
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.createdAt ? new Date(bankData.createdAt).toLocaleDateString('en-GB', {
                     day: '2-digit',
@@ -119,13 +119,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   Country
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.country || 'N/A'}
                 </div>
@@ -135,13 +135,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   Swift Code
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.swiftCode || 'N/A'}
                 </div>
@@ -151,13 +151,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
               <div>
                 <div 
                   className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   Updated At
                 </div>
                 <div 
                   className="text-[#717680] text-[16px] leading-[24px]"
-                  style={{ fontFamily: 'Roboto, sans-serif' }}
+                  style={{}}
                 >
                   {bankData.updatedAt ? new Date(bankData.updatedAt).toLocaleDateString('en-GB', {
                     day: '2-digit',
@@ -176,14 +176,14 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
           <div className="flex items-center gap-3 mb-6">
             <h3 
               className="text-[20px] font-medium text-[rgba(0,0,0,0.92)] tracking-[0.2px]"
-              style={{ fontFamily: 'Roboto, sans-serif', lineHeight: '100.1%' }}
+              style={{ lineHeight: '100.1%' }}
             >
               Contacts
             </h3>
             <div className="w-5 h-5 bg-[#293fcc] rounded-full flex items-center justify-center">
               <span 
                 className="text-white text-[15px] font-semibold leading-[28px]"
-                style={{ fontFamily: 'Roboto, sans-serif' }}
+                style={{}}
               >
                 {contacts.length}
               </span>
@@ -201,13 +201,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
                     <div>
                       <div 
                         className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                        style={{ fontFamily: 'Roboto, sans-serif' }}
+                        style={{}}
                       >
                         First Name
                       </div>
                       <div 
                         className="text-[#717680] text-[16px] leading-[24px]"
-                        style={{ fontFamily: 'Roboto, sans-serif' }}
+                        style={{}}
                       >
                         {contact.name}
                       </div>
@@ -217,13 +217,13 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
                     <div>
                       <div 
                         className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                        style={{ fontFamily: 'Roboto, sans-serif' }}
+                        style={{}}
                       >
                         Email
                       </div>
                       <div 
                         className="text-[#717680] text-[16px] leading-[24px]"
-                        style={{ fontFamily: 'Roboto, sans-serif' }}
+                        style={{}}
                       >
                         {contact.email}
                       </div>
@@ -236,20 +236,20 @@ export default function BankDetailsModal({ isOpen, onClose, bankData }: BankDeta
                     <div>
                       <div 
                         className="text-[#414651] text-[16px] font-black leading-[20px] mb-1"
-                        style={{ fontFamily: 'Roboto, sans-serif' }}
+                        style={{}}
                       >
                         Phone number
                       </div>
                       <div className="flex items-center gap-2">
                         <span 
                           className="text-[#535862] text-[16px] leading-[24px]"
-                          style={{ fontFamily: 'Roboto, sans-serif' }}
+                          style={{}}
                         >
                           SA
                         </span>
                         <span 
                           className="text-[#717680] text-[16px] leading-[24px]"
-                          style={{ fontFamily: 'Roboto, sans-serif' }}
+                          style={{}}
                         >
                           {contact.phone}
                         </span>

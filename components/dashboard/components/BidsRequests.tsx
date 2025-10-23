@@ -1,94 +1,78 @@
 import React from 'react';
 
 const BidsRequests = () => (
-  <div className="bg-white overflow-clip relative rounded-[16px] h-[548px] w-[264px]">
+  <div className="bg-white rounded-[16px] h-[548px] w-[264px] p-6 flex flex-col overflow-hidden">
     {/* Title */}
-    <div className="absolute content-stretch flex flex-col items-start justify-center left-[24px] rounded-[8px] top-[24px] w-[224px]">
-      <p className="font-semibold leading-[20px] relative shrink-0 text-[14px] text-[#1c1c1c] w-full whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+    <div className="mb-6">
+      <h3 className="text-heading-4 text-[#1c1c1c]">
         Bids Requests
-      </p>
+      </h3>
     </div>
 
-    {/* First Card */}
-    <div className="absolute bg-white box-border content-stretch flex flex-col gap-[24px] h-[122px] items-start left-[24px] p-[11px] rounded-[8px] shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] top-[60px] w-[224px]">
-      <div className="content-stretch flex gap-[68px] items-start relative shrink-0">
-        <div className="content-stretch flex gap-[161px] items-center justify-center relative shrink-0">
-          <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0">
-            <div className="content-stretch flex gap-[2px] items-center justify-center relative shrink-0">
-              <p className="font-normal leading-[normal] relative shrink-0 text-[#717171] text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-                Request No: 1
-              </p>
-            </div>
-          </div>
+    {/* Cards Container */}
+    <div className="flex flex-col gap-3 flex-1 overflow-hidden">
+      {/* First Card */}
+      <div className="bg-white rounded-[8px] p-3 shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] flex-shrink-0">
+        <div className="mb-4">
+          <p className="text-caption text-[#717171]">
+            Request No: 1
+          </p>
         </div>
+        <h4 className="text-heading-3 text-[#131313] mb-4">
+          JS Bank
+        </h4>
+        <p className="text-body-small text-[#131313] mb-4">
+          Pakistan
+        </p>
+        <p className="text-body-small text-[#131313]">
+          Lc Discounting Request
+        </p>
       </div>
-      <p className="font-bold leading-[0px] relative shrink-0 text-[#131313] text-[16px] w-[63px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
-        JS Bank
-      </p>
-      <p className="font-normal leading-[0px] relative shrink-0 text-[#131313] text-[12px] w-[68px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Pakistan
-      </p>
-      <p className="font-normal leading-[0px] relative shrink-0 text-[#131313] text-[12px] w-[165px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Lc Discounting Request
-      </p>
-    </div>
 
-    {/* Second Card */}
-    <div className="absolute bg-white box-border content-stretch flex flex-col gap-[24px] h-[122px] items-start left-[24px] p-[11px] rounded-[8px] shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] top-[198px] w-[224px]">
-      <div className="content-stretch flex gap-[68px] items-start relative shrink-0">
-        <div className="content-stretch flex gap-[161px] items-center justify-center relative shrink-0">
-          <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0">
-            <div className="content-stretch flex gap-[2px] items-center justify-center relative shrink-0">
-              <p className="font-normal leading-[normal] relative shrink-0 text-[#717171] text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-                Request No: 2
-              </p>
-            </div>
-          </div>
+      {/* Second Card */}
+      <div className="bg-white rounded-[8px] p-3 shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] flex-shrink-0">
+        <div className="mb-4">
+          <p className="text-caption text-[#717171]">
+            Request No: 2
+          </p>
         </div>
+        <h4 className="text-heading-3 text-[#131313] mb-4">
+          Bank Al habib
+        </h4>
+        <p className="text-body-small text-[#131313] mb-4">
+          Pakistan
+        </p>
+        <p className="text-body-small text-[#131313]">
+          Lc confirmation Request
+        </p>
       </div>
-      <p className="font-bold leading-[0px] relative shrink-0 text-[#131313] text-[16px] w-[117px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
-        Bank Al habib
-      </p>
-      <p className="font-normal leading-[0px] relative shrink-0 text-[#131313] text-[12px] w-[68px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Pakistan
-      </p>
-      <p className="font-normal leading-[0px] relative shrink-0 text-[#131313] text-[12px] w-[165px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Lc confirmation Request
-      </p>
-    </div>
 
-    {/* Third Card */}
-    <div className="absolute bg-white h-[142px] left-[24px] rounded-[8px] shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] top-[336px] w-[224px]">
-      <div className="absolute content-stretch flex gap-[68px] items-start left-[11px] top-[11px]">
-        <div className="content-stretch flex gap-[161px] items-center justify-center relative shrink-0">
-          <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0">
-            <div className="content-stretch flex gap-[2px] items-center justify-center relative shrink-0">
-              <p className="font-normal leading-[normal] relative shrink-0 text-[#717171] text-[12px]" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-                Request No: 2
-              </p>
-            </div>
-          </div>
+      {/* Third Card */}
+      <div className="bg-white rounded-[8px] p-3 shadow-[0px_10px_13px_0px_rgba(17,38,146,0.05)] flex-shrink-0">
+        <div className="mb-4">
+          <p className="text-caption text-[#717171]">
+            Request No: 2
+          </p>
+        </div>
+        <h4 className="text-heading-3 text-[#131313] mb-4">
+          Meezan Bank
+        </h4>
+        <p className="text-body-small text-[#131313] mb-4">
+          Pakistan
+        </p>
+        <div className="text-body-small text-[#131313]">
+          <p>Lc Confirmation and</p>
+          <p>Discounting request</p>
         </div>
       </div>
-      <p className="absolute font-bold leading-[0px] left-[11px] text-[#131313] text-[16px] top-[49px] w-[117px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
-        Meezan Bank
-      </p>
-      <p className="absolute font-normal leading-[0px] left-[11px] text-[#131313] text-[12px] top-[73px] w-[68px] whitespace-pre-wrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Pakistan
-      </p>
-      <div className="absolute font-normal leading-[0px] left-[11px] text-[12px] text-black top-[97px] whitespace-nowrap" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        <p className="mb-0">Lc Confirmation and</p>
-        <p>&nbsp;</p>
-      </div>
-      <p className="absolute font-normal leading-[0px] left-[11px] text-[12px] text-black top-[115px]" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
-        Discounting request
-      </p>
     </div>
 
     {/* See Requests Link */}
-    <a className="absolute cursor-pointer flex flex-col font-semibold justify-center leading-[0] left-[92px] not-italic text-[#225cc5] text-[14px] top-[520px] translate-y-[-50%] whitespace-nowrap" style={{ fontFamily: 'Inter', fontWeight: 600 }}>
-      <p className="leading-[0px]">See Requests</p>
-    </a>
+    <div className="mt-auto pt-3 text-center flex-shrink-0">
+      <a href="#" className="text-button text-primary hover:text-primary/80 transition-colors">
+        See Requests
+      </a>
+    </div>
   </div>
 );
 

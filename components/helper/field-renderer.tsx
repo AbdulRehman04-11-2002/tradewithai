@@ -47,7 +47,7 @@ const FieldRenderer: React.FC<FieldRendererProps> = ({
     switch (field.type) {
       case 'text':
         return (
-          <div className="font-['Roboto:Regular',_sans-serif] font-normal text-[14px] leading-[20px] text-[#32324d]">
+          <div className="text-body">
             {isEditing ? (
               <Input
                 type="text"
@@ -68,7 +68,7 @@ const FieldRenderer: React.FC<FieldRendererProps> = ({
         return (
           <div className="w-full">
             {/* Field Name */}
-            <div className="font-['Roboto:Regular',_sans-serif] font-normal text-[14px] leading-[20px] text-[#32324d] mb-3">
+            <div className="text-body mb-3">
               {isEditing ? (
                 <Input
                   type="text"
@@ -117,7 +117,7 @@ const FieldRenderer: React.FC<FieldRendererProps> = ({
                         className="w-[20px] h-[20px] text-[#4945ff] rounded-[4px] focus:ring-[#4945ff] focus:ring-2" 
                       />
                     )}
-                    <span className="font-['Roboto:Regular',_sans-serif] font-normal leading-[20px]">{option}</span>
+                    <span className="text-body">{option}</span>
                   </label>
                 ))
               )}

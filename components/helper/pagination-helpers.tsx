@@ -32,7 +32,7 @@ export const EntriesDropdown: React.FC<EntriesDropdownProps> = ({
       <select 
         value={entriesPerPage}
         onChange={(e) => onEntriesChange(Number(e.target.value))}
-        className="appearance-none bg-transparent w-full h-full px-3 text-xs font-bold text-[#32324d] border-none outline-none"
+        className="appearance-none bg-transparent w-full h-full px-3 text-caption border-none outline-none"
       >
         <option value={10}>10</option>
         <option value={25}>25</option>

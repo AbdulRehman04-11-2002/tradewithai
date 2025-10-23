@@ -37,10 +37,10 @@ const UploadFile: React.FC<UploadFieldProps> = ({ fieldName }) => {
         
         {/* Text Content */}
         <div className="absolute bottom-[8px] left-[8px] right-[8px] text-center">
-          <p className="font-['Roboto:Bold',_sans-serif] font-bold text-[14px] leading-[20px] text-[#32324d] mb-1">
+          <p className="text-button mb-1">
             Drag your files here
           </p>
-          <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#8e8ea9]">
+          <p className="text-body-small text-muted">
             or click to select from your device
           </p>
         </div>

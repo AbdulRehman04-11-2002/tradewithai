@@ -78,7 +78,7 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
               <LuChevronLeft className="w-2.5 h-2.5" />
               <span className="text-[12px] font-bold uppercase font-roboto">BACK</span>
             </button>
-              <h1 className="text-[32px] font-bold text-[#32324d] font-roboto leading-[40px]">
+              <h1 className="text-display">
                 Users
               </h1>
               <p className="text-[16px] text-[#666687] font-roboto leading-[24px] mt-2">
@@ -97,7 +97,7 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
           </button>
           <button className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 flex items-center gap-2 hover:bg-gray-50 transition-colors">
             <LuFilter className="w-3 h-3 text-[#32324d]" />
-            <span className="text-[12px] font-bold text-[#32324d] font-roboto">Filters</span>
+            <span className="text-label">Filters</span>
           </button>
         </div>
       </div>
@@ -124,27 +124,27 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
               {/* Column Headers */}
               <div className="flex-1 grid grid-cols-6 gap-4">
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Name</span>
+                  <span className="text-caption">Name</span>
                   <LuChevronLeft className="w-2 h-2 text-[#666687] rotate-90" />
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Email address</span>
+                  <span className="text-caption">Email address</span>
                   <LuChevronLeft className="w-2 h-2 text-[#666687] rotate-90" />
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Username</span>
+                  <span className="text-caption">Username</span>
                   <LuChevronLeft className="w-2 h-2 text-[#666687] rotate-90" />
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Roles</span>
+                  <span className="text-caption">Roles</span>
                   <LuChevronLeft className="w-2 h-2 text-[#666687] rotate-90" />
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Active user</span>
+                  <span className="text-caption">Active user</span>
                   <LuChevronLeft className="w-2 h-2 text-[#666687] rotate-90" />
                 </div>
                 <div className="flex items-center justify-end">
-                  <span className="text-[11px] font-bold text-[#666687] uppercase font-roboto">Actions</span>
+                  <span className="text-caption">Actions</span>
                 </div>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
                 {/* User Data */}
                 <div className="flex-1 grid grid-cols-6 gap-4">
                   <div className="flex items-center">
-                    <span className="text-[14px] font-semibold text-[#32324d] font-roboto">
+                    <span className="text-button">
                       {user.name}
                     </span>
                   </div>
@@ -217,7 +217,7 @@ export default function UsersList({ onBack, onEditUser }: UsersListProps) {
         <div className="flex items-center justify-between mt-6">
           <div className="flex items-center gap-2">
             <div className="bg-white border border-[#eaeaef] rounded-[4px] px-3 py-2.5 flex items-center gap-2.5 shadow-sm">
-              <span className="text-[12px] font-bold text-[#32324d] font-roboto">10</span>
+              <span className="text-label">10</span>
               <LuChevronLeft className="w-3 h-3 text-[#32324d] rotate-90" />
             </div>
             <span className="text-[12px] text-[#8e8ea9] font-roboto">Entries per page</span>

@@ -27,10 +27,10 @@ export default function DashBoardPage() {
     <div className="p-6 bg-[#f6f6f9] min-h-screen">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-[40px] font-medium text-[#15192c] tracking-[-0.8px]" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+          <h1 className="text-[40px] font-medium text-[#15192c] tracking-[-0.8px]">
             Dashboard
           </h1>
-          <p className="text-[18px] text-[#92959e]" style={{ fontFamily: 'Averta-Regular' }}>
+          <p className="text-[18px] text-[#92959e]">
             Information about your current plan and usages
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function DashBoardPage() {
                 "w-[321px] h-[61px] justify-start text-left font-medium bg-[#f4f5f7] px-6 py-3 rounded-[12px] border border-[#eaeaea] text-[18px] text-[#15192c] hover:bg-[#f4f5f7] focus:bg-[#f4f5f7]",
                 !date && "text-[#15192c]"
               )}
-              style={{ fontFamily: 'Roboto', fontWeight: 500 }}
+              style={{}}
             >
               <IoCalendarOutline className="mr-3 h-6 w-6 text-[#15192c]" />
               {date ? format(date, "EEEE, dd MMMM yyyy") : <span>Pick a date</span>}

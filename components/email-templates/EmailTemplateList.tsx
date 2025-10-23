@@ -36,7 +36,7 @@ export default function EmailTemplateList({
     <div className="w-[343px] h-full bg-[rgba(234,234,239,0.16)] border-r border-[rgba(0,0,0,0.18)] flex flex-col overflow-hidden">
       {/* Header */}
       <div className="h-[62px] px-[19px] flex items-center justify-between flex-shrink-0 bg-[rgba(41,63,204,0.14)] border-b border-[rgba(0,0,0,0.18)] rounded-tl-[4px]">
-        <p className="font-medium text-[16px] leading-[20px] text-[#293fcc]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+        <p className="font-medium text-[16px] leading-[20px] text-[#293fcc]">
           Email Templates
         </p>
         
@@ -44,7 +44,7 @@ export default function EmailTemplateList({
           <button
             onClick={onCreateTemplate}
             className="bg-[#293fcc] text-white px-[12px] py-[6px] rounded-[4px] text-[12px] font-medium hover:bg-[#1e2fa0] transition-colors flex items-center gap-[4px]"
-            style={{ fontFamily: 'Roboto, sans-serif' }}
+            style={{}}
           >
             Create
             <ChevronDown className="w-[10px] h-[10px]" />
@@ -69,10 +69,10 @@ export default function EmailTemplateList({
             >
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="font-medium text-[16px] leading-[20px] text-[#32324d] mb-[8px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+                  <p className="font-medium text-[16px] leading-[20px] text-[#32324d] mb-[8px]">
                     {template.key}
                   </p>
-                  <p className="font-normal text-[14px] leading-[20px] text-[#32324d]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+                  <p className="text-body">
                     Last edited: {formatDate(template.updatedAt)}
                   </p>
                 </div>

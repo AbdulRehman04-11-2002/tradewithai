@@ -89,7 +89,7 @@ export default function MyBanksPage() {
       <div className="bg-[#f6f6f9] border border-[rgba(0,0,0,0.16)] mb-6">
         <div className="flex items-center justify-between p-6">
           <div>
-            <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px] mb-1">My Banks</h1>
+            <h1 className="text-display mb-1">My Banks</h1>
             <p className="text-[#666687] text-base">All the submitted bids are showcased here</p>
           </div>
         </div>

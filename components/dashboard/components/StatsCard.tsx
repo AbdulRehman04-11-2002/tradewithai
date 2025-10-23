@@ -15,10 +15,10 @@ const StatsCard: React.FC<StatsCardProps> = ({ icon: Icon, title, value, bgColor
       <Icon className={`w-6 h-6 ${iconColor}`} />
     </div>
     <div>
-      <p className="text-[16px] text-[#92959e] font-medium mb-1" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+      <p className="text-[16px] text-[#92959e] font-medium mb-1">
         {title}
       </p>
-      <p className="text-[20px] font-normal text-[#15192c]" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
+      <p className="text-heading-2">
         {value}
       </p>
     </div>

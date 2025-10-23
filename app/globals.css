@@ -131,6 +131,80 @@
   .font-poppins {
     font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   }
+
+  .font-inter {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Typography Scale */
+  .text-display {
+    @apply font-roboto font-bold text-[32px] leading-[40px] text-[#32324d];
+  }
+
+  .text-heading-1 {
+    @apply font-roboto font-bold text-[24px] leading-[32px] text-[#32324d];
+  }
+
+  .text-heading-2 {
+    @apply font-roboto font-semibold text-[20px] leading-[40px] text-[#32324d];
+  }
+
+  .text-heading-3 {
+    @apply font-roboto font-bold text-[16px] leading-[24px] text-[#32324d];
+  }
+
+  .text-heading-4 {
+    @apply font-roboto font-bold text-[14px] leading-[20px] text-[#32324d];
+  }
+
+  .text-heading-5 {
+    @apply font-roboto font-bold text-[12px] leading-[16px] text-[#32324d];
+  }
+
+  .text-body-large {
+    @apply font-roboto font-normal text-[16px] leading-[24px] text-[#32324d];
+  }
+
+  .text-body {
+    @apply font-roboto font-normal text-[14px] leading-[20px] text-[#32324d];
+  }
+
+  .text-body-small {
+    @apply font-roboto font-normal text-[12px] leading-[16px] text-[#32324d];
+  }
+
+  .text-caption {
+    @apply font-roboto font-normal text-[11px] leading-[16px] text-[#666687];
+  }
+
+  .text-label {
+    @apply font-roboto font-normal text-[12px] leading-[16px] text-[#32324d];
+  }
+
+  .text-button {
+    @apply font-roboto font-bold text-[14px] leading-[16px];
+  }
+
+  .text-button-small {
+    @apply font-roboto font-bold text-[12px] leading-[16px];
+  }
+
+  /* Color variants */
+  .text-muted {
+    @apply text-[#666687];
+  }
+
+  .text-primary {
+    @apply text-[#293fcc];
+  }
+
+  .text-success {
+    @apply text-[#006096];
+  }
+
+  .text-error {
+    @apply text-red-500;
+  }
 }
 
 /* Custom scrollbar styles */

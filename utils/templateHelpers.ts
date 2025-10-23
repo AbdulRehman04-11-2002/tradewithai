@@ -10,7 +10,7 @@ export const transformFieldsToApiFormat = (localFields: IField[]) => {
   return localFields.map((field, index) => ({
     key: field.name.toLowerCase().replace(/\s+/g, '_'),
     label: field.name,
-    fieldType: field.type.toUpperCase(),
+    fieldType: (field.type || 'text').toUpperCase(),
     placeholder: `Enter ${field.name.toLowerCase()}`,
     defaultValue: '',
     answer: '',
@@ -100,7 +100,9 @@ export const transformApiTemplateToUI = (apiTemplate: Template): ITemplate => ({
   iconColor: 'text-gray-700',
   fields: apiTemplate.fields?.map(field => ({
     id: field.id || '',
-    name: field.label
+    name: field.label,
+    type: (field.fieldType?.toLowerCase() || 'text') as 'text' | 'radio' | 'checkbox' | 'upload' | 'multiselect',
+    options: field.options?.map(option => option.label) || []
   })) || []
 });
 

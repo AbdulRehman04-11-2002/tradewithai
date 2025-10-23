@@ -60,10 +60,10 @@ const TemplateCard: React.FC<TemplateCardProps> = ({
         
         {/* Lower Section - Text Area with Whitish Background */}
         <div className="bg-[#f6f6f9] group-hover:bg-gray-50 transition-colors duration-200 px-4 py-3 flex flex-col justify-center">
-          <h3 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[14px] leading-[20px] text-[#4a4a6a] mb-1 break-words group-hover:text-[#293fcc] transition-colors duration-200">
+          <h3 className="text-heading-4 mb-1 break-words group-hover:text-[#293fcc] transition-colors duration-200">
             {template.name}
           </h3>
-          <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[12px] leading-[16px] text-[#8e8ea9] break-words">
+          <p className="text-body-small text-muted break-words">
             {template.description}
           </p>
         </div>

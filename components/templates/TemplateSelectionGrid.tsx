@@ -47,10 +47,10 @@ const TemplateSelectionGrid: React.FC<TemplateSelectionGridProps> = ({ onSelectT
       {/* Header Content Section */}
       <header className="bg-[#f6f6f9] border border-[rgba(0,0,0,0.13)] border-solid px-14 py-6">
         <div className="flex flex-col">
-          <h1 className="font-['Roboto:Bold',_sans-serif] font-bold text-[32px] leading-[40px] text-[#32324d] mb-0">
+          <h1 className="text-display mb-0">
             Templates
           </h1>
-          <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[16px] leading-[24px] text-[#666687] mt-1">
+          <p className="text-body-large text-muted mt-1">
             Customize your template of your required product
           </p>
         </div>
@@ -76,7 +76,7 @@ const TemplateSelectionGrid: React.FC<TemplateSelectionGridProps> = ({ onSelectT
 
         {/* Pre-Made Templates Section */}
         <section className="mb-6">
-          <h2 className="font-['Roboto:Bold',_sans-serif] font-bold text-[20px] leading-[40px] text-[#32324d] mb-6">
+          <h2 className="text-heading-2 mb-6">
             Pre-Made templates
           </h2>
           

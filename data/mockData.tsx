@@ -67,6 +67,7 @@ import { Plus, Sparkles, LayoutTemplate, Banknote, FileText } from 'lucide-react
   {
     id: 'lc-confirmation',
     type: 'predefined',
+    templateType: 'lc-confirmation',
     name: 'Letter of Credit (LC) Confirmation',
     description: 'Use this template',
     icon: Banknote,
@@ -74,18 +75,18 @@ import { Plus, Sparkles, LayoutTemplate, Banknote, FileText } from 'lucide-react
     iconColor: 'text-gray-700',
     previewImage: '/assets/preview.svg',
     fields: [
-      { id: 'lc-type', name: 'LC Type' },
-      { id: 'bank-name', name: 'Bank Name' },
-      { id: 'bank-country', name: 'Bank Country' },
-      { id: 'bank-city', name: 'Bank City' },
-      { id: 'contact-person', name: 'Contact Person' },
-      { id: 'phone', name: 'Phone' },
-      { id: 'date-created-at', name: 'Date Created At' },
-      { id: 'designation', name: 'Designation' },
-      { id: 'time', name: 'Time' },
-      { id: 'updated-at', name: 'Updated at' },
-      { id: 'swift-code', name: 'Swift Code' },
-      { id: 'created-at', name: 'Created at' },
+      { id: 'lc-type', name: 'LC Type', type: 'multiselect', options: ['LC Confirmation', 'LC Discounting', 'LC Confirmation & Discounting'] },
+      { id: 'bank-name', name: 'Bank Name', type: 'text' },
+      { id: 'bank-country', name: 'Bank Country', type: 'text' },
+      { id: 'bank-city', name: 'Bank City', type: 'text' },
+      { id: 'contact-person', name: 'Contact Person', type: 'text' },
+      { id: 'phone', name: 'Phone', type: 'text' },
+      { id: 'date-created-at', name: 'Date Created At', type: 'text' },
+      { id: 'designation', name: 'Designation', type: 'multiselect', options: ['Manager', 'Officer', 'Director'] },
+      { id: 'time', name: 'Time', type: 'text' },
+      { id: 'updated-at', name: 'Updated at', type: 'text' },
+      { id: 'swift-code', name: 'Swift Code', type: 'text' },
+      { id: 'created-at', name: 'Created at', type: 'text' },
     ]
   },
   {
@@ -110,21 +111,7 @@ import { Plus, Sparkles, LayoutTemplate, Banknote, FileText } from 'lucide-react
   },
 ];
 
-export const FieldsData=[{ id: 'lc-type', name: 'LC Type' },
-    { id: 'bank-name', name: 'Bank Name' },
-    { id: 'bank-country', name: 'Bank Country' },
-    { id: 'bank-city', name: 'Bank City' },
-    { id: 'contact-person', name: 'Contact Person' },
-    { id: 'phone', name: 'Phone' },
-    { id: 'date-created-at', name: 'Date Created At' },
-    { id: 'designation', name: 'Designation' },
-    { id: 'time', name: 'Time' },
-    { id: 'updated-at', name: 'Updated at' },
-    { id: 'swift-code', name: 'Swift Code' },
-    { id: 'created-at', name: 'Created at' },]
-
-
- export const products = [
+export const products = [
     {
       id: 1,
       category: 'Trade and finance',
@@ -271,85 +258,4 @@ export const transactionRequests: ITransactionRequest[] = [
     lcApplicant: 'BYCO',
     lcAmount: 'USD 3,4320',
   },
-];
-
-export const banksData: IBank[] = [
-  {
-    id: '1',
-    bankName: 'Askari Bank Limited',
-    country: 'Pakistan',
-    city: 'Karachi',
-    swiftCode: 'ASKARIBANK',
-    noOfContacts: 2,
-    createdAt: '03-06-2025',
-    updatedAt: '10-06-2025',
-    contacts: [
-      {
-        id: '1',
-        name: 'Ahmed Ali',
-        email: 'ahmed.ali@askaribank.com',
-        phone: '+92-21-1234567',
-        designation: 'Relationship Manager'
-      },
-      {
-        id: '2',
-        name: 'Sara Khan',
-        email: 'sara.khan@askaribank.com',
-        phone: '+92-21-1234568',
-        designation: 'Trade Finance Officer'
-      }
-    ]
-  },
-  {
-    id: '2',
-    bankName: 'Citi Bank N.A.',
-    country: 'Pakistan',
-    city: 'Lahore',
-    swiftCode: 'ASKARIBANK',
-    noOfContacts: 1,
-    createdAt: '03-06-2025',
-    updatedAt: '10-06-2025',
-    contacts: [
-      {
-        id: '3',
-        name: 'Muhammad Hassan',
-        email: 'm.hassan@citibank.com',
-        phone: '+92-42-9876543',
-        designation: 'Senior Manager'
-      }
-    ]
-  },
-  {
-    id: '3',
-    bankName: 'UNION BANK SH.A.',
-    country: 'Pakistan',
-    city: 'Islamabad',
-    swiftCode: 'ASKARIBANK',
-    noOfContacts: 3,
-    createdAt: '03-06-2025',
-    updatedAt: '10-06-2025',
-    contacts: [
-      {
-        id: '4',
-        name: 'Fatima Sheikh',
-        email: 'fatima.sheikh@unionbank.com',
-        phone: '+92-51-5555555',
-        designation: 'Head of Trade Finance'
-      },
-      {
-        id: '5',
-        name: 'Omar Farooq',
-        email: 'omar.farooq@unionbank.com',
-        phone: '+92-51-5555556',
-        designation: 'Trade Operations Manager'
-      },
-      {
-        id: '6',
-        name: 'Ayesha Malik',
-        email: 'ayesha.malik@unionbank.com',
-        phone: '+92-51-5555557',
-        designation: 'Compliance Officer'
-      }
-    ]
-  }
 ];

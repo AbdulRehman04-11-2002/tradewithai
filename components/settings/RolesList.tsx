@@ -20,7 +20,7 @@ export default function RolesList({ roles, onAddRole, onEditRole, onDeleteRole }
       <div className="bg-[#f6f6f9] border-b border-[rgba(0,0,0,0.2)] px-14 py-9">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px] font-roboto mb-3">
+            <h1 className="text-display mb-3">
               Roles
             </h1>
             <p className="text-base text-[#666687] leading-6 font-roboto">

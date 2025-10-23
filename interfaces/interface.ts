@@ -26,12 +26,13 @@ export interface ITemplate {
   id: string;
   name: string;
   type: 'predefined' | 'custom' | 'ai';
+  templateType?: 'lc-confirmation' | 'invoice-template' | 'contract-template';
   description: string;
   icon: React.ElementType;
   bgColor?: string;
   iconColor?: string;
   previewImage?: string;
-  fields?: { id: string; name: string }[];
+  fields?: IField[];
 }
 
 export interface IField {

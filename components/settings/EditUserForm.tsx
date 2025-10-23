@@ -50,7 +50,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
               <LuChevronLeft className="w-2.5 h-2.5" />
               <span className="text-[12px] font-bold uppercase font-roboto">BACK</span>
             </button>
-            <h1 className="text-[32px] font-bold text-[#32324d] font-roboto leading-[40px]">
+            <h1 className="text-display">
               Edit {user.name.split(' ')[0]}
             </h1>
           </div>
@@ -88,7 +88,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="firstName"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           First name <span className="text-[#d02b20]">*</span>
                         </FormLabel>
                         <FormControl>
@@ -108,7 +108,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="lastName"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           Last name
                         </FormLabel>
                         <FormControl>
@@ -132,7 +132,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="email"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           Email <span className="text-[#d02b20]">*</span>
                         </FormLabel>
                         <FormControl>
@@ -152,7 +152,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="username"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           Username
                         </FormLabel>
                         <FormControl>
@@ -176,7 +176,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="password"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           Password
                         </FormLabel>
                         <FormControl>
@@ -205,7 +205,7 @@ export default function EditUserForm({ user, onBack, onSave }: EditUserFormProps
                     name="passwordConfirm"
                     render={({ field }) => (
                       <FormItem className="flex flex-col gap-1">
-                        <FormLabel className="text-[12px] font-bold text-[#32324d] font-roboto">
+                        <FormLabel className="text-label">
                           Password confirmation
                         </FormLabel>
                         <FormControl>

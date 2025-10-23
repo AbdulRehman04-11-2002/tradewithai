@@ -6,27 +6,27 @@ const ChartComponent = () => (
   <div className="bg-white p-6 rounded-[16px] shadow-sm w-full">
     <div className="flex items-center mb-6">
       <div className="flex items-center space-x-6">
-        <button className="text-[#1c1c1c] font-semibold text-[14px]" style={{ fontFamily: 'Inter', fontWeight: 600 }}>
+        <button className="text-button">
           Total Users
         </button>
-        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]">
           Total Projects
         </button>
-        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+        <button className="text-[rgba(28,28,28,0.4)] font-normal text-[14px] hover:text-[#1c1c1c]">
           Operating Status
         </button>
-        <span className="text-[rgba(28,28,28,0.2)] text-[14px]" style={{ fontFamily: 'Inter', fontWeight: 400 }}>|</span>
+        <span className="text-[rgba(28,28,28,0.2)] text-[14px]">|</span>
         
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-2 px-1 py-0.5 rounded-[8px]">
             <div className="w-4 h-4 rounded-full" style={{ backgroundColor: CHART_CONFIG.colors.thisYear }}></div>
-            <span className="text-[12px] text-[#1c1c1c] font-normal" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+            <span className="text-[12px] text-[#1c1c1c] font-normal">
               This year
             </span>
           </div>
           <div className="flex items-center space-x-2 px-1 py-0.5 rounded-[8px]">
             <div className="w-4 h-4 rounded-full" style={{ backgroundColor: CHART_CONFIG.colors.lastYear }}></div>
-            <span className="text-[12px] text-[#1c1c1c] font-normal" style={{ fontFamily: 'Inter', fontWeight: 400 }}>
+            <span className="text-[12px] text-[#1c1c1c] font-normal">
               Last year
             </span>
           </div>
@@ -34,7 +34,7 @@ const ChartComponent = () => (
       </div>
     </div>
 
-    <div className={`h-[${CHART_CONFIG.dimensions.height}px] w-full`}>
+    <div className="h-[300px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           data={CHART_DATA}
@@ -46,7 +46,6 @@ const ChartComponent = () => (
             axisLine={false} 
             tickLine={false} 
             className="text-[12px] text-[rgba(28,28,28,0.4)]" 
-            style={{ fontFamily: 'Inter', fontWeight: 400 }}
             tick={{ fontSize: 12, fill: 'rgba(28,28,28,0.4)' }}
           />
           <YAxis 
@@ -54,7 +53,6 @@ const ChartComponent = () => (
             tickLine={false} 
             className="text-[12px] text-[rgba(28,28,28,0.4)]" 
             tickFormatter={(value) => `${value}M`}
-            style={{ fontFamily: 'Inter', fontWeight: 400 }}
             tick={{ fontSize: 12, fill: 'rgba(28,28,28,0.4)' }}
             domain={[0, 30]}
             ticks={[0, 10, 20, 30]}
@@ -67,7 +65,6 @@ const ChartComponent = () => (
               borderRadius: '8px',
               color: 'white',
               fontSize: '12px',
-              fontFamily: 'Inter',
               backdropFilter: 'blur(20px)',
               padding: '8px'
             }}

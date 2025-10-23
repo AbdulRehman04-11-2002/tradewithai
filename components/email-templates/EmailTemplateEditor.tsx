@@ -161,7 +161,7 @@ export default function EmailTemplateEditor({
   if (!template) {
     return (
       <div className="flex-1 flex items-center justify-center bg-[rgba(234,234,239,0.16)]">
-        <p className="text-[#606060] text-[14px]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+        <p className="text-[#606060] text-[14px]">
           Select a template to edit
         </p>
       </div>
@@ -187,8 +187,8 @@ export default function EmailTemplateEditor({
                   if (e.key === 'Enter') handleSaveKey();
                   if (e.key === 'Escape') handleCancelEditKey();
                 }}
-                className="font-semibold text-[18px] leading-[20px] text-[#32324d] bg-white border border-[#293fcc] rounded px-2 py-1 outline-none"
-                style={{ fontFamily: 'Roboto, sans-serif' }}
+                className="text-heading-3 bg-white border border-[#293fcc] rounded px-2 py-1 outline-none"
+                style={{}}
                 autoFocus
               />
               <button onClick={handleSaveKey} className="text-green-600 hover:text-green-700 text-[16px]">✓</button>
@@ -196,7 +196,7 @@ export default function EmailTemplateEditor({
             </>
           ) : (
             <>
-              <h1 className="font-semibold text-[18px] leading-[20px] text-[#32324d]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+              <h1 className="text-heading-3">
                 {template.key}
               </h1>
               <button onClick={handleEditKey}>
@@ -213,7 +213,7 @@ export default function EmailTemplateEditor({
           <div className="bg-[#f8f8f8] mx-[8px] mt-[7px] flex flex-col">
             {/* Real time editing label */}
             <div className="px-[8px] pt-[8px] pb-[4px]">
-              <p className="font-semibold text-[14px] leading-[normal] text-[#606060]" style={{ fontFamily: 'Roboto, sans-serif' }}>
+              <p className="text-button">
                 Real time editing
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function EmailTemplateEditor({
                     className="w-[30px] h-[22px] flex items-center justify-center bg-white hover:bg-gray-50 border border-[rgba(0,0,0,0.1)] rounded relative"
                     title="Text Color"
                   >
-                    <span className="font-bold text-[12px]">A</span>
+                    <span className="text-button-small">A</span>
                     <svg className="w-[6px] h-[6px] absolute bottom-[2px] right-[2px]" viewBox="0 0 10 10" fill="currentColor">
                       <path d="M5 7L2 4h6l-3 3z" />
                     </svg>
@@ -297,7 +297,7 @@ export default function EmailTemplateEditor({
                     title="Background Color"
                     style={{ backgroundColor: '#ffeb3b20' }}
                   >
-                    <span className="font-bold text-[12px]">A</span>
+                    <span className="text-button-small">A</span>
                     <svg className="w-[6px] h-[6px] absolute bottom-[2px] right-[2px]" viewBox="0 0 10 10" fill="currentColor">
                       <path d="M5 7L2 4h6l-3 3z" />
                     </svg>
@@ -392,7 +392,7 @@ export default function EmailTemplateEditor({
                 onClick={() => setIsButtonModalOpen(true)}
                 className="flex items-center gap-[4px] px-[8px] h-[22px] bg-white hover:bg-gray-50 border border-[rgba(0,0,0,0.1)] rounded"
               >
-                <span className="text-[12px]" style={{ fontFamily: 'Roboto, sans-serif' }}>Insert Button</span>
+                <span className="text-[12px]">Insert Button</span>
                 <span className="text-[12px]">+</span>
               </button>
             </div>
@@ -405,7 +405,7 @@ export default function EmailTemplateEditor({
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Subject: New Bid on Request #[Request Number]"
                 className="w-full text-[14px] leading-[22px] text-black bg-transparent border-none outline-none placeholder-gray-500"
-                style={{ fontFamily: 'Poppins, sans-serif' }}
+                style={{}}
               />
             </div>
 
@@ -421,7 +421,7 @@ export default function EmailTemplateEditor({
           <button
             onClick={handleSaveAndPreview}
             className="bg-[#293fcc] text-white px-[19px] py-[9px] rounded-[4px] text-[14px] font-medium hover:bg-[#1e2fa0] transition-colors"
-            style={{ fontFamily: 'Roboto, sans-serif', lineHeight: '1.2', letterSpacing: '-0.14px' }}
+            style={{ lineHeight: '1.2', letterSpacing: '-0.14px' }}
           >
             Create and preview
           </button>

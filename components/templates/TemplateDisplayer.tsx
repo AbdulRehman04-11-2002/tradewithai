@@ -2,8 +2,18 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, X } from 'lucide-react';
 import Image from 'next/image';
-import { ITemplate, FormData } from '@/interfaces/interface';
+import { ITemplate } from '@/interfaces/interface';
 import TemplateUseForm from './TemplateUseForm';
+import SuccessModal from './SuccessModal';
+import { 
+  getTemplateFeatures, 
+  getTemplateDescription, 
+  getTemplateTitle, 
+  getTemplateKeyFeaturesTitle,
+  getTemplatePreviewImage 
+} from '@/components/helper/template-helpers';
+import { useUpdateTemplate } from '@/services/mutation/template.mutation';
+import { updateTemplatePayload } from '@/utils/templateHelpers';
 
 interface TemplateDisplayerProps {
   template: ITemplate;
@@ -14,16 +24,18 @@ interface TemplateDisplayerProps {
 
 const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditTemplate, onBack, onClose }) => {
   const [showUseForm, setShowUseForm] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  
+  // API mutation
+  const updateTemplateMutation = useUpdateTemplate();
 
-  const previewImage = template.previewImage || '/assets/template-placeholder.svg';
-
-  const features = [
-    'Pre-defined structure for LC details, parties, and timelines',
-    'Dynamic fields for applicant, beneficiary, and issuing bank info',
-    'Built-in validation for SWIFT codes and LC numbers',
-    'Customizable expiry, issue dates, and currency settings',
-    'End-to-end encrypted data handling',
-  ];
+  // Get template data from helpers
+  const templateType = template.templateType || 'lc-confirmation';
+  const features = getTemplateFeatures(templateType);
+  const description = getTemplateDescription(templateType);
+  const title = getTemplateTitle(templateType);
+  const keyFeaturesTitle = getTemplateKeyFeaturesTitle(templateType);
+  const previewImage = getTemplatePreviewImage(templateType, template.previewImage);
 
   const handleUseTemplate = () => {
     setShowUseForm(true);
@@ -33,16 +45,35 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
   //   setShowUseForm(false);
   // };
 
-  const handleCreateRequest = (formData: FormData) => {
-    console.log('Creating request with data:', formData);
-    // Here you would typically make an API call to create the request
-    // Don't close the form immediately - let the modal handle the closing
+  const handleCreateRequest = async () => {
+    // Update template payload using the same pattern as TemplateEditor
+    const templatePayload = updateTemplatePayload(
+      `${template.name} - Request`,
+      template.description,
+      template.fields || []
+    );
+
+    // Call API to update template (which represents the request)
+    await updateTemplateMutation.mutateAsync({
+      id: template.id,
+      payload: templatePayload
+    });
+    
+    // Show success modal
+    setShowSuccessModal(true);
+  };
+
+  const handleCloseSuccessModal = () => {
+    setShowSuccessModal(false);
+    // Close the form and go back to template selection
+    onClose();
   };
 
   // Show the use form when "Use this" is clicked
   if (showUseForm) {
     return (
       <TemplateUseForm
+        template={template}
         onClose={onClose}
         onCreateRequest={handleCreateRequest}
       />
@@ -52,7 +83,7 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
   return (
     <div className="bg-white rounded-lg shadow-lg w-full p-8 relative">
       <div className="flex justify-center items-center mb-6">
-        <h2 className="text-3xl font-bold text-gray-900">Template 1</h2>
+        <h2 className="text-3xl font-bold text-gray-900">{title}</h2>
       </div>
       
       <div className='rounded-2xl shadow w-[92%] items-center justify-center ml-10'>
@@ -81,15 +112,15 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
         </div>
         <div>
           <p className="text-gray-700 mb-4">
-            A pre-configured template to confirm Letters of Credit between applicant, issuing bank, and beneficiary—designed for speed, accuracy, and compliance.
+            {description}
           </p>
           <h4 className="font-semibold text-gray-800 mb-2 flex items-center">
             <span className="inline-block w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
-            LC Confirmation Template ~ Key Features
+            {keyFeaturesTitle}
           </h4>
           <ul className="list-disc list-inside space-y-2 text-gray-700">
-            {features.map((feature, index) => (
-              <li key={index}>{feature}</li>
+            {features.map((feature) => (
+              <li key={feature.id}>{feature.description}</li>
             ))}
           </ul>
         </div>
@@ -110,6 +141,14 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
         </Button>
       </div>
     </div>
+
+    {/* Success Modal */}
+    {showSuccessModal && (
+      <SuccessModal
+        isOpen={showSuccessModal}
+        onClose={handleCloseSuccessModal}
+      />
+    )}
     </div>
   );
 };

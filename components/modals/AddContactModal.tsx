@@ -162,7 +162,7 @@ export default function AddContactModal({ isOpen, onClose, onSubmit }: AddContac
               <div className="flex justify-end pt-[24px]">
                 <Button
                   type="submit"
-                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white font-semibold px-[50px] py-[17px] h-[57px] rounded-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] min-w-[131px] text-[16px] leading-[24px]"
+                  className="bg-[#1aa053] hover:bg-[#18a04f] text-white text-body-large"
                 >
                   Add
                 </Button>

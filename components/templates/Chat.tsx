@@ -63,7 +63,7 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
       {/* Header Section */}
       <div className="bg-[#f6f6f9] border border-[rgba(0,0,0,0.11)] px-14 py-5 flex-shrink-0">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[32px] font-bold text-[#32324d] leading-[40px]">
+          <h1 className="text-display">
             Templates
           </h1>
           <p className="text-[16px] font-normal text-[#666687] leading-[24px]">

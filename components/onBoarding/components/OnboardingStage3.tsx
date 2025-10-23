@@ -56,7 +56,7 @@ export default function OnboardingStage3({
         {/* Content */}
         <div className="bg-white px-8 py-8">
           {/* Title */}
-          <h1 className="text-[#32324d] text-[32px] font-semibold text-center mb-6 leading-[40px]" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+          <h1 className="text-[#32324d] text-[32px] font-semibold text-center mb-6 leading-[40px]">
             Complete your onboarding
           </h1>
 
@@ -64,12 +64,12 @@ export default function OnboardingStage3({
           <div className="max-w-[422px] mx-auto">
             {/* Resend Configuration Header */}
             <div className="text-center mb-6">
-              <h2 className="text-[#32324d] text-xl font-medium mb-6" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>Resend Configuration</h2>
+              <h2 className="text-[#32324d] text-xl font-medium mb-6">Resend Configuration</h2>
             </div>
 
             {/* Domain Input */}
             <div className="mb-6">
-              <label className="block text-[#32324d] text-base font-medium mb-2" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+              <label className="block text-[#32324d] text-base font-medium mb-2">
                 Domain:
               </label>
               <Input
@@ -82,14 +82,14 @@ export default function OnboardingStage3({
 
             {/* DNS Record Section */}
             <div className="mb-6">
-              <label className="block text-[#32324d] text-base font-medium mb-2" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+              <label className="block text-[#32324d] text-base font-medium mb-2">
                 DNS Record:
               </label>
               
               {/* DNS Type and Name Row */}
               <div className="flex gap-4 mb-4">
                 <div className="flex-1">
-                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                  <label className="block text-[#32324d] text-xs font-bold mb-1">
                     Select Type
                   </label>
                   <Select value={dnsType} onValueChange={onDnsTypeChange}>
@@ -110,7 +110,7 @@ export default function OnboardingStage3({
               {/* Name and Points to Row */}
               <div className="flex gap-4">
                 <div className="flex-1">
-                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                  <label className="block text-[#32324d] text-xs font-bold mb-1">
                     Name
                   </label>
                   <Input
@@ -121,7 +121,7 @@ export default function OnboardingStage3({
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-[#32324d] text-xs font-bold mb-1" style={{ fontFamily: 'Roboto', fontWeight: 700 }}>
+                  <label className="block text-[#32324d] text-xs font-bold mb-1">
                     Points to
                   </label>
                   <Input
@@ -136,14 +136,14 @@ export default function OnboardingStage3({
 
             {/* Help Text */}
             <div className="text-center mb-6">
-              <p className="text-[#32324d] text-base font-semibold mb-2" style={{ fontFamily: 'Roboto', fontWeight: 600 }}>
+              <p className="text-[#32324d] text-base font-semibold mb-2">
                 We can help you add these to your DNS
               </p>
             </div>
 
             {/* DNS Provider Section */}
             <div className="mb-6">
-              <label className="block text-[#32324d] text-base font-medium mb-4" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+              <label className="block text-[#32324d] text-base font-medium mb-4">
                 DNS Provider:
               </label>
               
@@ -157,7 +157,7 @@ export default function OnboardingStage3({
                       onChange={() => onDnsProviderChange(provider)}
                       className="w-5 h-5 rounded border border-[#c0c0cf] bg-white checked:bg-[#293fcc] checked:border-[#293fcc] focus:ring-[#293fcc] focus:ring-2"
                     />
-                    <span className="text-[#32324d] text-sm font-medium" style={{ fontFamily: 'Roboto', fontWeight: 500 }}>
+                    <span className="text-[#32324d] text-sm font-medium">
                       {provider}
                     </span>
                   </label>
@@ -167,7 +167,7 @@ export default function OnboardingStage3({
 
             {/* View Guide Link */}
             <div className="text-center mb-6">
-              <a href="#" className="text-[#293fcc] text-base font-normal no-underline hover:text-[#293fcc]/80" style={{ fontFamily: 'Roboto', fontWeight: 400 }}>
+              <a href="#" className="text-body text-primary no-underline hover:text-[#293fcc]/80">
                 View Guide
               </a>
             </div>
@@ -177,7 +177,7 @@ export default function OnboardingStage3({
               <Button
                 onClick={onNext}
                 className="bg-[#293fcc] hover:bg-[#293fcc]/90 text-white font-bold px-4 py-2.5 h-10 flex items-center gap-2 mx-auto"
-                style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+                style={{}}
               >
                 <span className="text-sm">✓</span>
                 I have Added
@@ -194,7 +194,7 @@ export default function OnboardingStage3({
               variant="outline"
               onClick={onBack}
               className="border border-[#dcdce4] bg-white text-[#32324d] font-bold px-4 py-2.5 hover:bg-gray-50"
-              style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+              style={{}}
             >
               Back
             </Button>
@@ -210,7 +210,7 @@ export default function OnboardingStage3({
             <Button
               onClick={onNext}
               className="bg-[#293fcc] hover:bg-[#293fcc]/90 text-white font-bold px-4 py-2.5 flex items-center gap-2"
-              style={{ fontFamily: 'Roboto', fontWeight: 700 }}
+              style={{}}
             >
               <span className="text-sm">✓</span>
               Next

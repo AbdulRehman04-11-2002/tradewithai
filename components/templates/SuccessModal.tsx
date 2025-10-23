@@ -40,10 +40,10 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) => {
 
           {/* Text Content */}
           <div className="flex flex-col gap-1 w-full">
-            <h2 className="font-['Roboto:SemiBold',_sans-serif] font-semibold text-[18px] leading-[28px] text-[#181d27]">
+            <h2 className="text-heading-3">
               Request Created Successfully
             </h2>
-            <p className="font-['Roboto:Regular',_sans-serif] font-normal text-[14px] leading-[20px] text-[#535862]">
+            <p className="text-body text-muted">
               Your request has been created successfully, you can review it in your requests for updates
             </p>
           </div>

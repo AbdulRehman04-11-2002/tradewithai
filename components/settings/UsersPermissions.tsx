@@ -139,7 +139,7 @@ export default function UsersPermissions() {
                 {/* Section Header with Select All */}
                 <div className="flex items-center justify-between h-[52px] px-6">
                   <div className="flex items-center gap-4 flex-1">
-                    <div className="font-['Roboto:Bold',_sans-serif] font-bold text-[11px] text-[#666687] leading-[16px] uppercase">
+                    <div className="text-caption">
                       {row.category}
                     </div>
                     <div className="flex-1 h-px bg-[#eaeaef]"></div>
@@ -232,7 +232,7 @@ export default function UsersPermissions() {
                     <div className="flex-1 flex justify-end">
                       <button className="bg-white border border-[#dcdce4] rounded-[4px] px-4 py-2.5 flex items-center gap-2 hover:bg-gray-50 transition-colors">
                         <LuSettings className="w-2.5 h-2.5 text-[#32324d]" />
-                        <span className="text-[12px] font-bold text-[#32324d] font-roboto leading-[16px]">
+                        <span className="text-label">
                           Settings
                         </span>
                       </button>
