@@ -19,9 +19,11 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useAnalytics } from '@/services/query/analytics.query';
 
 export default function DashBoardPage() {
   const [date, setDate] = React.useState<Date | undefined>(new Date());
+  const { data: analytics, isLoading } = useAnalytics();
 
   return (
     <div className="p-6 bg-[#f6f6f9] min-h-screen">
@@ -65,28 +67,28 @@ export default function DashBoardPage() {
         <StatsCard 
           icon={IoDocumentTextOutline} 
           title="Products" 
-          value="3" 
+          value={isLoading ? "..." : String(analytics?.totalTemplates ?? 0)} 
           bgColor="bg-[#fff2e9]" 
           iconColor="text-orange-600" 
         />
         <StatsCard 
           icon={IoGitPullRequestOutline} 
           title="Requests" 
-          value="3456" 
+          value={isLoading ? "..." : String(analytics?.totalRequests ?? 0)} 
           bgColor="bg-[#ede8ff]" 
           iconColor="text-purple-600" 
         />
         <StatsCard 
           icon={IoPersonOutline} 
           title="Users" 
-          value="3" 
+          value={isLoading ? "..." : String(analytics?.totalUsers ?? 0)} 
           bgColor="bg-[#eaf9ff]" 
           iconColor="text-cyan-600" 
         />
         <StatsCard 
           icon={IoCardOutline} 
           title="Transactions" 
-          value="2.5 M" 
+          value={isLoading ? "..." : String(analytics?.totalTransactions ?? 0)} 
           bgColor="bg-[#ffebef]" 
           iconColor="text-pink-600" 
         />

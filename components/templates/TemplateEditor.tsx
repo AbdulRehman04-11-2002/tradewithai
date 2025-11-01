@@ -55,6 +55,7 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
   const [showPreviewModal, setShowPreviewModal] = React.useState(false);
   const [editingFieldId, setEditingFieldId] = React.useState<string | null>(null);
   const [currentEditedFieldName, setCurrentEditedFieldName] = React.useState<string>('');
+  const [selectedLcType, setSelectedLcType] = React.useState<string>('');
 
   // Field management functions using React Hook Form
   const handleAddField = (type: IField['type']) => {
@@ -206,20 +207,20 @@ const TemplateEditor: React.FC<TemplateEditorProps> = ({ template, onSave, isCre
                       variant="outline" 
                       className="w-full h-[41px] px-4 py-2 border border-[#dcdce4] rounded-[4px] text-[14px] leading-[20px] text-[#666687] justify-between bg-white hover:bg-white"
                     >
-                      <span>Select LC Type</span>
+                      <span>{selectedLcType || 'Select LC Type'}</span>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
-          </Button>
+                    </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-full">
-                    <DropdownMenuItem onClick={() => console.log('LC Confirmation')}>
+                    <DropdownMenuItem onClick={() => setSelectedLcType('LC Confirmation')}>
                       LC Confirmation
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => console.log('LC Discounting')}>
+                    <DropdownMenuItem onClick={() => setSelectedLcType('LC Discounting')}>
                       LC Discounting
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => console.log('LC Confirmation & Discounting')}>
+                    <DropdownMenuItem onClick={() => setSelectedLcType('LC Confirmation & Discounting')}>
                       LC Confirmation & Discounting
                     </DropdownMenuItem>
                   </DropdownMenuContent>
