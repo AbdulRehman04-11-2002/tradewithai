@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AddBankModal from '@/components/modals/AddBankModal';
 import AddContactModal from '@/components/modals/AddContactModal';
 import ContactDetailsModal from '@/components/modals/ContactDetailsModal';
@@ -63,14 +64,35 @@ jest.mock('@/components/ui/select', () => ({
   SelectValue: ({ children }: any) => <div>{children}</div>,
 }));
 
+// Mock mutations
+jest.mock('@/services/mutation/bank.mutation', () => ({
+  useCreateBank: () => ({
+    mutate: jest.fn(),
+    isPending: false,
+  }),
+  useAddContacts: () => ({
+    mutate: jest.fn(),
+    isPending: false,
+  }),
+}));
+
+// Test wrapper
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={new QueryClient()}>
+    {children}
+  </QueryClientProvider>
+);
+
 describe('Modal Components', () => {
   describe('AddBankModal', () => {
     it('renders add bank modal', () => {
       render(
-        <AddBankModal
-          isOpen={true}
-          onClose={jest.fn()}
-        />
+        <TestWrapper>
+          <AddBankModal
+            isOpen={true}
+            onClose={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Add bank modal should render without errors
@@ -80,11 +102,13 @@ describe('Modal Components', () => {
     it('handles close action', () => {
       const handleClose = jest.fn();
       render(
-        <AddContactModal
-          isOpen={true}
-          onClose={handleClose}
-          onSubmit={jest.fn()}
-        />
+        <TestWrapper>
+          <AddContactModal
+            isOpen={true}
+            onClose={handleClose}
+            onSubmit={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Component should be interactive
@@ -98,11 +122,13 @@ describe('Modal Components', () => {
     it('handles save action', () => {
       const handleSubmit = jest.fn();
       render(
-        <AddContactModal
-          isOpen={true}
-          onClose={jest.fn()}
-          onSubmit={handleSubmit}
-        />
+        <TestWrapper>
+          <AddContactModal
+            isOpen={true}
+            onClose={jest.fn()}
+            onSubmit={handleSubmit}
+          />
+        </TestWrapper>
       );
       
       // Component should be interactive
@@ -115,10 +141,12 @@ describe('Modal Components', () => {
 
     it('renders when closed', () => {
       render(
-        <AddBankModal
-          isOpen={false}
-          onClose={jest.fn()}
-        />
+        <TestWrapper>
+          <AddBankModal
+            isOpen={false}
+            onClose={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Should handle closed state
@@ -127,10 +155,12 @@ describe('Modal Components', () => {
 
     it('renders form fields', () => {
       render(
-        <AddBankModal
-          isOpen={true}
-          onClose={jest.fn()}
-        />
+        <TestWrapper>
+          <AddBankModal
+            isOpen={true}
+            onClose={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Should render form fields
@@ -142,11 +172,13 @@ describe('Modal Components', () => {
   describe('AddContactModal', () => {
     it('renders add contact modal', () => {
       render(
-        <AddContactModal
-          isOpen={true}
-          onClose={jest.fn()}
-          onSubmit={jest.fn()}
-        />
+        <TestWrapper>
+          <AddContactModal
+            isOpen={true}
+            onClose={jest.fn()}
+            onSubmit={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Add contact modal should render without errors
@@ -191,11 +223,13 @@ describe('Modal Components', () => {
 
     it('renders when closed', () => {
       render(
-        <AddContactModal
-          isOpen={false}
-          onClose={jest.fn()}
-          onSubmit={jest.fn()}
-        />
+        <TestWrapper>
+          <AddContactModal
+            isOpen={false}
+            onClose={jest.fn()}
+            onSubmit={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Should handle closed state
@@ -204,11 +238,13 @@ describe('Modal Components', () => {
 
     it('renders form fields', () => {
       render(
-        <AddContactModal
-          isOpen={true}
-          onClose={jest.fn()}
-          onSubmit={jest.fn()}
-        />
+        <TestWrapper>
+          <AddContactModal
+            isOpen={true}
+            onClose={jest.fn()}
+            onSubmit={jest.fn()}
+          />
+        </TestWrapper>
       );
       
       // Should render form fields
@@ -232,11 +268,13 @@ describe('Modal Components', () => {
 
     it('renders bank details modal with bank data', () => {
       render(
-        <ContactDetailsModal
-          isOpen={true}
-          onClose={jest.fn()}
-          bankData={mockBank}
-        />
+        <TestWrapper>
+          <ContactDetailsModal
+            isOpen={true}
+            onClose={jest.fn()}
+            bankData={mockBank}
+          />
+        </TestWrapper>
       );
       
       // Bank details modal should render without errors
@@ -246,11 +284,13 @@ describe('Modal Components', () => {
     it('handles close action', () => {
       const handleClose = jest.fn();
       render(
-        <ContactDetailsModal
-          isOpen={true}
-          onClose={handleClose}
-          bankData={mockBank}
-        />
+        <TestWrapper>
+          <ContactDetailsModal
+            isOpen={true}
+            onClose={handleClose}
+            bankData={mockBank}
+          />
+        </TestWrapper>
       );
       
       // Component should be interactive
@@ -263,11 +303,13 @@ describe('Modal Components', () => {
 
     it('renders when closed', () => {
       render(
-        <ContactDetailsModal
-          isOpen={false}
-          onClose={jest.fn()}
-          bankData={mockBank}
-        />
+        <TestWrapper>
+          <ContactDetailsModal
+            isOpen={false}
+            onClose={jest.fn()}
+            bankData={mockBank}
+          />
+        </TestWrapper>
       );
       
       // Should handle closed state
@@ -276,11 +318,13 @@ describe('Modal Components', () => {
 
     it('renders with null bank data', () => {
       render(
-        <ContactDetailsModal
-          isOpen={true}
-          onClose={jest.fn()}
-          bankData={null}
-        />
+        <TestWrapper>
+          <ContactDetailsModal
+            isOpen={true}
+            onClose={jest.fn()}
+            bankData={null}
+          />
+        </TestWrapper>
       );
       
       // Should handle null bank data
@@ -289,11 +333,13 @@ describe('Modal Components', () => {
 
     it('displays bank information', () => {
       render(
-        <ContactDetailsModal
-          isOpen={true}
-          onClose={jest.fn()}
-          bankData={mockBank}
-        />
+        <TestWrapper>
+          <ContactDetailsModal
+            isOpen={true}
+            onClose={jest.fn()}
+            bankData={mockBank}
+          />
+        </TestWrapper>
       );
       
       // Should display bank information

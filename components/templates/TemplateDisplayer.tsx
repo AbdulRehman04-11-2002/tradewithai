@@ -4,7 +4,6 @@ import { ArrowLeft, X } from 'lucide-react';
 import Image from 'next/image';
 import { ITemplate } from '@/interfaces/interface';
 import TemplateUseForm from './TemplateUseForm';
-import SuccessModal from './SuccessModal';
 import { 
   getTemplateFeatures, 
   getTemplateDescription, 
@@ -12,8 +11,6 @@ import {
   getTemplateKeyFeaturesTitle,
   getTemplatePreviewImage 
 } from '@/components/helper/template-helpers';
-import { useUpdateTemplate } from '@/services/mutation/template.mutation';
-import { updateTemplatePayload } from '@/utils/templateHelpers';
 
 interface TemplateDisplayerProps {
   template: ITemplate;
@@ -24,10 +21,6 @@ interface TemplateDisplayerProps {
 
 const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditTemplate, onBack, onClose }) => {
   const [showUseForm, setShowUseForm] = useState(false);
-  const [showSuccessModal, setShowSuccessModal] = useState(false);
-  
-  // API mutation
-  const updateTemplateMutation = useUpdateTemplate();
 
   // Get template data from helpers
   const templateType = template.templateType || 'lc-confirmation';
@@ -45,37 +38,12 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
   //   setShowUseForm(false);
   // };
 
-  const handleCreateRequest = async () => {
-    // Update template payload using the same pattern as TemplateEditor
-    const templatePayload = updateTemplatePayload(
-      `${template.name} - Request`,
-      template.description,
-      template.fields || []
-    );
-
-    // Call API to update template (which represents the request)
-    await updateTemplateMutation.mutateAsync({
-      id: template.id,
-      payload: templatePayload
-    });
-    
-    // Show success modal
-    setShowSuccessModal(true);
-  };
-
-  const handleCloseSuccessModal = () => {
-    setShowSuccessModal(false);
-    // Close the form and go back to template selection
-    onClose();
-  };
-
   // Show the use form when "Use this" is clicked
   if (showUseForm) {
     return (
       <TemplateUseForm
         template={template}
         onClose={onClose}
-        onCreateRequest={handleCreateRequest}
       />
     );
   }
@@ -140,15 +108,7 @@ const TemplateDisplayer: React.FC<TemplateDisplayerProps> = ({ template, onEditT
           Use this
         </Button>
       </div>
-    </div>
-
-    {/* Success Modal */}
-    {showSuccessModal && (
-      <SuccessModal
-        isOpen={showSuccessModal}
-        onClose={handleCloseSuccessModal}
-      />
-    )}
+      </div>
     </div>
   );
 };

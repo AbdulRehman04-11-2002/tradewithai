@@ -5,20 +5,24 @@ import { ITemplate, IField } from '@/interfaces/interface';
 import SuccessModal from './SuccessModal';
 import { getTemplateTitle, getDefaultTemplateFields } from '@/components/helper/template-helpers';
 import { FieldRenderer } from '@/components/forms/fields';
+import { useCreateRequest } from '@/services/mutation/request.mutation';
+import { useCurrentUser } from '@/store/user.store';
 
 interface TemplateUseFormProps {
   template: ITemplate;
   onClose: () => void;
-  onCreateRequest: (formData: Record<string, string | string[] | File | null>) => void;
 }
 
 const TemplateUseForm: React.FC<TemplateUseFormProps> = ({ 
   template,
-  onClose, 
-  onCreateRequest 
+  onClose
 }) => {
   const [formData, setFormData] = useState<Record<string, string | string[] | File | null>>({});
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  // API hooks
+  const createRequestMutation = useCreateRequest();
+  const currentUser = useCurrentUser();
 
   const handleInputChange = (field: string, value: string | string[] | File | null) => {
     setFormData(prev => ({
@@ -28,8 +32,21 @@ const TemplateUseForm: React.FC<TemplateUseFormProps> = ({
   };
 
   const handleCreateRequest = () => {
-    onCreateRequest(formData);
-    setShowSuccessModal(true);
+    if (!currentUser?.id || !template.id) {
+      return;
+    }
+
+    createRequestMutation.mutate(
+      {
+        creatorId: currentUser.id,
+        formTemplateId: template.id
+      },
+      {
+        onSuccess: () => {
+          setShowSuccessModal(true);
+        }
+      }
+    );
   };
 
   const handleCloseSuccessModal = () => {
@@ -79,11 +96,12 @@ const TemplateUseForm: React.FC<TemplateUseFormProps> = ({
               <div className="flex justify-end mt-8">
                 <Button 
                   onClick={handleCreateRequest}
-                  className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px] h-[46px]"
+                  disabled={createRequestMutation.isPending}
+                  className="bg-[#293fcc] hover:bg-[#293fcc] text-white flex items-center gap-2 px-4 py-2 rounded-[4px] h-[46px] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Plus className="w-3 h-3" />
                   <span className="text-button">
-                    Create Request
+                    {createRequestMutation.isPending ? 'Creating...' : 'Create Request'}
                   </span>
                 </Button>
               </div>

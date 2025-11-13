@@ -12,7 +12,10 @@ import ContactSection from '@/components/helper/contact-section';
 // Mock Next.js Image component
 jest.mock('next/image', () => ({
   __esModule: true,
-  default: (props: any) => <img {...props} alt={props.alt} />,
+  default: (props: any) => {
+    const { objectFit, ...imgProps } = props;
+    return <img {...imgProps} alt={props.alt} style={{ objectFit: objectFit || 'contain' }} />;
+  },
 }));
 
 // Mock react-icons
