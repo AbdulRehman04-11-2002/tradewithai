@@ -45,6 +45,15 @@ class Routes {
     static AI = {
       chat: '/ai/chat',
     };
+
+    static Analytics = {
+      get: '/analytics',
+    };
+
+    static Requests = {
+      list: () => '/requests',
+      create: '/requests',
+    };
   
     private static withQueryParams(
         path: string,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Home from '@/app/page';
 import LoginPage from '@/app/(Public)/(Auth)/login/page';
 import RegisterPage from '@/app/(Public)/(Auth)/register/page';
@@ -110,11 +111,53 @@ jest.mock('@/components/dashboard/components/BidsRequests', () => {
   };
 });
 
+// Test wrapper for components that need React Query
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    {children}
+  </QueryClientProvider>
+);
+
 jest.mock('@/components/templates/TemplateSelectionGrid', () => {
   return function MockTemplateSelectionGrid() {
     return <div data-testid="template-selection-grid">Template Selection Grid</div>;
   };
 });
+
+// Mock analytics query
+jest.mock('@/services/query/analytics.query', () => ({
+  useAnalytics: () => ({ data: null, isLoading: false }),
+}));
+
+// Mock UI components
+jest.mock('@/components/ui/popover', () => ({
+  Popover: ({ children }: any) => <div>{children}</div>,
+  PopoverContent: ({ children }: any) => <div>{children}</div>,
+  PopoverTrigger: ({ children }: any) => <div>{children}</div>,
+}));
+
+jest.mock('@/components/ui/calendar', () => ({
+  Calendar: () => <div data-testid="calendar">Calendar</div>,
+}));
+
+jest.mock('@/components/ui/button', () => ({
+  Button: ({ children, ...props }: any) => <button {...props}>{children}</button>,
+}));
+
+jest.mock('date-fns', () => ({
+  format: jest.fn((date: Date) => date.toISOString()),
+}));
+
+// Mock react-icons
+jest.mock('react-icons/io5', () => ({
+  IoDocumentTextOutline: () => <div>Document</div>,
+  IoPersonOutline: () => <div>Person</div>,
+  IoCardOutline: () => <div>Card</div>,
+  IoListOutline: () => <div>List</div>,
+  IoChevronDownOutline: () => <div>Chevron</div>,
+  IoGitPullRequestOutline: () => <div>Git</div>,
+  IoCalendarOutline: () => <div>Calendar</div>,
+}));
 
 jest.mock('@/components/templates/TemplateDisplayer', () => {
   return function MockTemplateDisplayer() {
@@ -215,7 +258,11 @@ describe('Page Components', () => {
 
   describe('Dashboard Page', () => {
     it('renders all dashboard components', () => {
-      render(<DashboardPage />);
+      render(
+        <TestWrapper>
+          <DashboardPage />
+        </TestWrapper>
+      );
 
       expect(screen.getAllByTestId('stats-card')).toHaveLength(5);
       expect(screen.getAllByTestId('metric-card')).toHaveLength(4);
@@ -224,7 +271,11 @@ describe('Page Components', () => {
     });
 
     it('has proper page styling', () => {
-      render(<DashboardPage />);
+      render(
+        <TestWrapper>
+          <DashboardPage />
+        </TestWrapper>
+      );
       
       const container = screen.getAllByTestId('stats-card')[0].closest('div');
       expect(container).toBeInTheDocument();
@@ -233,13 +284,21 @@ describe('Page Components', () => {
 
   describe('Templates Page', () => {
     it('renders template selection grid by default', () => {
-      render(<TemplatesPage />);
+      render(
+        <TestWrapper>
+          <TemplatesPage />
+        </TestWrapper>
+      );
       
       expect(screen.getByTestId('template-selection-grid')).toBeInTheDocument();
     });
 
     it('has proper page styling', () => {
-      render(<TemplatesPage />);
+      render(
+        <TestWrapper>
+          <TemplatesPage />
+        </TestWrapper>
+      );
       
       const container = screen.getByTestId('template-selection-grid').closest('div');
       expect(container).toBeInTheDocument();

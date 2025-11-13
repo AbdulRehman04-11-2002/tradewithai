@@ -32,4 +32,10 @@ export * from './template/template.interface';
 
 // Export AI interfaces
 export * from './ai/ai-chat.interface';
+
+// Export analytics interfaces
+export * from './analytics/analytics.interface';
+
+// Export request interfaces
+export * from './request/request.interface';
   

@@ -18,11 +18,14 @@ import { LuFileCheck } from "react-icons/lu";
 import { BsFileEarmarkXFill } from "react-icons/bs";
 import ViewBidModal from '@/components/forms/request/view-bid-request'; 
 import { ITransactionRequest } from '@/interfaces/interface';
-import { transactionRequests } from '@/data/mockData';
+import { useRequests } from '@/services/query/request.query';
+import { mapRequestToTransaction } from '@/utils/requestHelpers';
 
 const MyRequestsPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [selectedBid, setSelectedBid] = React.useState<ITransactionRequest | null>(null);
+  
+  const { data: requests, isLoading } = useRequests();
 
   const handleViewBidsClick = (bid: ITransactionRequest) => {
     setSelectedBid(bid);
@@ -99,27 +102,44 @@ const MyRequestsPage: React.FC = () => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {transactionRequests.map((request) => (
-              <TableRow key={request.refNo}>
-                <TableCell className="font-medium text-gray-800 text-xs sm:text-sm">{request.refNo}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.requestDate}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.requestExpiry}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.productType}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.lcIssuingBank}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.beneficiary}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.lcApplicant}</TableCell>
-                <TableCell className="text-gray-700 text-xs sm:text-sm">{request.lcAmount}</TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    className="text-black hover:text-gray-800 text-xs sm:text-sm p-1 sm:p-2 font-medium"
-                    onClick={() => handleViewBidsClick(request)}
-                  >
-                    <Eye className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" /> View Bids
-                  </Button>
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={9} className="text-center text-gray-500 py-8">
+                  Loading...
                 </TableCell>
               </TableRow>
-            ))}
+            ) : requests && requests.length > 0 ? (
+              requests.map((request) => {
+                const transactionRequest = mapRequestToTransaction(request);
+                return (
+                  <TableRow key={request.id}>
+                    <TableCell className="font-medium text-gray-800 text-xs sm:text-sm">{transactionRequest.refNo}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.requestDate}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.requestExpiry}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.productType}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.lcIssuingBank}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.beneficiary}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.lcApplicant}</TableCell>
+                    <TableCell className="text-gray-700 text-xs sm:text-sm">{transactionRequest.lcAmount}</TableCell>
+                    <TableCell className="text-right">
+                      <Button
+                        variant="ghost"
+                        className="text-black hover:text-gray-800 text-xs sm:text-sm p-1 sm:p-2 font-medium"
+                        onClick={() => handleViewBidsClick(transactionRequest)}
+                      >
+                        <Eye className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" /> View Bids
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })
+            ) : (
+              <TableRow>
+                <TableCell colSpan={9} className="text-center text-gray-500 py-8">
+                  No requests found
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>
